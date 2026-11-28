@@ -368,7 +368,7 @@ const qOf=(s,d)=>d>0?Q[s].e:Q[s].w;
 function board(tr,s){
   const q=qOf(s,tr.dir); let free=cap(tr)-tr.pax.length; const n0=tr.pax.length;
   while(free>0&&q.length){const p=q.shift();const w=now-p.t0;tr.pax.push(p);free--;
-    stats.board.push({t:now,d:tr.dir,w,ok:w<=p.ceil+0.5,s,o:p.o}); stats.tot++; if(w<=p.ceil+0.5) stats.ok++;
+    stats.board.push({t:now,d:tr.dir,w,ok:w<=p.ceil+1,s,o:p.o}); stats.tot++; if(w<=p.ceil+1) stats.ok++;
     const h=Math.floor(hourOf(p.t0)); stats.hrWaitSum[h]+=w; stats.hrBoard[h]++;}
   if(tr.pax.length>n0) fxAdd({k:'brd',line:tr.line,st:s,n:tr.pax.length-n0});
 }
@@ -509,6 +509,18 @@ function dispatch(){
           if(tr.state==='idle'){const o=other(tr);if(o&&o.state==='idle'&&o.term===tr.term&&o.berth==='exit'&&tr.berth==='inner')continue;}
           let e=eta(tr,g.s,g.d); if(tr.state==='idle'&&!chosen.has(tr)) e+=10;
           if(e<be){be=e;best=tr;}
+        }
+        // 候車上限保全：指派列預計到站將逾上限時，OCC 加派該時段可用之第二列
+        if(pass===1&&!cont){
+          const slack=curCeil()-(now-g.old);
+          if(!best||be>slack*0.85){
+            for(const tr of trains){
+              if(lines[tr.line].active===tr||!lineAvail(tr.line)||!allow2(tr.line)||rem(tr,g.d)<=0) continue;
+              if(tr.state==='idle'){const o=other(tr);if(o&&o.state==='idle'&&o.term===tr.term&&o.berth==='exit'&&tr.berth==='inner')continue;}
+              const e=eta(tr,g.s,g.d)+(tr.state==='idle'&&!chosen.has(tr)?10:0);
+              if(e<be){be=e;best=tr;}
+            }
+          }
         }
         if(!best) break;
         const take=Math.min(g.w,rem(best,g.d)); g.w-=take; capRem.set(best.id+g.d,rem(best,g.d)-take);

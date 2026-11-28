@@ -134,7 +134,8 @@ function renderKpis() {
   $('kWaitD').textContent = nq.slice(0, live.LAST + 1).map((n, i) => `T${i + 1} ${n}`).join('　');
   const kb = $('kMaxW'); kb.innerHTML = Math.round(w.maxW) + '<small>秒</small>'; kb.className = stCls(w.maxW, ceil * 0.6, ceil);
   $('kCeil').textContent = `隨需候車上限 ${Math.round(ceil)} 秒（${ceil > live.CEIL.two + 1 ? '單線服務' : '兩線待命'}）`;
-  const r = S.tot ? S.ok / S.tot : 1, rb = $('kRate'); rb.innerHTML = (S.tot ? (r * 100).toFixed(1) : '—') + '<small>%</small>'; rb.className = S.tot ? stCls(r, 0.98, 0.95, true) : '';
+  const r = day.ok / (day.tot || 1), rb = $('kRate'); rb.innerHTML = (r * 100).toFixed(1) + '<small>%</small>'; rb.className = stCls(r, 0.98, 0.95, true);
+  $('kRateD').textContent = `全日模擬，目標 98.0%｜今日至此刻 ${S.tot ? (S.ok / S.tot * 100).toFixed(1) + '%（' + fmt(S.tot) + ' 人次）' : '尚無搭乘'}`;
   const f = fleetCounts(); $('kCars').innerHTML = f.run + `<small>／${f.total} 輛</small>`;
   $('kFleet').textContent = `營運 ${f.total - f.spare}＋備用 ${f.spare}；運行中 ${live.trains.filter(t => t.state === 'trip').length} 列`;
   $('kUtil').innerHTML = (S.seatKm ? (S.paxKm / S.seatKm * 100).toFixed(1) : '—') + '<small>%</small>';
@@ -271,8 +272,8 @@ function renderWaits() {
     el('text', { x: x + 4, y: m.t - 8, class: 'svgt', style: 'fill:#0f1e2b;font-size:11px' }, s, `${lab} ${Math.round(v)}s`);
   }
   $('wNote').textContent = `今日 00:00 至 ${hhmm(T)}；淺框為全日預估`;
-  $('wFoot').textContent = (lt ? `至此刻 ${fmt(lt)} 人次：平均候車 ${Math.round(L.waitSum / lt)} 秒，候車在上限內 ${pct(L.ok / lt)}，最長 ${Math.round(L.maxW)} 秒。` : '至此刻尚無搭乘。')
-    + `全日預估 ${fmt(S.tot)} 人次，平均 ${Math.round(S.waitSum / dt)} 秒、上限內 ${pct(S.ok / dt)}。`;
+  $('wFoot').textContent = `全日 ${fmt(S.tot)} 人次：平均候車 ${Math.round(S.waitSum / dt)} 秒，候車在上限內 ${pct(S.ok / dt)}。`
+    + (lt ? `今日至此刻 ${fmt(lt)} 人次，平均 ${Math.round(L.waitSum / lt)} 秒。` : '今日至此刻尚無搭乘。');
 }
 
 /* ---------- 起訖 ---------- */

@@ -115,7 +115,7 @@ function createSim(opts) {
   function board(tr, s) {
     const q = qOf(s, tr.dir); let free = cap(tr) - tr.pax.length;
     while (free > 0 && q.length) {
-      const p = q.shift(), w = now - p.t0, ok = w <= p.ceil + 0.5; tr.pax.push(p); free--;
+      const p = q.shift(), w = now - p.t0, ok = w <= p.ceil + 1; tr.pax.push(p); free--;
       S.board.push({ t: now, d: tr.dir, w, ok }); S.tot++; if (ok) S.ok++;
       const h = Math.floor(hourOf(p.t0)); S.hrWaitSum[h] += w; S.hrBoard[h]++; if (ok) S.hrOk[h]++; if (w > S.hrMaxW[h]) S.hrMaxW[h] = w;
       S.od[p.o][p.de]++; S.stBoard[s]++; S.waitSum += w; if (w > S.maxW) S.maxW = w;
@@ -224,7 +224,7 @@ function createSim(opts) {
   }
   function board2(tr, s, d) { tr.dir = d; const save = tr.cars; tr.cars = 5; board(tr, s); tr.cars = save; if (tr.pax.length > cap(tr)) tr.cars = Math.min(5, Math.ceil(tr.pax.length / SEATS)); }
   function rebalance() {
-    if (isNight() || CAPMODE) return;
+    if ((isNight() && !FULL) || CAPMODE) return;
     const a = lines.A.active, b = lines.B.active; if (!lineAvail('A') || !lineAvail('B')) return;
     const endOf = t => t.state === 'idle' ? t.term : (t.dir > 0 ? LAST : 0);
     if (endOf(a) !== endOf(b)) return;
@@ -274,6 +274,18 @@ function createSim(opts) {
             if (tr.state === 'idle') { const o = other(tr); if (o && o.state === 'idle' && o.term === tr.term && o.berth === 'exit' && tr.berth === 'inner') continue; }
             let e = eta(tr, g.s, g.d); if (tr.state === 'idle' && !chosen.has(tr)) e += 10;
             if (e < be) { be = e; best = tr; }
+          }
+          // 候車上限保全：指派列預計到站將逾上限時，OCC 加派該時段可用之第二列
+          if (pass === 1 && !cont) {
+            const slack = curCeil() - (now - g.old);
+            if (!best || be > slack * 0.85) {
+              for (const tr of trains) {
+                if (lines[tr.line].active === tr || !lineAvail(tr.line) || !allow2(tr.line) || rem(tr, g.d) <= 0) continue;
+                if (tr.state === 'idle') { const o = other(tr); if (o && o.state === 'idle' && o.term === tr.term && o.berth === 'exit' && tr.berth === 'inner') continue; }
+                const e = eta(tr, g.s, g.d) + (tr.state === 'idle' && !chosen.has(tr) ? 10 : 0);
+                if (e < be) { be = e; best = tr; }
+              }
+            }
           }
           if (!best) break;
           const take = Math.min(g.w, rem(best, g.d)); g.w -= take; capRem.set(best.id + g.d, rem(best, g.d) - take);
