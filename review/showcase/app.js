@@ -536,6 +536,7 @@ function syncPanel() {
         <div><dt>月台層</dt><dd>${esc(platform)}<small>EL ${pl ? elf(pl.el) : '—'}</small></dd></div>
       </dl></section>
       <section><h2>樓層</h2><ol class="floors">${storeys.slice().reverse().map(s => `<li><button type="button" data-f="${esc(s.code)}" class="${s.code === platform ? 'is-pl' : ''}"><b>${esc(s.code)}</b><span>${esc(s.use)}</span><em>EL ${elf(s.el)}</em><small>${fmt(s.n)} 件</small></button></li>`).join('')}</ol></section>`;
+    if (META.revision?.length) h += `<section class="rev"><h2>懸臂修正 2026-11-28 <small><a href="../../atlas/t4-rev/" target="_blank" rel="noopener">看修正圖組</a></small></h2><p class="rev-n">跨南 173 線改為懸臂鋼桁架，懸臂端不設落地柱。本頁 3D 模型仍為 BIM V1.6，以修正圖組為準。</p>${sheetCards(META.revision)}</section>`;
     if (META.renders?.length) h += `<section><h2>整站外觀與拆解 <small><a href="../../atlas/stations/#g0${META.id[1]}" target="_blank" rel="noopener">看本站全部圖檔</a></small></h2>${sheetCards(META.renders)}</section>`;
     if (META.design?.length) h += `<section><h2>設計圖冊 <small><a href="../../atlas/design/#g0${+META.id[1] + 1}" target="_blank" rel="noopener">看本站全冊</a></small></h2>${sheetCards(META.design)}</section>`;
     if (META.checks?.length) h += `<section><h2>模型與定案圖套疊</h2>${sheetCards(META.checks)}</section>`;
