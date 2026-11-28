@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虎頭埤纜車 營運儀表板｜運量與服務水準</title>
+<meta name="description" content="虎頭埤纜車 24 小時隨需發車營運儀表板：以定案運轉參數模擬全日運量、候車時間、隨需發車達成率與車隊狀態，並依虎頭埤歷史遊客月別比例展開全年運量。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><b>SKYTAXI</b><span>雲天新能源科技</span></a>
+  <div class="ttl">
+    <h1>虎頭埤纜車 營運儀表板</h1>
+    <p>運量與服務水準｜24 小時隨需發車｜數值為依定案運轉參數之模擬值</p>
+  </div>
+  <nav class="links"><a href="../sim/classic/">平面模擬</a><a href="../sim/3d/">3D 模擬</a><a href="../">回主頁</a></nav>
+</header>
+
+<section class="ctl" aria-label="情境設定">
+  <div class="grp"><span class="lb">年運量</span>
+    <div class="seg" id="segAnn" role="radiogroup">
+      <button data-v="650000" role="radio">保守 65 萬</button><button data-v="750000" role="radio" class="on">主情境 75 萬</button><button data-v="850000" role="radio">壓力 85 萬</button>
+    </div></div>
+  <div class="grp"><label class="lb" for="selDay">日型</label>
+    <select id="selDay"></select></div>
+  <div class="grp"><span class="lb">營運階段</span>
+    <div class="seg" id="segPh" role="radiogroup"><button data-v="2" role="radio" class="on">全線 T1–T4</button><button data-v="1" role="radio">第一階段 T1–T3</button></div></div>
+  <div class="grp"><span class="lb">單線停駛演練</span>
+    <div class="seg" id="segOut" role="radiogroup"><button data-v="" role="radio" class="on">無</button><button data-v="A" role="radio">A 線</button><button data-v="B" role="radio">B 線</button></div></div>
+</section>
+
+<main class="grid">
+  <section class="panel clock" aria-label="時刻">
+    <div class="dialwrap">
+      <svg id="dial" viewBox="0 0 300 300" role="slider" tabindex="0" aria-label="模擬時刻（方向鍵調整 10 分鐘）" aria-valuemin="0" aria-valuemax="1439"></svg>
+    </div>
+    <div class="play">
+      <button id="btnPlay" class="pri" aria-pressed="false">播放</button>
+      <div class="seg sm" id="segSpd"><button data-v="1">1×</button><button data-v="30" class="on">30×</button><button data-v="300">300×</button></div>
+      <div class="jump"><button data-j="7.83">07:50</button><button data-j="12">12:00</button><button data-j="21.83">21:50</button><button data-j="2.83">02:50</button></div>
+    </div>
+    <p class="mode" id="mode"></p>
+  </section>
+
+  <section class="panel kpis" aria-label="此刻指標">
+    <div class="kpi"><b id="kTot">—</b><span>今日累計載客</span><i id="kTotD"></i></div>
+    <div class="kpi"><b id="kWait">—</b><span>此刻候車人數</span><i id="kWaitD"></i></div>
+    <div class="kpi"><b id="kMaxW">—</b><span>此刻最長候車</span><i id="kCeil"></i></div>
+    <div class="kpi"><b id="kRate">—</b><span>隨需發車達成率</span><i>目標 98.0%（候車在上限內之人次 ÷ 搭乘人次）</i></div>
+    <div class="kpi"><b id="kCars">—</b><span>運行中車輛</span><i id="kFleet"></i></div>
+    <div class="kpi"><b id="kUtil">—</b><span>座位利用率</span><i>延人公里 ÷ 座位公里（今日累計）</i></div>
+  </section>
+
+  <section class="panel route" aria-label="路線即時位置">
+    <div class="ph"><h2>路線即時位置</h2><p>點選車站可篩選起訖與候車</p></div>
+    <svg id="route" viewBox="0 0 1000 250" role="img" aria-label="A、B 兩線車廂位置與各站候車人數"></svg>
+  </section>
+
+  <section class="panel hourly" aria-label="逐時運量">
+    <div class="ph"><h2>逐時搭乘人次與提供座位</h2><p id="hrNote">全日模擬；淺色為此刻之後的時段</p></div>
+    <div class="legend" id="lgHr"></div>
+    <svg id="hr" viewBox="0 0 720 240"></svg>
+    <details class="tbl"><summary>以表格檢視</summary><div id="hrTbl"></div></details>
+  </section>
+
+  <section class="panel waits" aria-label="候車分布">
+    <div class="ph"><h2>候車時間分布</h2><p id="wNote"></p></div>
+    <svg id="wd" viewBox="0 0 420 240"></svg>
+    <p class="foot" id="wFoot"></p>
+  </section>
+
+  <section class="panel od" aria-label="起訖分布">
+    <div class="ph"><h2>起訖人次（全日）</h2><p id="odNote">列為上車站、欄為下車站</p></div>
+    <div id="odGrid"></div>
+  </section>
+
+  <section class="panel fleet" aria-label="車隊狀態">
+    <div class="ph"><h2>車隊狀態</h2><p id="fleetNote"></p></div>
+    <div id="fleetBar"></div>
+    <h3 class="sub">維修時段</h3>
+    <svg id="maint" viewBox="0 0 820 92"></svg>
+    <table class="trains"><thead><tr><th>列</th><th>狀態</th><th>車數</th><th>乘客</th><th>位置</th></tr></thead><tbody id="trBody"></tbody></table>
+  </section>
+
+  <section class="panel annual" aria-label="全年運量">
+    <div class="ph"><h2>全年運量月別展開</h2><p>點選月份即模擬該月平均日</p></div>
+    <div class="legend" id="lgYr"></div>
+    <svg id="yr" viewBox="0 0 720 250"></svg>
+    <p class="foot" id="yrFoot"></p>
+  </section>
+
+  <section class="panel scen" aria-label="情境比較">
+    <div class="ph"><h2>三情境比較</h2><p>全年平均日，全線 T1–T4</p></div>
+    <table class="cmp" id="cmp"></table>
+  </section>
+
+  <section class="panel occ" aria-label="行控中心派車紀錄">
+    <details id="occ"><summary><h2>行控中心派車紀錄</h2><span id="occN"></span></summary><div class="log" id="log"></div></details>
+  </section>
+</main>
+
+<footer class="src">
+  <p><b>資料依據</b>　運轉參數：投資計畫書第四章營運計畫（全天候隨需發車）、第三章 3.3 纜車系統、介面控制值 FACTS V3.1；逐時分布與起訖比例同平面模擬設定。月別比例：臺南市政府觀光旅遊局統計年報表 2-2「主要觀光遊憩據點遊客人次－按月」虎頭埤風景區，民國 108、109、111、112、113 年合計 1,797,100 人次（110 年因防疫休園不計）；歷史遊客基礎量 356,491 人次。</p>
+  <p>本頁所有運量、候車與車隊數值皆為派車模擬結果，每次以固定亂數種子重算，同一設定結果相同。</p>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="engine.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

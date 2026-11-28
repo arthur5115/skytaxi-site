@@ -71,6 +71,15 @@ section{padding:96px 0}
 .card h3{font-size:17px;line-height:1.45}
 .card p{font-size:14px;color:var(--muted);flex:1}
 .card .go{font-size:14px;font-weight:700;margin-top:6px}
+.ops-now{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 22px;margin:0 0 22px;text-decoration:none}
+.ops-now .lv{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em}
+.ops-now .lv::before{content:"";width:8px;height:8px;border-radius:50%;background:#3fc28f;box-shadow:0 0 0 4px rgba(63,194,143,.25)}
+.ops-now .it{display:flex;flex-direction:column;line-height:1.25}
+.ops-now .it b{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:600;letter-spacing:.02em}
+.ops-now .it span{font-size:12px;opacity:.72}
+.ops-now .go{margin-left:auto;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 18px}
+.ops-now:hover .go{background:#fff;color:var(--ink)}
+@media (max-width:640px){.ops-now .go{margin-left:0}}
 .company{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .company dl{display:grid;grid-template-columns:7.5em 1fr;row-gap:12px;font-size:15.5px}
 .company dt{color:var(--muted)}
@@ -148,6 +157,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div><div class="kicker">Interactive</div><h2>互動展示</h2></div>
       <p>以動態模擬、BIM 模型、站體展示館與圖冊呈現纜車的營運方式與四站設計，可在瀏覽器中直接操作觀看。</p>
     </div>
+    <a class="ops-now" href="ops/" aria-label="開啟纜車營運儀表板">
+      <span class="lv">此刻營運｜模擬值</span>
+      <span class="it"><b data-ops="time">--:--</b><span data-ops="mode">載入中</span></span>
+      <span class="it"><b data-ops="tot">—</b><span>今日累計載客（人次）</span></span>
+      <span class="it"><b data-ops="wait">—</b><span>此刻候車（人）</span></span>
+      <span class="it"><b data-ops="cars">—</b><span>運行中車輛／22 輛</span></span>
+      <span class="it"><b><span data-ops="rate" style="font-size:inherit;opacity:1">—</span>%</b><span>隨需發車達成率</span></span>
+      <span class="go">營運儀表板 →</span>
+    </a>
     <div class="cards">
       <a class="card" href="hutoupi/">
         <div class="th" style="background-image:url('hutoupi/img/t2-pool.jpg')"></div>
@@ -161,9 +179,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="th" style="background-image:url('hutoupi/img/t4-r2.jpg')"></div>
         <div class="bd"><span class="tag">原理說明</span><h3>纜車如何運行</h3><p>以側立面動態圖解說明車廂進出站與往返方式。</p><span class="go">開始觀看 →</span></div>
       </a>
-      <a class="card" href="sim/classic/">
-        <div class="th" style="background-image:url('hutoupi/img/t3-r2.jpg')"></div>
-        <div class="bd"><span class="tag">平面模擬</span><h3>全天候隨需發車｜營運動態模擬</h3><p>以路線圖呈現 24 小時的發車節奏與載客情形。</p><span class="go">開始觀看 →</span></div>
+      <a class="card" href="ops/">
+        <div class="th" style="background-image:url('img/ops-thumb.jpg')"></div>
+        <div class="bd"><span class="tag">營運儀表板</span><h3>纜車營運儀表板｜運量與服務水準</h3><p>24 小時隨需發車的運量、候車與車隊狀態，可切換情境、逐時播放；平面模擬由此進入。</p><span class="go">開啟儀表板 →</span></div>
       </a>
       <a class="card" href="https://review.skytaxi.com.tw/bim/">
         <div class="th" style="background-image:url('img/bim-thumb.jpg')"></div>
@@ -219,5 +237,7 @@ addEventListener('scroll',f,{passive:true});f();
 .sk-ver span,.sk-ver a{padding:9px 14px;text-decoration:none}.sk-ver span{background:#17302a;color:#fff}.sk-ver a{color:#17302a}.sk-ver a:hover{background:#eef2ef}
 @media print{.sk-ver{display:none}}</style>
 <nav class="sk-ver" aria-label="版本切換"><span aria-current="page">資料版</span><a href="brand/">形象版</a></nav>
+<script src="ops/engine.js?v=1" defer></script>
+<script src="ops/now.js?v=1" defer></script>
 </body>
 </html>
