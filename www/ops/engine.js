@@ -58,7 +58,7 @@ function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let 
 
 /* opts: phase 1|2, daily（日叫車人次）, cap（連續派車檢核）, seed */
 function createSim(opts) {
-  const PH = opts.phase === 1 ? 1 : 2, DAILY = opts.daily, CAPMODE = !!opts.cap, OUT = opts.outage || null;
+  const PH = opts.phase === 1 ? 1 : 2, DAILY = opts.daily, CAPMODE = !!opts.cap, OUT = opts.outage === 'A' || opts.outage === 'B' ? opts.outage : null, FULL = opts.outage === 'AB';
   const rng = mulberry(opts.seed || 20261129);
   const { LAST, TRIP } = buildTrips(PH);
   const timeTo = (d, s) => TRIP[d].arr[s];
@@ -85,10 +85,10 @@ function createSim(opts) {
 
   const hourOf = t => ((t % 86400) + 86400) % 86400 / 3600;
   const isNight = (t = now) => { const h = hourOf(t); return h >= 22 || h < 8; };
-  const maintLine = (t = now) => { if (OUT) return OUT; const h = hourOf(t); if (h >= 22 || h < 3) return 'A'; if (h < 8) return 'B'; return null; };
+  const maintLine = (t = now) => { if (OUT) return OUT; if (FULL) return null; const h = hourOf(t); if (h >= 22 || h < 3) return 'A'; if (h < 8) return 'B'; return null; };
   const lineAvail = L => maintLine() !== L;
   const allow2 = L => PH === 2 && !isNight() && lineAvail(L);
-  const curCeil = () => (isNight() || OUT) ? CEIL[PH].one : CEIL[PH].two;
+  const curCeil = () => FULL ? CEIL[PH].two : (isNight() || OUT) ? CEIL[PH].one : CEIL[PH].two;
   const other = tr => lines[tr.line].trains.find(x => x !== tr);
   lastMaint = maintLine();
 

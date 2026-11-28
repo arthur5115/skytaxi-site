@@ -20,6 +20,7 @@ let T = Q0.has('t') ? +Q0.get('t') * 3600 : Math.min(86399, tp.sec);
 let playing = false, SPD = 30, selSt = null;
 const dayCache = new Map();
 let live = null, day = null;
+const OUT1 = () => cfg.out === 'A' || cfg.out === 'B', FULL2 = () => cfg.out === 'AB';
 const key = c => `${c.ann}|${c.day}|${c.ph}|${c.out}`;
 
 function getDay(c) {
@@ -79,12 +80,13 @@ function drawDial() {
   }
   for (let h = 0; h < 24; h += 3) { const [x, y] = pt(h * 3600, 141); el('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'svgt svgn', style: 'font-size:13px;fill:#5b6b78' }, s, String(h).padStart(2, '0')); }
   // 維修時段
-  const out = cfg.out;
+  const out = /^[AB]$/.test(cfg.out) ? cfg.out : '', full = cfg.out === 'AB';
   const ring = (L, r, t0, t1) => el('path', { d: arcPath(t0, t1, r), stroke: C[L], 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'butt', 'data-tip': `<b>${L} 線維修時段</b><br>${hhmm(t0)}–${hhmm(t1)}` }, s);
   if (out) { el('circle', { cx: DC, cy: DC, r: 84, stroke: C[out], 'stroke-width': 6, fill: 'none', 'stroke-dasharray': '3 3', 'data-tip': `<b>${out} 線全日停駛演練</b>` }, s); }
+  else if (full) { el('circle', { cx: DC, cy: DC, r: 84, stroke: C.jade || '#1f9e78', 'stroke-width': 6, fill: 'none', 'data-tip': '<b>雙線全日運轉演練</b><br>夜間不排維修時段' }, s); }
   else { ring('A', 84, 22 * 3600, 3 * 3600); ring('B', 84, 3 * 3600, 8 * 3600); }
   const [ax, ay] = pt(0.5 * 3600, 72), [bx, by] = pt(5.5 * 3600, 72);
-  if (!out) { el('text', { x: ax, y: ay + 4, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:11px' }, s, 'A'); el('text', { x: bx, y: by + 4, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:11px' }, s, 'B'); }
+  if (!out && !full) { el('text', { x: ax, y: ay + 4, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:11px' }, s, 'A'); el('text', { x: bx, y: by + 4, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:11px' }, s, 'B'); }
   dialHand = el('g', {}, s);
   el('text', { id: 'dT', x: DC, y: DC + 6, 'text-anchor': 'middle', class: 'svgn', style: 'font-size:46px;fill:#0f1e2b' }, s);
   el('text', { id: 'dS', x: DC, y: DC + 30, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:12px' }, s);
@@ -97,7 +99,7 @@ function updDial() {
   el('line', { x1: x0, y1: y0, x2: x, y2: y, stroke: C.ink, 'stroke-width': 2 }, dialHand);
   el('circle', { cx: x, cy: y, r: 7, fill: C.ink, stroke: '#fff', 'stroke-width': 2 }, dialHand);
   $('dT').textContent = hhmm(T);
-  $('dS').textContent = live.isNight() || cfg.out ? (cfg.out ? `${cfg.out} 線停駛｜單線服務` : `夜間｜${live.maintLine()} 線維修`) : '日間｜兩線待命';
+  $('dS').textContent = OUT1() ? `${cfg.out} 線停駛｜單線服務` : FULL2() ? (live.isNight() ? '夜間｜兩線待命' : '日間｜兩線待命') : live.isNight() ? `夜間｜${live.maintLine()} 線維修` : '日間｜兩線待命';
   const d = $('dial'); d.setAttribute('aria-valuenow', Math.floor(T / 60)); d.setAttribute('aria-valuetext', hhmm(T));
 }
 (function dialInput() {
@@ -131,18 +133,18 @@ function renderKpis() {
   const nq = live.Q.map(q => q.e.length + q.w.length);
   $('kWaitD').textContent = nq.slice(0, live.LAST + 1).map((n, i) => `T${i + 1} ${n}`).join('　');
   const kb = $('kMaxW'); kb.innerHTML = Math.round(w.maxW) + '<small>秒</small>'; kb.className = stCls(w.maxW, ceil * 0.6, ceil);
-  $('kCeil').textContent = `隨需候車上限 ${Math.round(ceil)} 秒（${(live.isNight() || cfg.out) ? '單線服務' : '兩線待命'}）`;
+  $('kCeil').textContent = `隨需候車上限 ${Math.round(ceil)} 秒（${ceil > live.CEIL.two + 1 ? '單線服務' : '兩線待命'}）`;
   const r = S.tot ? S.ok / S.tot : 1, rb = $('kRate'); rb.innerHTML = (S.tot ? (r * 100).toFixed(1) : '—') + '<small>%</small>'; rb.className = S.tot ? stCls(r, 0.98, 0.95, true) : '';
   const f = fleetCounts(); $('kCars').innerHTML = f.run + `<small>／${f.total} 輛</small>`;
   $('kFleet').textContent = `營運 ${f.total - f.spare}＋備用 ${f.spare}；運行中 ${live.trains.filter(t => t.state === 'trip').length} 列`;
   $('kUtil').innerHTML = (S.seatKm ? (S.paxKm / S.seatKm * 100).toFixed(1) : '—') + '<small>%</small>';
-  $('mode').textContent = cfg.out ? `${cfg.out} 線全日停駛演練：另一線全日服務，候車上限 ${Math.round(live.CEIL.one)} 秒。`
+  $('mode').textContent = FULL2() ? `雙線全日運轉演練：夜間不排維修時段，兩線全天候待命（夜間每線一列），候車上限全日 ${Math.round(live.CEIL.two)} 秒。` : OUT1() ? `${cfg.out} 線全日停駛演練：另一線全日服務，候車上限 ${Math.round(live.CEIL.one)} 秒。`
     : live.isNight() ? `夜間 22:00–08:00：${live.maintLine()} 線維修時段，另一線一列服務全線，候車上限 ${Math.round(live.CEIL.one)} 秒。`
       : `日間 08:00–22:00：兩線待命${cfg.ph === 2 ? '，客量高時每線最多兩列連續派車' : ''}，候車上限 ${Math.round(live.CEIL.two)} 秒。`;
 }
 
 /* ---------- 路線圖 ---------- */
-const RX = ch => 70 + ch / 1874.6 * 860, YA = 100, YB = 160;
+const RX = ch => 96 + ch / 1874.6 * 840, YA = 100, YB = 160;
 function berthCh(tr) {
   if (tr.state !== 'idle') return tr.pos;
   const base = E.ST[tr.term].ch, out = tr.term === 0 ? -1 : 1;
@@ -157,7 +159,7 @@ function renderRoute() {
     const av = live.lineAvail(L), y = lineY[L];
     el('line', { x1: RX(-60), x2: RX(E.ST[last].ch + 60), y1: y, y2: y, stroke: av ? C[L] : C.faint, 'stroke-width': av ? 3 : 2, 'stroke-dasharray': av ? '' : '6 5' }, s);
     if (last === 2) el('line', { x1: RX(1095.2), x2: RX(1874.6), y1: y, y2: y, stroke: '#e3e8eb', 'stroke-width': 2, 'stroke-dasharray': '2 6' }, s);
-    el('text', { x: 18, y: y + 4, class: 'svgt', style: `font-weight:700;fill:${av ? C.ink : C.faint}` }, s, L + ' 線');
+    el('text', { x: 6, y: y + 4, class: 'svgt', style: `font-weight:700;fill:${av ? C.ink : C.faint}` }, s, L + ' 線');
     if (!av) el('text', { x: RX(E.ST[last].ch / 2), y: y - 8, 'text-anchor': 'middle', class: 'svgt' }, s, cfg.out ? '全日停駛演練' : (L === 'A' ? '維修時段 22:00–03:00' : '維修時段 03:00–08:00'));
   }
   // 車站
@@ -194,7 +196,7 @@ function renderRoute() {
     if (fill > 0) el('rect', { x: x + 3, y: y + 2, width: Math.max(1, (wpx - 6) * fill), height: 3, rx: 1.5, fill: '#fff' }, g);
     for (let c = 1; c < tr.cars; c++) el('line', { x1: x + 3 + c * 9, x2: x + 3 + c * 9, y1: y - 6, y2: y - 1, stroke: 'rgba(255,255,255,.6)' }, g);
     if (tr.state === 'trip') { const ax = tr.dir > 0 ? x + wpx + 4 : x - 4, d = tr.dir > 0 ? 1 : -1; el('path', { d: `M${ax} ${y - 5}L${ax + d * 6} ${y}L${ax} ${y + 5}Z`, fill: col }, g); }
-    el('text', { x: x + wpx / 2, y: tr.line === 'A' ? y - 13 : y + 22, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:11px' }, g, `${tr.id}${tr.pax.length ? '・' + tr.pax.length + '人' : ''}`);
+    el('text', { x: x + wpx / 2, y: ((tr.line === 'A') !== (tr.state === 'idle' && tr.berth === 'exit')) ? y - 13 : y + 22, 'text-anchor': 'middle', class: 'svgt', style: 'font-size:11px' }, g, `${tr.id}${tr.pax.length ? '・' + tr.pax.length + '人' : ''}`);
   }
 }
 function stateTxt(tr) { if (tr.state === 'trip') { const g = tr.trip.segs[tr.seg]; return g && g.type === 'dwell' ? `停靠 T${g.st + 1}` : (tr.dir > 0 ? '東行運行' : '西行運行'); } return live.lineAvail(tr.line) ? '端站待命' : '維修時段存車'; }
@@ -297,7 +299,8 @@ function drawMaint() {
     el('rect', { x: X(0), y, width: X(24) - X(0), height: 18, rx: 3, fill: '#f2f5f4' }, s);
     for (const [a, b] of spans) el('rect', { x: X(a), y, width: X(b) - X(a), height: 18, rx: 3, fill: C[L], 'data-tip': tip }, s);
   };
-  if (cfg.out) { row('A', 12, cfg.out === 'A' ? [[0, 24]] : [], '<b>A 線全日停駛演練</b>'); row('B', 40, cfg.out === 'B' ? [[0, 24]] : [], '<b>B 線全日停駛演練</b>'); }
+  if (FULL2()) { row('A', 12, [], ''); row('B', 40, [], ''); el('text', { x: 444, y: 34, 'text-anchor': 'middle', class: 'svgt' }, s, '雙線全日運轉演練：不排維修時段'); }
+  else if (OUT1()) { row('A', 12, cfg.out === 'A' ? [[0, 24]] : [], '<b>A 線全日停駛演練</b>'); row('B', 40, cfg.out === 'B' ? [[0, 24]] : [], '<b>B 線全日停駛演練</b>'); }
   else { row('A', 12, [[0, 3], [22, 24]], '<b>A 線維修時段</b><br>22:00–03:00'); row('B', 40, [[3, 8]], '<b>B 線維修時段</b><br>03:00–08:00'); }
   el('line', { id: 'mNow', x1: X(T / 3600), x2: X(T / 3600), y1: 4, y2: 70, stroke: C.ink, 'stroke-width': 2 }, s);
   window._mX = X;

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -29,8 +29,8 @@
     <select id="selDay"></select></div>
   <div class="grp"><span class="lb">營運階段</span>
     <div class="seg" id="segPh" role="radiogroup"><button data-v="2" role="radio" class="on">全線 T1–T4</button><button data-v="1" role="radio">第一階段 T1–T3</button></div></div>
-  <div class="grp"><span class="lb">單線停駛演練</span>
-    <div class="seg" id="segOut" role="radiogroup"><button data-v="" role="radio" class="on">無</button><button data-v="A" role="radio">A 線</button><button data-v="B" role="radio">B 線</button></div></div>
+  <div class="grp"><span class="lb">運轉演練</span>
+    <div class="seg" id="segOut" role="radiogroup"><button data-v="" role="radio" class="on" title="日間兩線待命；夜間 A、B 線輪流維修">標準（夜間輪修）</button><button data-v="AB" role="radio" title="夜間不排維修，兩線全天候待命">雙線全日</button><button data-v="A" role="radio" title="A 線全日停駛，B 線單線服務">A 線停駛</button><button data-v="B" role="radio" title="B 線全日停駛，A 線單線服務">B 線停駛</button></div></div>
 </section>
 
 <main class="grid">
@@ -108,7 +108,7 @@
   <p>本頁所有運量、候車與車隊數值皆為派車模擬結果，每次以固定亂數種子重算，同一設定結果相同。</p>
 </footer>
 <div id="tip" role="tooltip" hidden></div>
-<script src="engine.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="engine.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
