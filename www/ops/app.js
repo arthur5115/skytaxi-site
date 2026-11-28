@@ -251,45 +251,49 @@ function barPath(x, y, w, h) { const r = Math.min(4, w / 2, h); return `M${x} ${
 
 /* ---------- 候車分布 ---------- */
 function renderWaits() {
-  const s = clear($('wd')), W = 420, H = 240, m = { l: 40, r: 10, t: 22, b: 28 }, S = day.S, bins = S.waitBins, n = bins.length;
-  const tot = bins.reduce((a, b) => a + b, 0) || 1, ys = bins.map(b => b / tot);
-  const ymax = nice(Math.max(...ys) * 1.08);
-  axes(s, W, H, m, ymax, 4, v => Math.round(v * 100) + '%');
+  const s = clear($('wd')), W = 420, H = 240, m = { l: 40, r: 10, t: 22, b: 28 }, S = day.S, L = live.S, n = S.waitBins.length;
+  const ymax = nice(Math.max(...S.waitBins, ...L.waitBins, 1) * 1.08);
+  axes(s, W, H, m, ymax, 4, v => fmt(v));
   const bw = (W - m.l - m.r) / n, Y = v => H - m.b - (H - m.t - m.b) * v / ymax;
-  ys.forEach((v, i) => {
-    const x = m.l + i * bw, hgt = Y(0) - Y(v);
-    if (hgt > 0) el('path', { d: barPath(x + 2, Y(v), bw - 4, hgt), fill: C.teal }, s);
-    el('rect', { x, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent', 'data-tip': `<b>候車 ${i}${i === n - 1 ? ' 分鐘以上' : '–' + (i + 1) + ' 分鐘'}</b><br>${fmt(bins[i])} 人次（${pct(v)}）` }, s);
+  const lt = L.tot || 0, dt = S.tot || 1;
+  for (let i = 0; i < n; i++) {
+    const x = m.l + i * bw, dv = S.waitBins[i], lv = L.waitBins[i];
+    if (dv > 0) el('path', { d: barPath(x + 2.5, Y(dv), bw - 5, Y(0) - Y(dv)), fill: '#f1f7f9', stroke: C.tealL, 'stroke-width': 1, 'stroke-dasharray': '3 2' }, s);
+    if (lv > 0) el('path', { d: barPath(x + 2, Y(lv), bw - 4, Y(0) - Y(lv)), fill: C.teal }, s);
+    const lab = `候車 ${i}${i === n - 1 ? ' 分鐘以上' : '–' + (i + 1) + ' 分鐘'}`;
+    el('rect', { x, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent', 'data-tip': `<b>${lab}</b><br>至此刻 ${fmt(lv)} 人次${lt ? '（' + pct(lv / lt) + '）' : ''}<br>全日預估 ${fmt(dv)} 人次（${pct(dv / dt)}）` }, s);
     if (i % 2 === 0) el('text', { x: x + bw / 2, y: H - 10, 'text-anchor': 'middle', class: 'svgt svgn', style: 'font-size:12px' }, s, i + (i === n - 1 ? '+' : ''));
-  });
+  }
   el('text', { x: W - m.r, y: H - 10, 'text-anchor': 'end', class: 'svgt', style: 'font-size:11px' }, s, '分鐘');
   for (const [v, lab] of [[day.ceil.two, '日間上限'], [day.ceil.one, '夜間上限']]) {
     const x = m.l + v / 60 * bw;
     el('line', { x1: x, x2: x, y1: m.t - 6, y2: H - m.b, stroke: C.ink, 'stroke-dasharray': '3 3' }, s);
-    el('text', { x: x + 4, y: m.t - 8 + (lab === '夜間上限' ? 0 : 0), class: 'svgt', style: 'fill:#0f1e2b;font-size:11px' }, s, `${lab} ${Math.round(v)}s`);
+    el('text', { x: x + 4, y: m.t - 8, class: 'svgt', style: 'fill:#0f1e2b;font-size:11px' }, s, `${lab} ${Math.round(v)}s`);
   }
-  $('wNote').textContent = '全日搭乘人次之候車時間';
-  $('wFoot').textContent = `全日平均候車 ${Math.round(S.waitSum / (S.tot || 1))} 秒；候車在上限內 ${pct(S.ok / (S.tot || 1))}；最長 ${Math.round(S.maxW)} 秒。`;
+  $('wNote').textContent = `今日 00:00 至 ${hhmm(T)}；淺框為全日預估`;
+  $('wFoot').textContent = (lt ? `至此刻 ${fmt(lt)} 人次：平均候車 ${Math.round(L.waitSum / lt)} 秒，候車在上限內 ${pct(L.ok / lt)}，最長 ${Math.round(L.maxW)} 秒。` : '至此刻尚無搭乘。')
+    + `全日預估 ${fmt(S.tot)} 人次，平均 ${Math.round(S.waitSum / dt)} 秒、上限內 ${pct(S.ok / dt)}。`;
 }
 
 /* ---------- 起訖 ---------- */
 function renderOD() {
-  const g = $('odGrid'), n = live.LAST + 1, od = day.S.od;
-  let mx = 1; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) mx = Math.max(mx, od[i][j]);
+  const g = $('odGrid'), n = live.LAST + 1, od = live.S.od, dod = day.S.od;
+  let mx = 1, lt = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { mx = Math.max(mx, dod[i][j]); lt += od[i][j]; }
   g.style.gridTemplateColumns = `3.2em repeat(${n},1fr)`;
   let h = '<div></div>'; for (let j = 0; j < n; j++) h += `<div class="h">往 T${j + 1}</div>`;
   for (let i = 0; i < n; i++) {
     h += `<div class="r">T${i + 1}</div>`;
     for (let j = 0; j < n; j++) {
       if (i === j) { h += '<div class="c na" aria-hidden="true"></div>'; continue; }
-      const v = od[i][j], u = v / mx, bg = mixc('#eaf3f6', '#0b4f66', u), fg = u > 0.5 ? '#fff' : C.ink;
+      const v = od[i][j], u = Math.min(1, v / mx), bg = v ? mixc('#eaf3f6', '#0b4f66', u) : '#fff', fg = u > 0.5 ? '#fff' : C.ink;
       const sel = selSt !== null && (i === selSt || j === selSt);
       const dim = selSt !== null && !sel ? 'opacity:.35;' : '';
-      h += `<div class="c${sel ? ' sel' : ''}" style="background:${bg};color:${fg};${dim}" data-tip="<b>T${i + 1} ${ST_NAME[i]} → T${j + 1} ${ST_NAME[j]}</b><br>${fmt(v)} 人次（${pct(v / (day.tot || 1))}）">${fmt(v)}</div>`;
+      const bd = v ? '' : 'box-shadow:inset 0 0 0 1px #dfe5ea;';
+      h += `<div class="c${sel ? ' sel' : ''}" style="background:${bg};color:${fg};${bd}${dim}" data-tip="<b>T${i + 1} ${ST_NAME[i]} → T${j + 1} ${ST_NAME[j]}</b><br>至此刻 ${fmt(v)} 人次${lt ? '（' + pct(v / lt) + '）' : ''}<br>全日預估 ${fmt(dod[i][j])} 人次">${fmt(v)}</div>`;
     }
   }
   g.innerHTML = h;
-  $('odNote').textContent = selSt === null ? '列為上車站、欄為下車站；點選路線圖車站可篩選' : `已篩選 T${selSt + 1} ${ST_NAME[selSt]}（再點一次取消）`;
+  $('odNote').textContent = selSt === null ? `今日 00:00 至 ${hhmm(T)} 累計；列為上車站、欄為下車站；點選路線圖車站可篩選` : `已篩選 T${selSt + 1} ${ST_NAME[selSt]}（再點一次取消）；至 ${hhmm(T)} 累計`;
 }
 function mixc(a, b, u) { const p = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)); const A = p(a), B = p(b); return 'rgb(' + A.map((x, i) => Math.round(x + (B[i] - x) * u)).join(',') + ')'; }
 
@@ -393,7 +397,7 @@ $('occ').addEventListener('toggle', renderLog);
 })();
 
 /* ---------- 主迴圈 ---------- */
-function renderLive() { updDial(); renderKpis(); renderRoute(); renderFleet(); renderLog(); const mn = $('mNow'); if (mn) { const x = window._mX(T / 3600); mn.setAttribute('x1', x); mn.setAttribute('x2', x); } renderHourly(); if (Math.floor(T / 3600) !== lastHr) { lastHr = Math.floor(T / 3600); drawDial(); } }
+function renderLive() { updDial(); renderKpis(); renderRoute(); renderFleet(); renderWaits(); renderOD(); renderLog(); const mn = $('mNow'); if (mn) { const x = window._mX(T / 3600); mn.setAttribute('x1', x); mn.setAttribute('x2', x); } renderHourly(); if (Math.floor(T / 3600) !== lastHr) { lastHr = Math.floor(T / 3600); drawDial(); } }
 let lastHr = -1;
 function renderAll() { lastHr = Math.floor(T / 3600); drawDial(); renderKpis(); renderRoute(); renderHourly(); renderWaits(); renderOD(); renderFleet(); drawMaint(); renderAnnual(); renderCmp(); renderLog(); }
 let last = performance.now(), acc = 0;
