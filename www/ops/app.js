@@ -211,28 +211,40 @@ function axes(s, W, H, m, ymax, ticks, fmtY) {
 }
 const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v || 1))); for (const k of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * p >= v) return k * p; return 10 * p; };
 function renderHourly() {
-  const s = clear($('hr')), W = 720, H = 240, m = { l: 44, r: 54, t: 14, b: 26 }, S = day.S;
+  const s = clear($('hr')), W = 720, H = 240, m = { l: 44, r: 54, t: 14, b: 26 }, S = day.S, L = live.S;
   const seats = S.hrSeatE.map((v, i) => v + S.hrSeatW[i]), calls = S.hrCalls;
+  const lSeats = L.hrSeatE.map((v, i) => v + L.hrSeatW[i]), lCalls = L.hrCalls;
   const ymax = nice(Math.max(...seats, ...calls) * 1.05);
   axes(s, W, H, m, ymax, 4, v => fmt(v));
-  const bw = (W - m.l - m.r) / 24, Y = v => H - m.b - (H - m.t - m.b) * v / ymax, nowH = T / 3600;
+  const bw = (W - m.l - m.r) / 24, Y = v => H - m.b - (H - m.t - m.b) * v / ymax, nowH = T / 3600, cur = Math.floor(nowH);
+  const hh = h => String(h).padStart(2, '0');
   for (let h = 0; h < 24; h++) {
-    const x = m.l + h * bw, past = h + 1 <= nowH, hgt = Math.max(0, Y(0) - Y(calls[h]));
-    const tip = `<b>${String(h).padStart(2, '0')}:00–${String(h + 1).padStart(2, '0')}:00</b><br>叫車 ${fmt(calls[h])} 人次<br>提供座位 ${fmt(seats[h])} 座（東 ${fmt(S.hrSeatE[h])}／西 ${fmt(S.hrSeatW[h])}）<br>平均候車 ${S.hrBoard[h] ? Math.round(S.hrWaitSum[h] / S.hrBoard[h]) : '—'} 秒`;
-    if (hgt > 0) el('path', { d: barPath(x + 2, Y(calls[h]), bw - 4, hgt), fill: past ? C.teal : C.tealL }, s);
+    const x = m.l + h * bw;
+    // 當日模擬預估：淺框
+    if (h >= cur && calls[h] > 0) el('path', { d: barPath(x + 2.5, Y(calls[h]), bw - 5, Y(0) - Y(calls[h])), fill: '#f1f7f9', stroke: C.tealL, 'stroke-width': 1, 'stroke-dasharray': h > cur ? '3 2' : '' }, s);
+    // 已發生：實心
+    const v = h < cur ? lCalls[h] : h === cur ? lCalls[h] : 0, hgt = Y(0) - Y(v);
+    if (v > 0) el('path', { d: barPath(x + 2, Y(v), bw - 4, hgt), fill: C.teal }, s);
+    let tip = `<b>${hh(h)}:00–${hh(h + 1)}:00</b>`;
+    if (h < cur) tip += `<br>叫車 ${fmt(lCalls[h])} 人次<br>提供座位 ${fmt(lSeats[h])} 座（東 ${fmt(L.hrSeatE[h])}／西 ${fmt(L.hrSeatW[h])}）<br>平均候車 ${L.hrBoard[h] ? Math.round(L.hrWaitSum[h] / L.hrBoard[h]) : '—'} 秒`;
+    else if (h === cur) tip += `（進行中，至 ${hhmm(T)}）<br>叫車 ${fmt(lCalls[h])} 人次｜本時段預估 ${fmt(calls[h])}<br>已提供座位 ${fmt(lSeats[h])} 座｜本時段預估 ${fmt(seats[h])}`;
+    else tip += `（預估）<br>叫車 ${fmt(calls[h])} 人次<br>提供座位 ${fmt(seats[h])} 座`;
     el('rect', { x, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent', 'data-tip': tip }, s);
-    if (h % 3 === 0) el('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle', class: 'svgt svgn', style: 'font-size:12px' }, s, String(h).padStart(2, '0'));
+    if (h % 3 === 0) el('text', { x: x + bw / 2, y: H - 8, 'text-anchor': 'middle', class: 'svgt svgn', style: 'font-size:12px' }, s, hh(h));
   }
-  let d = ''; seats.forEach((v, h) => { d += (h ? 'L' : 'M') + (m.l + h * bw + bw / 2) + ' ' + Y(v); });
-  el('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round', 'pointer-events': 'none' }, s);
-  const hm = seats.indexOf(Math.max(...seats));
+  const cx = h => m.l + h * bw + bw / 2;
+  if (cur > 0) { let d = ''; for (let h = 0; h < cur; h++) d += (h ? 'L' : 'M') + cx(h) + ' ' + Y(lSeats[h]); el('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round', 'pointer-events': 'none' }, s); }
+  { let d = ''; for (let h = Math.max(0, cur - 1); h < 24; h++) d += (h === Math.max(0, cur - 1) ? 'M' : 'L') + cx(h) + ' ' + Y(h < cur ? lSeats[h] : seats[h]); el('path', { d, fill: 'none', stroke: C.faint, 'stroke-width': 1.5, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }, s); }
   el('text', { x: W - m.r + 6, y: Y(seats[23]) + 4, class: 'svgt', style: 'fill:#0f1e2b;font-size:11.5px' }, s, '提供座位');
   const xn = m.l + nowH * bw;
   el('line', { x1: xn, x2: xn, y1: m.t - 4, y2: H - m.b, stroke: C.ink, 'stroke-dasharray': '3 3', 'pointer-events': 'none' }, s);
-  el('text', { x: xn + 4, y: m.t + 2, class: 'svgt', style: 'fill:#0f1e2b;font-size:11px' }, s, '此刻 ' + hhmm(T));
-  $('lgHr').innerHTML = `<span><i style="background:${C.teal}"></i>叫車人次（每小時）</span><span><i class="ln" style="background:${C.ink}"></i>提供座位（兩方向合計）</span><span>座位峰值 ${String(hm).padStart(2, '0')} 時 ${fmt(seats[hm])} 座</span>`;
-  let tb = '<table><thead><tr><th>時段</th><th>叫車</th><th>提供座位</th><th>平均候車(秒)</th><th>上限內比率</th></tr></thead><tbody>';
-  for (let h = 0; h < 24; h++) tb += `<tr><td>${String(h).padStart(2, '0')}:00</td><td>${fmt(calls[h])}</td><td>${fmt(seats[h])}</td><td>${S.hrBoard[h] ? Math.round(S.hrWaitSum[h] / S.hrBoard[h]) : '—'}</td><td>${S.hrBoard[h] ? pct(S.hrOk[h] / S.hrBoard[h]) : '—'}</td></tr>`;
+  el('text', { x: xn + 4, y: m.t + 2, class: 'svgt', style: 'fill:#0f1e2b;font-size:11px;paint-order:stroke;stroke:#fff;stroke-width:4px' }, s, '此刻 ' + hhmm(T));
+  const sumC = lCalls.reduce((p, q) => p + q, 0), sumS = lSeats.reduce((p, q) => p + q, 0);
+  $('lgHr').innerHTML = `<span><i style="background:${C.teal}"></i>叫車人次（已發生）</span><span><i style="background:#f1f7f9;box-shadow:inset 0 0 0 1px ${C.tealL}"></i>當日模擬預估</span><span><i class="ln" style="background:${C.ink}"></i>提供座位（兩方向合計）</span><span>今日至此刻：叫車 ${fmt(sumC)} 人次、提供座位 ${fmt(sumS)} 座</span>`;
+  $('hrNote').textContent = '播放時逐時累積；淺框為此刻之後的當日模擬預估';
+  let tb = '<table><thead><tr><th>時段</th><th>狀態</th><th>叫車</th><th>提供座位</th><th>平均候車(秒)</th><th>上限內比率</th></tr></thead><tbody>';
+  for (let h = 0; h < 24; h++) { const X = h <= cur ? L : S, st = h < cur ? '已發生' : h === cur ? '進行中' : '預估';
+    tb += `<tr><td>${hh(h)}:00</td><td>${st}</td><td>${fmt(X.hrCalls[h])}</td><td>${fmt(X.hrSeatE[h] + X.hrSeatW[h])}</td><td>${X.hrBoard[h] ? Math.round(X.hrWaitSum[h] / X.hrBoard[h]) : '—'}</td><td>${X.hrBoard[h] ? pct(X.hrOk[h] / X.hrBoard[h]) : '—'}</td></tr>`; }
   $('hrTbl').innerHTML = tb + '</tbody></table>';
 }
 function barPath(x, y, w, h) { const r = Math.min(4, w / 2, h); return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`; }
