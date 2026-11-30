@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纜車營運最優解展示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  交通營運單位的內部簡報：結論先行、數字說話、冷靜
+   IDEA   行車調度室牆上的「運行圖」——橫軸時間、縱軸車站，每條斜線是一列車
+   PICTURE 連假尖峰日 90 分鐘運行圖，現行定案與推薦解切換；下方珊瑚色為月台候車人數
+   COLOUR 首屏深綠底、白與萊姆白，珊瑚只標問題；其下白底
+   TYPE   Inter Tight 數字＋Noto Sans TC；版面：結論橫列、寬圖、底部數字列 */
+:root{color-scheme:light dark;--g:#00463c;--g2:#0b5a4d;--lime:#e6f5c8;--coral:#ff6f59;--bg:light-dark(#ffffff,#071a16);--ink:light-dark(#11211d,#e8efe9);--sub:light-dark(#53625d,#9fb3aa);--line:light-dark(#dfe6e2,#1f3a33);--card:light-dark(#f4f8f5,#0d2620);--acc:light-dark(#00463c,#bfe6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.hero{background:var(--g);color:#fff}
+.hero h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.hero p.lead{color:#cfe3da;max-width:62ch;margin:0 0 22px}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.tog button,.seg button,.chips button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid currentColor;background:transparent;color:inherit}
+.hero .tog button{color:#e6f5c8;border-color:#5f8f82}.hero .tog button[aria-pressed=true]{background:var(--lime);color:var(--g);border-color:var(--lime);font-weight:700}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.figrow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#cfe3da;margin-top:6px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #3d7466;margin-top:24px}
+.stats div{padding:14px 12px 0 0}.stats b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;color:#fff}
+.stats span{font-size:13px;color:#cfe3da}.stats em{font-style:normal;color:var(--lime);font-size:13px;display:block}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--sub);margin:0 0 20px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{color:var(--acc)}.chips button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.ctl{display:grid;gap:16px}.grp h3{font-size:15px;margin:0 0 6px;color:var(--acc)}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.row>label{font-size:14px;color:var(--sub)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:40px;padding:6px 12px;font-size:14px;border-color:var(--line);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.res{background:var(--card);border-radius:14px;padding:22px;position:sticky;top:16px}
+.big{font-size:clamp(34px,4.4vw,52px);line-height:1;font-weight:700}
+.delta{font-size:15px;margin:6px 0 16px}.up{color:light-dark(#0a7a4f,#8fe0a8)}.dn{color:var(--coral)}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+.kpi .v{text-align:right;white-space:nowrap}.kpi .d{text-align:right;white-space:nowrap;font-size:13px}
+.busy{font-size:13px;color:var(--sub);min-height:1.6em}
+.fig.small{min-height:220px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}th{font-size:13px;color:var(--sub);font-weight:500}
+tr.rec td{background:var(--card);font-weight:700}
+.bars{display:grid;gap:10px;margin-top:22px}.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--line);border-radius:4px;overflow:hidden}.bar .t i{display:block;height:100%;background:#2f9e74}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+ol.prog{padding-left:1.2em}ol.prog li{margin:8px 0}ol.prog code{font-size:14px;background:var(--card);padding:1px 6px;border-radius:4px}
+.note{font-size:13px;color:var(--sub)}
+footer{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.lab,.two{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.bar{grid-template-columns:6.5em minmax(0,1fr) 4.2em}.fig{min-height:300px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+<h1>推薦最優解每年多 1,810 萬元，連假尖峰日不再失控</h1>
+<p class="lead">同一個連假尖峰日、同樣的客量。現行派車規則讓列車半載出發，月台排隊越積越長；推薦解先聚合 30 秒再發車，列車坐滿、候車人數壓得住。</p>
+<div class="tog" id="planTog"><button type="button" data-p="base" aria-pressed="true">現行定案</button><button type="button" data-p="rec" aria-pressed="false">推薦最優解</button></div>
+<div class="tog" id="winTog"><button type="button" data-w="6.5" aria-pressed="false">06:30–08:00 換線</button><button type="button" data-w="10.5" aria-pressed="true">10:30–12:00 上午尖峰</button><button type="button" data-w="15" aria-pressed="false">15:00–16:30 回程</button></div>
+<div class="figrow"><div class="fig" id="tsFig"><svg id="ts" role="img" aria-label="運行圖"></svg></div>
+<div class="legend"><span><i style="background:#ffffff"></i>A 線列車</span><span><i style="background:#c8f08a"></i>B 線列車</span><span>線越粗＝車數越多，越亮＝載客越滿</span><span><i style="background:#ff6f59;height:10px"></i>全線月台候車人數</span><span id="tsNote" class="num"></span></div></div>
+<div class="stats">
+<div><b class="num">2.393 億元</b><span>年營運貢獻</span><em>較現行 +1,810 萬元</em></div>
+<div><b class="num">98.4%</b><span>連假尖峰日隨需發車達成率</span><em>現行 92.3%</em></div>
+<div><b class="num">108 秒</b><span>全年平均候車</span><em>現行 115 秒</em></div>
+<div><b class="num">80.0 萬度</b><span>車輛年用電（受電端）</span><em>較現行 −10%</em></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>自己調整看看</h2>
+<p class="sub">按一個方案，或逐項改設定，右邊立即重算全年結果。計算在你的瀏覽器裡跑：平日、週末、連假尖峰日各模擬 4 整天，再按天數加總成全年；與報告的 8 次平均約有 ±1% 的差。</p>
+<div class="chips" id="presets"></div>
+<div class="lab"><div class="ctl" id="ctl"></div>
+<div class="res" aria-live="polite"><div class="note">年營運貢獻（纜車票務 − 用電 − 車輛變動維修 − 夜間維修班組 − 車隊年化）</div>
+<div class="big num" id="rNet">—</div><div class="delta num" id="rDelta"></div>
+<div class="kpi" id="rKpi"></div><div class="busy" id="busy"></div>
+<div class="note" style="margin-top:10px">連假尖峰日逐時平均候車（秒）：深色＝目前設定，框線＝現行定案，虛線＝候車上限 342 秒</div>
+<div class="fig small" id="hrFig"><svg id="hr" role="img" aria-label="逐時平均候車"></svg></div></div></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2>四個代表方案都比現行定案好，差在優先看重什麼</h2>
+<p class="sub">每個方案三種日型各 8 次模擬平均；連假尖峰日另跑 16 次，列出平均與最差一次。</p>
+<div class="scroll"><table><thead><tr><th>方案</th><th class="n">年營運貢獻（萬元）</th><th class="n">較現行</th><th class="n">平均候車（秒）</th><th class="n">全年達成率</th><th class="n">尖峰日平均／最差</th><th class="n">年用電（萬度）</th><th class="n">年旅次（萬）</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<div class="two" style="margin-top:28px"><div><h3 style="margin:0">一年多出的 1,810 萬元從哪來</h3><div class="bars" id="wf"></div></div>
+<div><h3 style="margin:0 0 8px">推薦解改了什麼</h3><table><tbody id="chg"></tbody></table></div></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div><h2>怎麼算出來的</h2><p class="sub">八支程式各做一件事，從模擬一天到挑出最優解：</p>
+<ol class="prog">
+<li><code>sim.py</code> 模擬一整天：每 2 秒一步，乘客隨機叫車，行控依定案邏輯派車、上下車，記下每人候車與每列用電。</li>
+<li><code>econ.py</code> 把票價、時段價差、居民票換算成各日型的逐時客量，再把三種日型乘上天數，算出全年收入、成本與營運貢獻。</li>
+<li><code>screen.py</code> 一次只改一個設定，看哪些設定影響大。</li>
+<li><code>search.py</code> 隨機組合各種設定，留下好的再混合改良，共五代、數百組。</li>
+<li><code>cd.py</code> 從最好的組合出發，逐項微調到不再進步。</li>
+<li><code>robust.py</code>、<code>pk.py</code> 把候選方案多跑 8～16 次，確認不是碰巧。</li>
+<li><code>final.py</code> 算效益拆解、七種敏感度情境與牌價曲線。</li></ol>
+<p class="note">這一頁用的是同一套模擬與評估邏輯的瀏覽器版。</p></div>
+<div><h2>要注意的地方</h2><ul>
+<li>只算第二階段全線（T1–T4）成熟年，年 75 萬人次為主情境。</li>
+<li>票價彈性 −0.6、候車彈性 −0.15、尖峰可移轉 30%、居民票 6 萬上車人次、電價與車輛變動維修單價，是本分析自訂的參數，營運後以實際派車與售票紀錄校正。</li>
+<li>商店街、旅宿、停車等連帶收入沒有算進去，所以牌價建議維持 480 元。</li>
+<li>維修時段改為每線 4.5 小時，前提是每晚例行維修能在 4.5 小時內完成。</li>
+<li>居民票與尖峰加價屬費率結構變更，須報主管機關核定。</li>
+<li>本頁為內部決策參考，投資計畫書定稿未改。</li></ul></div>
+</div></section>
+<footer class="band note"><div class="wrap"><a href="../" style="color:var(--acc)">← Skytaxi 首頁</a>　虎頭埤纜車 BOT 案｜營運最佳化分析 V1.0｜2026-11-30｜行駛、停站、折返、追蹤時間、每車 6 座、候車上限 342.1／624.2 秒、KPI-03 目標 98% 採定案值；年需求與票價採第四、五章口徑。</div></footer>
+<script id="eng" type="text/plain">
+// 虎頭埤纜車 全天候隨需發車 模擬與年度評估（瀏覽器版，移植自 sim.py／econ.py）
+const ENG = (() => {
+const LEG = [89.4, 41.1, 91.6], DWELL = 30, TURN = 60, TURN_PAIR = 62.9, FOLLOW = 58, SEATS = 6;
+const CH = [0, 796.0, 1095.2, 1874.6], LAST = 3, CEIL_TWO = 342.1, CEIL_ONE = 624.2;
+const HSHARE = [0.3,0.2,0.2,0.2,0.2,0.3,0.8,1.8,4.0,6.5,8.5,9.0,8.6,8.6,9.0,8.8,8.0,6.6,5.0,3.8,3.0,2.2,1.2,0.6];
+const HSUM = HSHARE.reduce((a, b) => a + b, 0);
+const TRIP = {};
+for (const d of [1, -1]) {
+  const seq = d > 0 ? [0, 1, 2, 3] : [3, 2, 1, 0]; const arr = {}, dep = {}; let t = 0; arr[seq[0]] = 0; dep[seq[0]] = 0;
+  for (let i = 0; i < LAST; i++) { const a = seq[i], b = seq[i + 1]; t += LEG[Math.min(a, b)]; arr[b] = t; if (i < LAST - 1) t += DWELL; dep[b] = t; }
+  TRIP[d] = { arr, dep, total: t, seq };
+}
+function od(h) {
+  if (h < 12) return [[0.50, 0.15, 0.20, 0.15], [0.12, 0.22, 0.30, 0.36]];
+  if (h < 15) return [[0.32, 0.20, 0.24, 0.24], [0.30, 0.20, 0.25, 0.25]];
+  return [[0.18, 0.20, 0.30, 0.32], [0.50, 0.18, 0.20, 0.12]];
+}
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function pick(w, r) { const s = w.reduce((a, b) => a + b, 0); let x = r() * s; for (let i = 0; i < w.length; i++) { x -= w[i]; if (x <= 0) return i; } return w.length - 1; }
+const MAINT = { M0: [[22, 3], [3, 8]], M1: [[22.5, 3], [3, 7.5]], M2: [[22, 2.5], [2.5, 7]] };
+const DEF = { cont_rate: 100, sf: 1.3, maxcars: 5, mincars2: true, two_trigger: 30, hold: 0, hold_night: 0, standby: 'ends', fleet: 20, maint: 'M0', patience: [300, 1200], night_maxcars: 5 };
+
+function simulate(lam, P0, seed, trace) {
+  const P = Object.assign({}, DEF, P0), R = rng(seed), dt = 2;
+  const [[a0, a1], [b0, b1]] = MAINT[P.maint];
+  const hr = t => (t % 86400) / 3600;
+  const inW = (h, s, e) => s > e ? (h >= s || h < e) : (h >= s && h < e);
+  const maint = t => { const h = hr(t); return inW(h, a0, a1) ? 'A' : (inW(h, b0, b1) ? 'B' : null); };
+  const night = t => { const h = hr(t); return !(h >= 8 && h < 22); };
+  const trains = [], lines = {};
+  const mk = (L, i, term, berth) => ({ id: L + i, line: L, state: 'idle', term, dirOut: term === 0 ? 1 : -1, dir: term === 0 ? 1 : -1, arr: -1e9, cars: 2, pax: [], ts: 0, lastDep: -1e9, berth, done: null });
+  for (const [L, term] of [['A', 0], ['B', LAST]]) { const a = [mk(L, 1, term, 'inner'), mk(L, 2, term, 'exit')]; lines[L] = { trains: a, active: a[0], lastDep: -1e9, lastDepTerm: -1 }; trains.push(...a); }
+  const Q = []; for (let s = 0; s <= LAST; s++) Q.push({ 1: [], '-1': [] });
+  const qOf = (s, d) => Q[s][d];
+  let recent = [];
+  const M = { calls: 0, board: 0, ok: 0, wsum: 0, wmax: 0, lost: 0, carkm: 0, trips: 0, cartrips: 0, energy_h: new Array(24).fill(0), board_h: new Array(24).fill(0), wait_h: new Array(24).fill(0), trace: [], q: [] };
+  const other = tr => lines[tr.line].trains[0] === tr ? lines[tr.line].trains[1] : lines[tr.line].trains[0];
+  const avail = (L, t) => maint(t) !== L;
+  const allow2 = (L, t) => !night(t) && avail(L, t) && P.two_trigger !== null;
+  const ceil = t => (night(t) || maint(t)) ? CEIL_ONE : CEIL_TWO;
+  const lamNow = t => lam[Math.floor(hr(t)) % 24] / 3600;
+  const inUse = () => trains.reduce((s, tr) => s + ((tr.state === 'trip' || (tr.state === 'idle' && (lines[tr.line].active === tr || tr.pax.length))) ? tr.cars : 0), 0);
+  function board(tr, s, t) {
+    const q = qOf(s, tr.dir); let free = tr.cars * SEATS - tr.pax.length;
+    while (free > 0 && q.length) {
+      const p = q.shift(); const w = t - p[0]; tr.pax.push(p[1]); free--;
+      const h = Math.floor(hr(p[0])); M.board++; M.wsum += w; if (w > M.wmax) M.wmax = w; M.board_h[h]++; M.wait_h[h] += w; if (w <= p[2] + 0.5) M.ok++;
+    }
+  }
+  function decide(tr, t) {
+    let n = 0; for (let s = 0; s <= LAST; s++) n += qOf(s, tr.dirOut).length;
+    n += 0.25 * lamNow(t) * TRIP[tr.dirOut].total + tr.pax.length;
+    let c = Math.ceil(n * P.sf / SEATS); if (P.mincars2 && n >= 3) c = Math.max(c, 2);
+    const mx = night(t) ? P.night_maxcars : P.maxcars;
+    if (allow2(tr.line, t) && n > P.two_trigger) c = mx;
+    c = Math.max(1, Math.min(mx, c)); const used = inUse() - tr.cars;
+    c = Math.max(1, Math.min(c, P.fleet - used)); return Math.max(c, Math.ceil(tr.pax.length / SEATS));
+  }
+  function canDep(tr, t) {
+    if (tr.state !== 'idle') return false; const loaded = tr.pax.length > 0;
+    if (!avail(tr.line, t) && !loaded) return false; const o = other(tr);
+    const turn = (o.state === 'idle' && o.term === tr.term && Math.abs(o.arr - tr.arr) <= 120 && tr.berth === 'exit') ? TURN_PAIR : TURN;
+    if (t < tr.arr + turn) return false;
+    if (!allow2(tr.line, t) && lines[tr.line].active !== tr && !loaded) return false;
+    if (o.state === 'trip' && o.dir !== tr.dirOut) return false;
+    if (o.state === 'trip' && o.dir === tr.dirOut && t - o.lastDep < FOLLOW) return false;
+    if (o.state === 'idle' && o.term === tr.term && o.berth === 'exit' && tr.berth === 'inner') return false;
+    return true;
+  }
+  function depart(tr, t) {
+    tr.cars = decide(tr, t); tr.dir = tr.dirOut; tr.state = 'trip'; tr.ts = t; tr.lastDep = t; tr.berth = null; tr.done = new Set([tr.term]);
+    lines[tr.line].lastDep = t; lines[tr.line].lastDepTerm = tr.term; board(tr, tr.term, t);
+    M.trips++; M.cartrips += tr.cars; const dist = (CH[LAST] - CH[0]) / 1000; M.carkm += tr.cars * dist;
+    M.energy_h[Math.floor(hr(t))] += tr.cars * dist * 0.60 + tr.cars * 2.5 * TRIP[tr.dir].total / 3600;
+    if (trace) M.trace.push({ line: tr.line, t0: t, dir: tr.dir, cars: tr.cars, load: [tr.pax.length] });
+    tr.tix = trace ? M.trace.length - 1 : -1;
+  }
+  function step(tr, t) {
+    if (tr.state !== 'trip') return; const tau = t - tr.ts, T = TRIP[tr.dir];
+    for (let k = 1; k < T.seq.length; k++) { const s = T.seq[k]; if (tr.done.has(s)) continue;
+      if (tau >= T.arr[s]) { tr.pax = tr.pax.filter(de => de !== s); if (k < T.seq.length - 1) board(tr, s, t); tr.done.add(s); if (tr.tix >= 0) M.trace[tr.tix].load.push(tr.pax.length); } }
+    if (tau >= T.total) { const end = T.seq[T.seq.length - 1], o = other(tr); tr.state = 'idle'; tr.term = end; tr.dirOut = -tr.dir; tr.arr = t; tr.berth = (o.state === 'idle' && o.term === end && o.berth === 'inner') ? 'exit' : 'inner'; }
+  }
+  function eta(tr, s, d, t) {
+    if (tr.state === 'trip') { const rem = tr.ts + TRIP[tr.dir].total - t;
+      if (tr.dir === d) { const dp = TRIP[d].dep[s]; if (dp !== undefined && t <= tr.ts + dp) return Math.max(0, tr.ts + TRIP[d].arr[s] - t); return rem + TURN + TRIP[-d].total + TURN + TRIP[d].arr[s]; }
+      return rem + TURN + TRIP[d].arr[s]; }
+    const ready = Math.max(0, tr.arr + TURN - t);
+    return tr.dirOut === d ? ready + TRIP[d].arr[s] : ready + TRIP[tr.dirOut].total + TURN + TRIP[d].arr[s];
+  }
+  function unserved(d, t) {
+    const order = d > 0 ? [0, 1, 2, 3] : [3, 2, 1, 0]; const trs = trains.filter(x => x.state === 'trip' && x.dir === d).map(x => [x, x.cars * SEATS - x.pax.length, x.ts]); const out = [];
+    for (const s of order) { if ((d > 0 && s === LAST) || (d < 0 && s === 0)) continue; let w = qOf(s, d).length; if (!w) continue;
+      for (const x of trs) { const dp = TRIP[d].dep[s]; if (dp === undefined || t > x[2] + dp) continue; x[1] += x[0].pax.filter(de => de === s).length; const k = Math.min(w, Math.max(0, x[1])); w -= k; x[1] -= k; }
+      if (w > 0) out.push([s, d, w, qOf(s, d)[0][0]]); }
+    return out;
+  }
+  const pend = {};
+  for (let t = 0; t < 86400; t += dt) {
+    const l = lamNow(t) * dt; let n = 0;
+    if (l > 0) { const L_ = Math.exp(-l); let p = 1; for (;;) { p *= R(); if (p <= L_) break; n++; } }
+    if (n) { const [wo, wd] = od(hr(t)), ce = ceil(t);
+      for (let k = 0; k < n; k++) { const o = pick(wo, R); const de = pick(wd.map((x, i) => i === o ? 0 : x), R); qOf(o, de > o ? 1 : -1).push([t, de, ce]); M.calls++; recent.push(t); } }
+    while (recent.length && recent[0] < t - 900) recent.shift();
+    for (let s = 0; s <= LAST; s++) for (const d of [1, -1]) { const q = qOf(s, d); while (q.length && t - q[0][0] > P.patience[0] && R() < dt / P.patience[1]) { q.shift(); M.lost++; } }
+    for (const tr of trains) step(tr, t);
+    for (const L of ['A', 'B']) { const ln = lines[L], o = ln.trains[1] === ln.active ? ln.trains[0] : ln.trains[1];
+      if (ln.active.state === 'idle' && o.state === 'idle' && o.term === ln.active.term && o.berth === 'exit') ln.active = o;
+      if (ln.active.state === 'idle' && o.state === 'trip' && !allow2(L, t)) ln.active = o; }
+    for (const s of [0, LAST]) { const d = s === 0 ? 1 : -1; if (!qOf(s, d).length) continue;
+      const c = trains.filter(tr => tr.state === 'idle' && tr.term === s && avail(tr.line, t) && (allow2(tr.line, t) || lines[tr.line].active === tr) && !(other(tr).state === 'idle' && other(tr).term === s && other(tr).berth === 'exit' && tr.berth === 'inner'));
+      if (c.length) { c.sort((x, y) => (y.pax.length - x.pax.length) || ((lines[y.line].active === y) - (lines[x.line].active === x)) || (y.arr - x.arr));
+        const tr = c[0]; tr.dir = d; const save = tr.cars; tr.cars = 5; board(tr, s, t); tr.cars = tr.pax.length ? Math.max(save, Math.ceil(tr.pax.length / SEATS)) : save; } }
+    for (const tr of trains) if (tr.state === 'idle' && tr.pax.length && canDep(tr, t)) {
+      const hold = night(t) ? P.hold_night : P.hold;
+      if (hold <= 0 || tr.pax.length >= tr.cars * SEATS) { depart(tr, t); continue; }
+      if (pend[tr.id] === undefined) pend[tr.id] = t; if (t - pend[tr.id] >= hold) { depart(tr, t); delete pend[tr.id]; } }
+    const cont = !night(t) && recent.length * 4 >= P.cont_rate;
+    if (cont) { const half = TRIP[1].total + TURN;
+      for (const L of ['A', 'B']) { const tr = lines[L].active; if (!avail(L, t) || !canDep(tr, t)) continue; const OL = L === 'A' ? 'B' : 'A', ol = lines[OL]; let h = 0;
+        if (avail(OL, t) && ol.lastDepTerm === tr.term && t - ol.lastDep < half) h = ol.lastDep + half - 8; if (t >= h) depart(tr, t); } }
+    const un = unserved(1, t).concat(unserved(-1, t)).sort((a, b) => a[3] - b[3]);
+    const chosen = new Map(), caprem = new Map();
+    const rem = (tr, d) => { const k = tr.id + d; if (!caprem.has(k)) caprem.set(k, 5 * SEATS - ((tr.state === 'trip' && tr.dir === d) ? tr.pax.length : 0)); return caprem.get(k); };
+    for (const pass of [1, 2]) for (const g of un) { let w = g[2];
+      while (w > 0) { let best = null, be = 1e18;
+        for (const tr of trains) { if (!avail(tr.line, t)) continue; const isA = lines[tr.line].active === tr;
+          if (pass === 1 && (!isA || cont)) continue; if (pass === 2 && (isA || !allow2(tr.line, t) || w <= P.two_trigger / 3)) continue;
+          if (rem(tr, g[1]) <= 0) continue;
+          if (tr.state === 'idle') { const ot = other(tr); if (ot.state === 'idle' && ot.term === tr.term && ot.berth === 'exit' && tr.berth === 'inner') continue; }
+          const e = eta(tr, g[0], g[1], t) + (tr.state === 'idle' && !chosen.has(tr) ? 10 : 0); if (e < be) { be = e; best = tr; } }
+        if (!best) break; const take = Math.min(w, rem(best, g[1])); w -= take; caprem.set(best.id + g[1], rem(best, g[1]) - take);
+        if (best.state === 'idle' && !chosen.has(best)) chosen.set(best, [g[0], g[1], g[3], be]); } }
+    for (const [tr, g] of chosen) { if (!canDep(tr, t)) continue; const hold = night(t) ? P.hold_night : P.hold, ce = ceil(t);
+      if (hold > 0 && (t - g[2]) < hold && (t - g[2]) + g[3] + hold < ce - 20) continue; depart(tr, t); }
+    if (P.standby === 'ends' && !night(t) && !un.length && !cont && avail('A', t) && avail('B', t)) {
+      const a = lines.A.active, b = lines.B.active; const ea = a.state === 'idle' ? a.term : (a.dir > 0 ? LAST : 0), eb = b.state === 'idle' ? b.term : (b.dir > 0 ? LAST : 0);
+      if (ea === eb) { const idle = [a, b].filter(x => x.state === 'idle' && canDep(x, t)).sort((x, y) => x.arr - y.arr); if (idle.length) depart(idle[0], t); } }
+    for (const L of ['A', 'B']) { const tr = lines[L].active; if (tr.state === 'idle' && avail(L, t)) M.energy_h[Math.floor(hr(t))] += tr.cars * dt / 3600; }
+    if (trace && t % 30 === 0) { let w = 0; for (let s = 0; s <= LAST; s++) w += Q[s][1].length + Q[s]['-1'].length; M.q.push([t, w]); }
+  }
+  M.ach = M.ok / Math.max(1, M.board); M.wmean = M.wsum / Math.max(1, M.board); return M;
+}
+// ---------------- 年度評估 ----------------
+const B = { riders: 750000, legs: 2, fare0: 400, real: 400 / 480, eps_p: -0.6, eps_w: -0.15, w_ref: 120,
+  days: { wd: [245, 0.67], we: [105, 1.55], pk: [15, 2.5] }, flex: 0.30, res_legs: 60000, res_cannib: 0.15,
+  tou: { peak: 5.6, mid: 3.9, off: 2.3 }, carbon: 0.15, eff: 0.92, carkm: 15, dock: 1.5, crew_h: 5400, car_capex: 17550000 * 1.1, crf: 0.0654, car_fix: 300000 };
+const PEAK = [10, 11, 12, 13, 14, 15], SHOULDER = [8, 9, 16, 17, 18, 19, 20, 21];
+function tou(h, dt) { if (dt !== 'wd') return h < 9 ? B.tou.off : B.tou.mid; if (h >= 16 && h < 22) return B.tou.peak; if ((h >= 9 && h < 16) || h >= 22) return B.tou.mid; return B.tou.off; }
+function demand(X, riders) {
+  const P = X.list * B.real, s = X.surch || 0, g = X.disc || 0, res = X.resident;
+  const move = B.flex * Math.min(1, (s + g) / 120);
+  const pk = PEAK.reduce((a, h) => a + HSHARE[h], 0) / HSUM, sd = SHOULDER.reduce((a, h) => a + HSHARE[h], 0) / HSUM;
+  const out = {}; let ry = 0, rev = 0;
+  for (const [dt, [nd, mult]] of Object.entries(B.days)) {
+    const prof = HSHARE.map(x => x / HSUM); let avgP = P;
+    if (dt !== 'wd' && (s || g)) { const m = move * pk; PEAK.forEach(h => prof[h] *= (1 - move)); SHOULDER.forEach(h => prof[h] *= (1 + m / sd)); avgP = P + s * pk * (1 - move) - g * (sd + m); }
+    const dem = Math.exp(B.eps_p / 1.5 * ((avgP / B.fare0) ** 1.5 - 1));
+    const rd = riders / 365 * mult * dem; const lam = prof.map(x => rd * B.legs * x); let rv = rd * avgP;
+    if (res && dt === 'wd') { const ex = B.res_legs / 245; for (let h = 9; h < 17; h++) lam[h] += ex / 8; rv += ex * (P / 4) - ex * B.res_cannib * (P / 4); }
+    out[dt] = { lam, nd, rev: rv, riders: rd }; ry += rd * nd; rev += rv * nd;
+  }
+  return { D: out, riders: ry };
+}
+function evaluate(X, seeds, riders) {
+  const { D, riders: ry } = demand(X, riders || B.riders); const ops = Object.assign({}, X);
+  const R = { rev: 0, energy: 0, kwh: 0, carkm: 0, dock: 0, board: 0, wsum: 0, ok: 0, lost: 0, per: {} };
+  for (const [dt, d] of Object.entries(D)) {
+    let acc = { calls: 0, board: 0, ok: 0, wsum: 0, lost: 0, carkm: 0, cartrips: 0, wmax: 0, energy_h: new Array(24).fill(0), board_h: new Array(24).fill(0), wait_h: new Array(24).fill(0) };
+    for (const sd of seeds) { const m = simulate(d.lam, ops, sd);
+      for (const k of ['calls', 'board', 'ok', 'wsum', 'lost', 'carkm', 'cartrips']) acc[k] += m[k] / seeds.length; acc.wmax = Math.max(acc.wmax, m.wmax);
+      for (const k of ['energy_h', 'board_h', 'wait_h']) m[k].forEach((v, i) => acc[k][i] += v / seeds.length); }
+    const nd = d.nd, share = acc.board / Math.max(1, acc.calls);
+    R.rev += d.rev * share * nd;
+    acc.energy_h.forEach((e, h) => { const g = e / B.eff; R.energy += g * (tou(h, dt) + B.carbon) * nd; R.kwh += g * nd; });
+    R.carkm += acc.carkm * nd; R.dock += acc.cartrips * 4 * nd; R.board += acc.board * nd; R.wsum += acc.wsum * nd; R.ok += acc.ok * nd; R.lost += acc.lost * nd;
+    R.per[dt] = { ach: acc.ok / Math.max(1, acc.board), wmean: acc.wsum / Math.max(1, acc.board), wmax: acc.wmax, board_h: acc.board_h, wait_h: acc.wait_h.map((w, i) => w / Math.max(1, acc.board_h[i])) };
+  }
+  const [[a0, a1], [b0, b1]] = MAINT[X.maint || 'M0']; const win = ((a1 - a0 + 24) % 24) + ((b1 - b0 + 24) % 24);
+  R.maint_h = win * 365; R.crew = R.maint_h * B.crew_h; R.fleetN = (X.fleet || 20) + 2; R.fleetc = R.fleetN * (B.car_capex * B.crf + B.car_fix);
+  R.veh = R.carkm * B.carkm + R.dock * B.dock; R.wmean = R.wsum / Math.max(1, R.board); R.ach = R.ok / Math.max(1, R.board);
+  R.rev_adj = R.rev * (Math.max(R.wmean, 30) / B.w_ref) ** B.eps_w; R.net = R.rev_adj - R.energy - R.veh - R.crew - R.fleetc; R.riders = ry;
+  return R;
+}
+return { simulate, evaluate, demand, TRIP, CH, HSHARE, HSUM, B, MAINT };
+})();
+if (typeof module !== 'undefined') module.exports = ENG;
+</script>
+<script>
+{
+const SRC = document.getElementById('eng').textContent;
+const L = new Function(SRC + ';return ENG;')();
+let worker = null, jobs = {}, jid = 0;
+try {
+  const w = SRC + ';onmessage=e=>{const m=e.data;if(m.kind==="eval"){postMessage({id:m.id,R:ENG.evaluate(m.X,m.seeds,m.riders)})}else{const d=ENG.demand(m.X,m.riders).D[m.dt];const s=ENG.simulate(d.lam,m.X,m.seed,true);postMessage({id:m.id,R:{trace:s.trace,q:s.q,ach:s.ach}})}}';
+  worker = new Worker(URL.createObjectURL(new Blob([w], { type: 'text/javascript' })));
+  worker.onmessage = e => { const f = jobs[e.data.id]; delete jobs[e.data.id]; if (f) f(e.data.R); };
+  worker.onerror = () => { worker = null; };
+} catch (err) { worker = null; }
+function run(msg) {
+  return new Promise(res => {
+    if (worker) { const id = ++jid; jobs[id] = res; worker.postMessage(Object.assign({ id }, msg)); return; }
+    setTimeout(() => {
+      if (msg.kind === 'eval') res(L.evaluate(msg.X, msg.seeds, msg.riders));
+      else { const d = L.demand(msg.X, msg.riders).D[msg.dt]; const s = L.simulate(d.lam, msg.X, msg.seed, true); res({ trace: s.trace, q: s.q, ach: s.ach }); }
+    }, 20);
+  });
+}
+const BASE = { cont_rate: 100, sf: 1.3, maxcars: 5, two_trigger: 30, hold: 0, hold_night: 0, fleet: 20, maint: 'M0', list: 480, surch: 0, disc: 0, resident: 0 };
+const REC = Object.assign({}, BASE, { cont_rate: 60, sf: 1.0, two_trigger: 35, hold: 30, hold_night: 120, maint: 'M2', resident: 1, surch: 80 });
+const PRE = [['rec', '推薦最優解', REC], ['fin', '財務上限', Object.assign({}, REC, { hold: 60 })], ['svc', '服務最優', Object.assign({}, REC, { sf: 1.3, two_trigger: 15, maint: 'M1' })],
+  ['ops', '票價不變版', Object.assign({}, REC, { resident: 0, surch: 0 })], ['base', '現行定案', BASE]];
+const SPEC = [
+  ['派車規則', [['cont_rate', '連續派車門檻', [[60, '60'], [100, '100'], [150, '150'], [250, '250']], '人次／時'], ['sf', '編組係數', [[1.0, '1.0'], [1.15, '1.15'], [1.3, '1.3'], [1.5, '1.5']], ''],
+    ['hold', '聚合候車（日間）', [[0, '0'], [30, '30'], [60, '60'], [90, '90'], [120, '120']], '秒'], ['hold_night', '聚合候車（夜間）', [[0, '0'], [60, '60'], [120, '120'], [240, '240']], '秒']]],
+  ['編組與列數', [['two_trigger', '第二列加入門檻', [[15, '15'], [25, '25'], [30, '30'], [35, '35'], [45, '45']], '人'], ['maxcars', '每列上限', [[3, '3'], [4, '4'], [5, '5']], '車'], ['fleet', '營運車隊', [[16, '16'], [18, '18'], [20, '20']], '輛']]],
+  ['維修與夜間', [['maint', '維修時段', [['M0', 'A 22–03／B 03–08'], ['M1', 'A 22:30–03／B 03–07:30'], ['M2', 'A 22–02:30／B 02:30–07']], '']]],
+  ['票價結構', [['list', '公開牌價', [[440, '440'], [480, '480'], [520, '520'], [560, '560'], [600, '600']], '元'], ['surch', '假日 10–16 時加價', [[0, '0'], [40, '40'], [80, '80']], '元'],
+    ['disc', '假日離峰折扣', [[0, '0'], [40, '40'], [80, '80']], '元'], ['resident', '在地居民票', [[0, '不設'], [1, '平日 9–17 時半價']], '']]],
+  ['情境', [['riders', '年付費旅次', [[535000, '53.5 萬'], [750000, '75 萬'], [850000, '85 萬']], '']]]];
+let X = Object.assign({}, REC), riders = 750000;
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 0) => v.toLocaleString('zh-TW', { minimumFractionDigits: d, maximumFractionDigits: d });
+function renderCtl() {
+  $('presets').innerHTML = PRE.map(([k, n, p]) => `<button type="button" data-k="${k}" aria-pressed="${Object.keys(BASE).every(q => p[q] === X[q])}">${n}</button>`).join('');
+  $('ctl').innerHTML = SPEC.map(([g, items]) => `<div class="grp"><h3>${g}</h3>${items.map(([k, lab, opts, u]) => `<div class="row"><label id="l-${k}">${lab}${u ? '（' + u + '）' : ''}</label><div class="seg" role="group" aria-labelledby="l-${k}">${opts.map(([v, t]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${(k === 'riders' ? riders : X[k]) === v}">${t}</button>`).join('')}</div></div>`).join('')}</div>`).join('');
+}
+$('presets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; X = Object.assign({}, PRE.find(p => p[0] === b.dataset.k)[2]); renderCtl(); compute(); });
+$('ctl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, raw = b.dataset.v;
+  const v = k === 'maint' ? raw : Number(raw); if (k === 'riders') riders = v; else X[k] = v; renderCtl(); compute(); });
+const baseCache = {}; let ticket = 0;
+async function compute() {
+  const my = ++ticket; $('busy').textContent = '計算中…（約 2～4 秒）';
+  const seeds = [1, 2, 3, 4];
+  if (!baseCache[riders]) baseCache[riders] = await run({ kind: 'eval', X: BASE, seeds, riders });
+  const B = baseCache[riders]; const R = await run({ kind: 'eval', X: Object.assign({}, X), seeds, riders });
+  if (my !== ticket) return; $('busy').textContent = '';
+  const dn = (R.net - B.net) / 1e4;
+  $('rNet').textContent = (R.net / 1e8).toFixed(3) + ' 億元';
+  $('rDelta').innerHTML = `<span class="${dn >= 0 ? 'up' : 'dn'}">${dn >= 0 ? '+' : '−'}${fmt(Math.abs(dn))} 萬元／年</span> 較現行定案（同情境）`;
+  const ach = r => r.ach * 100, pk = r => r.per.pk.ach * 100;
+  const rows = [['平均候車', R.wmean, B.wmean, v => fmt(v) + ' 秒', -1, 0], ['全年隨需發車達成率', ach(R), ach(B), v => v.toFixed(1) + '%', 1, 1, 98],
+    ['連假尖峰日達成率', pk(R), pk(B), v => v.toFixed(1) + '%', 1, 1, 98], ['車輛年用電', R.kwh / 1e4, B.kwh / 1e4, v => v.toFixed(1) + ' 萬度', -1, 1],
+    ['年付費旅次', R.riders / 1e4, B.riders / 1e4, v => v.toFixed(1) + ' 萬', 1, 1], ['纜車票務收入', R.rev_adj / 1e4, B.rev_adj / 1e4, v => fmt(v) + ' 萬元', 1, 0],
+    ['維修時段（兩線合計）', R.maint_h, B.maint_h, v => fmt(v) + ' 時／年', 0, 0]];
+  $('rKpi').innerHTML = rows.map(([n, v, b, f, good, dg, lim]) => { const d = v - b; const cls = good === 0 || Math.abs(d) < 1e-9 ? '' : ((d > 0) === (good > 0) ? 'up' : 'dn');
+    const warn = lim && v < lim ? ' class="dn"' : ''; return `<span>${n}</span><span class="v num"${warn}>${f(v)}</span><span class="d num ${cls}">${Math.abs(d) < 1e-9 ? '—' : (d > 0 ? '+' : '−') + (dg ? Math.abs(d).toFixed(dg) : fmt(Math.abs(d)))}</span>`; }).join('');
+  drawHr(R, B);
+}
+let hrData = null;
+function drawHr(R, B) { hrData = [R, B]; paintHr(); }
+function paintHr() {
+  if (!hrData) return; const s = $('hr'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const [R, B] = hrData, a = R.per.pk.wait_h, b = B.per.pk.wait_h, l = 34, r = 6, t = 8, bt = 22, mx = 400;
+  const x = h => l + h * (W - l - r) / 24, y = v => t + (H - t - bt) * (1 - Math.min(v, mx) / mx), bw = (W - l - r) / 24 * 0.62;
+  let g = '';
+  for (const v of [0, 100, 200, 300, 400]) g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--sub)">${v}</text>`;
+  for (let h = 0; h < 24; h++) {
+    g += `<rect x="${x(h) + 1}" y="${y(a[h] || 0)}" width="${bw}" height="${y(0) - y(a[h] || 0)}" fill="var(--acc)" opacity=".85"><title>${h}時：${Math.round(a[h] || 0)} 秒</title></rect>`;
+    g += `<rect x="${x(h) + 1}" y="${y(b[h] || 0)}" width="${bw}" height="${y(0) - y(b[h] || 0)}" fill="none" stroke="var(--sub)" stroke-width="1"><title>現行 ${h}時：${Math.round(b[h] || 0)} 秒</title></rect>`;
+    if (h % (W < 520 ? 6 : 3) === 0) g += `<text x="${x(h) + bw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--sub)">${h}</text>`;
+  }
+  g += `<line x1="${l}" x2="${W - r}" y1="${y(342.1)}" y2="${y(342.1)}" stroke="var(--coral)" stroke-dasharray="5 4"/>`;
+  s.innerHTML = g;
+}
+// ---------------- 運行圖 ----------------
+const TR = {}; let plan = 'base', win = 10.5;
+function paintTs() {
+  const s = $('ts'), W = s.clientWidth, H = s.clientHeight, D = TR[plan]; if (!W) return;
+  if (!D) { s.innerHTML = `<text x="20" y="40" fill="#cfe3da" font-size="14">模擬一天中…</text>`; return; }
+  const narrow = W < 520, l = narrow ? 34 : 96, r = 10, t = 12, qh = 70, gap = 26, bt = 22, h1 = H - t - qh - gap - bt;
+  const t0 = win * 3600, t1 = t0 + 5400, X = v => l + (v - t0) / (t1 - t0) * (W - l - r), Y = ch => t + ch / L.CH[3] * h1;
+  const names = ['T1 新化之門', 'T2 湖濱旅館', 'T3 湖濱山城', 'T4 新化林場'];
+  let g = `<defs><clipPath id="cp"><rect x="${l}" y="0" width="${W - l - r}" height="${H}"/></clipPath></defs>`;
+  L.CH.forEach((c, i) => { g += `<line x1="${l}" x2="${W - r}" y1="${Y(c)}" y2="${Y(c)}" stroke="rgba(255,255,255,.18)"/><text x="${l - 8}" y="${Y(c) + 4}" text-anchor="end" font-size="12" fill="#e6f5c8">${narrow ? 'T' + (i + 1) : names[i]}</text>`; });
+  for (let m = 0; m <= 90; m += 15) { const tt = t0 + m * 60, hh = Math.floor(tt / 3600), mm = Math.round(tt % 3600 / 60);
+    g += `<line x1="${X(tt)}" x2="${X(tt)}" y1="${t}" y2="${H - bt}" stroke="rgba(255,255,255,.08)"/><text x="${X(tt)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#cfe3da">${hh}:${String(mm).padStart(2, '0')}</text>`; }
+  let paths = '';
+  for (const tr of D.trace) {
+    const T = L.TRIP[tr.dir]; if (tr.t0 > t1 || tr.t0 + T.total < t0) continue;
+    const pts = []; T.seq.forEach(st => { pts.push([tr.t0 + T.arr[st], L.CH[st]]); pts.push([tr.t0 + T.dep[st], L.CH[st]]); });
+    const lf = Math.max(...tr.load) / (tr.cars * 6), col = tr.line === 'A' ? '#ffffff' : '#c8f08a';
+    paths += `<polyline points="${pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${col}" stroke-width="${(0.8 + tr.cars * 0.75).toFixed(1)}" stroke-opacity="${(0.28 + 0.72 * lf).toFixed(2)}" stroke-linejoin="round"><title>${tr.line} 線 ${tr.cars} 車，最高載客 ${Math.max(...tr.load)} 人</title></polyline>`;
+  }
+  g += `<g clip-path="url(#cp)">${paths}</g>`;
+  const qy0 = H - bt, qy1 = qy0 - qh, qmax = 100, qs = D.q.filter(p => p[0] >= t0 && p[0] <= t1);
+  const qY = v => qy0 - Math.min(v, qmax) / qmax * qh;
+  g += `<line x1="${l}" x2="${W - r}" y1="${qy1}" y2="${qy1}" stroke="rgba(255,255,255,.12)"/><text x="${l - 8}" y="${qy1 + 12}" text-anchor="end" font-size="11" fill="#ffb3a6">${narrow ? '候' : '候車 100 人'}</text>`;
+  if (qs.length) g += `<polygon points="${X(qs[0][0])},${qy0} ${qs.map(p => X(p[0]).toFixed(1) + ',' + qY(p[1]).toFixed(1)).join(' ')} ${X(qs[qs.length - 1][0])},${qy0}" fill="#ff6f59" fill-opacity=".85"/>`;
+  const pk = qs.reduce((m, p) => Math.max(m, p[1]), 0);
+  s.innerHTML = g;
+  $('tsNote').textContent = `這一天：${plan === 'base' ? '現行定案' : '推薦最優解'}達成率 ${(D.ach * 100).toFixed(1)}%，此時段候車最多 ${pk} 人`;
+}
+function bindTog(id, attr, set) { $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset[attr]); for (const x of $(id).children) x.setAttribute('aria-pressed', x === b); paintTs(); }); }
+bindTog('planTog', 'p', v => plan = v); bindTog('winTog', 'w', v => win = Number(v));
+const roTs = new ResizeObserver(paintTs); roTs.observe($('ts')); const roHr = new ResizeObserver(paintHr); roHr.observe($('hr'));
+// ---------------- 比較表與拆解 ----------------
+const CMP = [['推薦最優解', 23930, '+1,810', 108, '98.6%', '98.4%／96.6%', '80.0', '72.8', 1], ['財務上限', 24100, '+1,980', 105, '98.3%', '98.3%／97.0%', '77.3', '72.8'],
+  ['服務最優', 23570, '+1,450', 108, '98.6%', '98.4%／97.5%', '93.2', '72.8'], ['票價不變版', 22950, '+830', 108, '98.6%', '98.7%／98.2%', '77.5', '74.9'], ['現行定案', 22120, '—', 115, '98.5%', '92.3%／77.9%', '89.0', '74.9']];
+$('cmp').innerHTML = CMP.map(r => `<tr${r[8] ? ' class="rec"' : ''}><td>${r[0]}</td><td class="n num">${fmt(r[1])}</td><td class="n num">${r[2]}</td><td class="n num">${r[3]}</td><td class="n num">${r[4]}</td><td class="n num">${r[5]}</td><td class="n num">${r[6]}</td><td class="n num">${r[7]}</td></tr>`).join('');
+const WF = [['派車規則', 520], ['維修時段', 310], ['在地居民票', 460], ['假日尖峰加價', 520]], wmx = Math.max(...WF.map(w => w[1]));
+$('wf').innerHTML = WF.map(([n, v]) => `<div class="bar"><span>${n}</span><span class="t"><i style="width:${v / wmx * 100}%"></i></span><span class="num" style="text-align:right">+${v} 萬</span></div>`).join('') +
+  `<div class="bar" style="font-weight:700"><span>合計</span><span></span><span class="num" style="text-align:right">+${fmt(WF.reduce((a, w) => a + w[1], 0))} 萬</span></div>`;
+const CHG = [['連續派車門檻', '100 → 60 人次／時'], ['編組係數', '1.3 → 1.0'], ['聚合候車', '0 → 日間 30 秒、夜間 120 秒'], ['第二列門檻', '30 → 35 人'], ['維修時段', '各 5 小時 → A 22:00–02:30、B 02:30–07:00'],
+  ['在地居民票', '新增，平日 9–17 時半價'], ['假日尖峰加價', '新增，週末與連假 10–16 時 +80 元'], ['牌價、車隊、24 小時營運', '不變']];
+$('chg').innerHTML = CHG.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+renderCtl(); compute();
+(async () => { TR.base = await run({ kind: 'trace', X: BASE, riders: 750000, dt: 'pk', seed: 8 }); paintTs(); TR.rec = await run({ kind: 'trace', X: REC, riders: 750000, dt: 'pk', seed: 8 }); paintTs(); })();
+paintTs();
+}
+</script>
+</body></html>
