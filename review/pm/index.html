@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#17302a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--forest:#17302a;--forest-2:#21423a;--lake:#2f6f78;--mist:#eef2ef;--paper:#fff;--ink:#1b2622;--muted:#5d6b66;--rule:#d5ddd9;--cabin:#d9a441;
 --done:#3f7d5a;--active:#2f6f78;--next:#c98a1c;--plan:#9aa7a2;--bad:#b4432f;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC",system-ui,sans-serif}
@@ -547,6 +547,164 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
  a{color:inherit;text-decoration:none}
  body.pr #report{page:rpt}
 }
+/* 可視化面板 V2 */
+.vx{margin:0 0 14px}
+.vx .card.vz{padding:22px 26px 22px;border-color:#dde4e1;box-shadow:0 1px 2px rgba(23,48,42,.04),0 8px 24px -14px rgba(23,48,42,.18)}
+.vx .vz2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px}
+.vh{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px}
+.vh h3{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.02em;color:var(--ink);margin:2px 0 2px}
+.vh p{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.veb{display:block;font:600 10.5px/1.2 Inter,var(--sans);letter-spacing:.18em;color:var(--lake)}
+.vmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-size:12.5px;color:var(--muted)}
+.vstat b{font:600 15px Inter,var(--sans);color:var(--ink)}
+.vpill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:#e8f0ee;color:var(--forest);font-size:12.5px;font-weight:500}
+.vclr{height:24px;padding:0 10px;border-radius:12px;border:1px solid var(--rule);background:#fff;color:var(--muted);font:500 12px var(--sans);cursor:pointer}
+.vclr:hover{border-color:var(--lake);color:var(--lake)}
+.vkp{display:grid;grid-template-columns:1.15fr repeat(4,minmax(0,1fr));gap:0}
+.vk{padding:0 22px;border-left:1px solid #e6ebe9}
+.vk:first-child{padding-left:0;border-left:0}.vk:last-child{padding-right:0}
+.vkt{display:flex;align-items:center;gap:14px;margin:10px 0 14px}
+.vkn b{display:block;font:600 30px/1 Inter,var(--sans);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums}
+.vkn b small{font-size:15px;font-weight:500;color:#8a9792}
+.vkn span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.vkf{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.65}
+.vflag{display:inline-block;padding:1px 8px;border-radius:10px;background:#f6e0db;color:#8f2f22;font-weight:500}
+.bad{color:#b4432f}
+.vring{width:64px;height:64px;flex:none}
+.vring .rt{fill:none;stroke:#edf1ef;stroke-width:6}
+.vring .rv{fill:none;stroke-width:6;stroke-linecap:round;transform:rotate(-90deg);transform-origin:38px 38px;transition:stroke-dasharray 1s cubic-bezier(.2,.7,.2,1)}
+.vx:not(.on) .vring .rv{stroke-dasharray:0 var(--C)!important}
+.vring .rn{font:600 15px Inter,var(--sans);fill:var(--ink);text-anchor:middle}
+.vring .rs{font:500 8.5px var(--sans);fill:#8a9792;text-anchor:middle}
+.vtrack{flex:1;min-width:0}
+.vbar{display:flex;gap:2px;height:8px}
+.vseg{flex:0 0 calc(var(--w) - 2px);background:var(--c);border:0;padding:0;border-radius:2px;cursor:pointer;transition:flex-basis .9s cubic-bezier(.2,.7,.2,1),opacity .2s,transform .15s;min-width:3px}
+.vbar .vseg:first-child{border-radius:4px 2px 2px 4px}.vbar .vseg:last-child{border-radius:2px 4px 4px 2px}.vbar .vseg:only-child{border-radius:4px}
+.vx:not(.on) .vseg{flex-basis:0}
+.vseg:hover,.vseg:focus-visible{transform:scaleY(1.6);outline:none}
+.vseg.dim,.vrow.dim .vseg{opacity:.22}
+.vsteps{display:flex;gap:3px;height:8px}
+.vst{flex:1;border:0;border-radius:2px;cursor:pointer;background:#dfe5e2;padding:0;transition:transform .15s}
+.vst:first-child{border-radius:4px 2px 2px 4px}.vst:last-child{border-radius:2px 4px 4px 2px}
+.vst.done{background:var(--done)}.vst.active{background:var(--active)}.vst.next{background:var(--next)}
+.vst:hover,.vst:focus-visible{transform:scaleY(1.6);outline:none}
+.vrows{display:flex;flex-direction:column;gap:14px}
+.vrow{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;align-items:center;gap:16px;transition:opacity .2s}
+.vrow.dim{opacity:.55}
+.vlab{font-size:13.5px;color:var(--ink);text-align:right}
+.vn{font-size:12px;color:var(--muted);white-space:nowrap}
+.vn b{font:600 14px Inter,var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.vn em{font-style:normal;margin-left:6px;color:#8a9792}.vn em.bad{color:#b4432f;font-weight:500}
+.vkeys{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;padding-top:14px;border-top:1px solid #eef1f0;font-size:12px;color:var(--muted)}
+.vmeta .vkeys{margin:0;padding:0;border:0}
+.vkeys i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0}
+.vkeys b{font:600 12px Inter,var(--sans);color:var(--ink);margin-left:6px}
+.wfw{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:40px;align-items:start}
+.wfs{display:flex;flex-direction:column;gap:10px;padding-right:30px;border-right:1px solid #e6ebe9}
+.wfs .vring{width:78px;height:78px}
+.wfh{font-size:12px;color:var(--muted);margin-bottom:10px;letter-spacing:.02em}
+.wfh span{font:500 11px Inter,var(--sans);margin-left:8px;color:#8a9792}
+.wfg{display:grid;grid-template-columns:repeat(15,minmax(0,32px));gap:6px}
+.wfg.wb{grid-template-columns:repeat(5,32px)}
+.wf{position:relative;height:32px;border-radius:7px;border:1px solid transparent;font:500 12px Inter,var(--sans);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.wf.wp{background:#e6f0ea;color:#24603d;border-color:#cfe2d6}
+.wf.ws{background:#e1edef;color:#245a62;border-color:#b9d4d8;box-shadow:inset 0 -2px 0 #2f6f78}
+.wf.wi{background:#f7ecd6;color:#7a5512;border-color:#e8d2a6;box-shadow:inset 0 -2px 0 #c08a2e}
+.wf:hover,.wf:focus-visible{transform:translateY(-2px);box-shadow:0 4px 10px rgba(23,48,42,.14);outline:none}
+.wf.rv::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--cabin)}
+.vsvg{width:100%;height:auto;display:block;font-family:var(--sans);overflow:visible}
+.vsvg .gl{stroke:#eef1f0;stroke-width:1}.vsvg .gm{stroke:#dfe5e2;stroke-width:1}
+.vsvg .ln{stroke:#e3e8e6;stroke-width:1}
+.vsvg .today{stroke:#b4432f;stroke-width:1.2;stroke-dasharray:3 3}
+.vsvg .tpill{fill:#b4432f}.vsvg .tpt{font:600 10px var(--sans);fill:#fff}
+.vsvg .ax{font:400 10.5px Inter,var(--sans);fill:#8a9792}.vsvg .ax.yr{font-weight:600;fill:var(--ink);font-size:11.5px}
+.vsvg .lab{font:500 12.5px var(--sans);fill:var(--ink)}.vsvg .lab.mute{fill:#8a9792;font-size:11.5px}
+.vsvg .vdot,.vsvg .vph{cursor:pointer;outline:none}
+.vsvg .vdot circle{stroke:#fff;stroke-width:2;transition:r .15s}
+.vsvg .vdot circle.pl{stroke-width:1.8;stroke-dasharray:2.5 2}
+.vsvg .vdot:hover circle,.vsvg .vdot:focus circle{stroke:var(--ink)!important;stroke-width:2;stroke-dasharray:none}
+.vsvg .vph rect{transition:opacity .15s}.vsvg .vph:hover rect{opacity:.75}
+.vnod{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #eef1f0;font-size:12px;color:var(--muted)}
+.vnod span{margin-right:6px}
+.vchip{height:22px;padding:0 9px;border-radius:11px;border:1px solid var(--rule);background:#fff;font:500 11px Inter,var(--sans);color:var(--ink);cursor:pointer}
+.vchip:hover{border-color:var(--lake);color:var(--lake)}
+.vcols{display:flex;align-items:stretch;gap:10px;height:150px;border-bottom:1px solid #dfe5e2}
+.vcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:none;cursor:pointer;padding:0;position:relative;font-family:var(--sans);transition:opacity .2s}
+.vcol b{font:600 12.5px Inter,var(--sans);color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.vcb{display:flex;flex-direction:column-reverse;width:min(30px,60%);height:calc(var(--h) * .8);min-height:2px;border-radius:5px 5px 0 0;overflow:hidden;transition:height .9s cubic-bezier(.2,.7,.2,1),filter .15s}
+.vx:not(.on) .vcb{height:0}
+.vcb i{display:block;min-height:0}
+.vcol:hover .vcb,.vcol.on .vcb{filter:brightness(1.12)}
+.vcol.dim{opacity:.32}
+.vcl{position:absolute;top:100%;margin-top:8px;font:500 11px Inter,var(--sans);color:#8a9792;white-space:nowrap;text-align:center;line-height:1.35}
+.vcl small{display:block;font-size:10px;color:#a9b4b0}
+.vx .vcols+*,.vx .vcols:last-child{margin-bottom:30px}
+#vtip{border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px -8px rgba(23,48,42,.28);border-color:#dde4e1}
+@media (max-width:1280px){.vkp{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.vk:nth-child(4){border-left:0;padding-left:0}.vx .vz2{grid-template-columns:1fr}.wfw{grid-template-columns:1fr}.wfs{flex-direction:row;border:0;padding:0}}
+@media (prefers-reduced-motion:reduce){.vseg,.vcb,.vring .rv{transition:none}}
+@media print{.vx .card.vz{box-shadow:none!important;padding:4mm 5mm}.vx .vz2{grid-template-columns:1fr 1.35fr}.vseg,.wf,.vst,.vcb,.vkeys i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.vclr{display:none}}
+/* 管理體系 */
+.psdet{margin-top:14px;padding:14px 16px;border-radius:10px;background:#f3f7f5;border:1px solid #e1e8e5;display:flex;flex-direction:column;gap:6px}
+.psdet b{font-size:14.5px}.psdet>span{font-size:12.5px;color:var(--muted)}
+.psf{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.psf li{display:flex;align-items:center;gap:10px;font-size:13px}.psf a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.psf a:hover{color:var(--lake)}.psf em{font-style:normal;color:#8a9792;font:500 11.5px Inter,var(--sans);margin-left:auto}
+.ft{display:inline-block;min-width:38px;text-align:center;padding:2px 6px;border-radius:4px;font:600 10.5px Inter,var(--sans);letter-spacing:.04em;color:#fff}
+.ft-docx{background:#2f5f9e}.ft-xlsx{background:#2f7d4f}
+.fdl{text-decoration:none;margin-right:4px}
+.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
+.pkgc{display:flex;flex-direction:column;gap:8px}
+.pkgh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);padding-bottom:6px;border-bottom:1px solid #e6ebe9}
+.pkgh i{width:8px;height:8px;border-radius:50%}.pkgh em{margin-left:auto;font:500 12px Inter,var(--sans);color:#8a9792;font-style:normal}
+.pkb2{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;padding:10px 12px;border-radius:9px;border:1px solid #e6ebe9;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
+.pkb2:hover,.pkb2:focus-visible,.pkb2.on{border-color:var(--lake);box-shadow:0 6px 16px -10px rgba(23,48,42,.35);transform:translateY(-1px)}
+.pkb2.on{background:#f3f7f5}
+.pkid{font:600 12px Inter,var(--sans);letter-spacing:.04em;grid-row:span 1}
+.pkn{font-size:13px;line-height:1.45;color:var(--ink)}
+.pkw{grid-column:1/-1;position:relative;height:4px;border-radius:2px;background:#edf1ef;margin:4px 0 2px}
+.pkw i{position:absolute;top:0;height:4px;border-radius:2px}
+.pkm{grid-column:1/-1;font-size:11.5px;color:#8a9792;font-family:Inter,var(--sans)}
+.pr6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.prc8{padding:14px 14px 12px;border-radius:10px;background:linear-gradient(180deg,#f6f9f7,#fff);border:1px solid #e6ebe9}
+.prn{display:block;font:600 11px Inter,var(--sans);letter-spacing:.14em;color:var(--lake)}
+.prc8 b{display:block;font-family:var(--serif);font-size:15px;margin:6px 0 4px}.prc8 p{font-size:12px;color:var(--muted);line-height:1.55}
+.fa5{display:flex;margin-top:16px}
+.fa5 span{flex:1;position:relative;padding:9px 0 9px 22px;background:#17302a;color:#fff;font-size:13px;font-weight:500;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);margin-right:-10px}
+.fa5 span:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:16px}
+.fa5 span:nth-child(2){background:#21423a}.fa5 span:nth-child(3){background:#2f6f78}.fa5 span:nth-child(4){background:#3d8089}.fa5 span:nth-child(5){background:#5b9aa2}
+.doms{display:flex;flex-direction:column;gap:6px}
+.domb{all:unset;cursor:pointer;display:grid;grid-template-columns:6.5em 1fr 2em;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;transition:background .15s}
+.domb:hover,.domb:focus-visible{background:#f3f7f5}.domb.on{background:#e8f0ee}
+.dn{font-size:13.5px;font-weight:500}.domb b{font:600 14px Inter,var(--sans);text-align:right}
+.dbar{display:block;height:8px;border-radius:4px;background:var(--lake);transition:width .6s}
+.domb.on .dbar{background:var(--forest)}
+.dgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.psh{font:600 11px Inter,var(--sans);letter-spacing:.14em;color:var(--lake);margin-bottom:8px}
+.psl{padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.6}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}.chips2 span{padding:4px 10px;border-radius:12px;background:#eef3f1;font-size:12.5px}
+.kpid{display:grid;grid-template-columns:6em 1fr;gap:6px 10px;font-size:12.5px}.kpid dt{color:#8a9792}
+table.pst{width:100%;border-collapse:collapse;font-size:12.5px}
+table.pst th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;padding:8px 10px;border-bottom:1px solid #dfe5e2;background:#fafbfa}
+table.pst td{padding:8px 10px;border-bottom:1px solid #eef1f0;vertical-align:top;line-height:1.55}
+table.pst tr:hover td{background:#f7faf8}
+.gt5{list-style:none;display:flex;flex-direction:column;gap:10px}
+.gt5 li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start}
+.gn{display:grid;place-items:center;height:30px;border-radius:15px;background:#17302a;color:#fff;font:600 12px Inter,var(--sans)}
+.gt5 b{font-size:13.5px}.gt5 em{display:block;font-style:normal;font-size:12px;color:var(--lake);margin:2px 0}.gt5 p{font-size:12px;color:var(--muted);line-height:1.55}
+.cad{display:flex;flex-direction:column;gap:10px}
+.cadr{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding-bottom:10px;border-bottom:1px solid #eef1f0}
+.cadf{font:600 12px var(--sans);color:var(--forest);padding-top:2px}.cadr b{font-size:13px}.cadr p{font-size:12px;color:var(--muted);line-height:1.55}
+.hm{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.hmr{display:grid;grid-template-columns:minmax(0,15em) repeat(6,minmax(0,1fr));gap:2px;transition:opacity .2s}.hmr.dim{opacity:.45}
+.hmh button{all:unset;cursor:pointer;text-align:center;font-size:11.5px;color:var(--muted);padding:4px 0;border-radius:4px}.hmh button.on,.hmh button:hover{color:var(--ink);background:#eef3f1}
+.hml{all:unset;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 8px 3px 0;color:var(--ink)}.hml.on,.hml:hover{color:var(--lake);font-weight:600}
+.hmv{all:unset;cursor:pointer;text-align:center;height:20px;line-height:20px;border-radius:3px;font:500 11px Inter,var(--sans);color:#fff;background:rgba(47,111,120,calc(.18 + var(--a) * .82))}
+.hmv:hover,.hmv.on{outline:2px solid var(--ink);outline-offset:-2px}
+.car{all:unset;cursor:pointer;display:grid}.car:hover .vlab{color:var(--lake)}
+.vx .vrow.car .vlab{font-size:12.5px}
+#psq{height:28px;padding:0 12px;border:1px solid var(--rule);border-radius:14px;font:13px var(--sans);min-width:240px}
+@media (max-width:1280px){.pkg{grid-template-columns:repeat(2,minmax(0,1fr))}.pr6{grid-template-columns:repeat(3,minmax(0,1fr))}.dgrid{grid-template-columns:1fr}}
+@media print{#psseg{display:none}}
+.vx .vrow.car{grid-template-columns:17em minmax(0,1fr) 8.5em}.vx .car .vtrack,.domb .vtrack{display:block;background:#edf1ef;border-radius:4px;height:8px}
 </style>
 </head>
 <body>
@@ -560,7 +718,7 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
 </div></header>
 <nav class="sec" aria-label="區段"><div class="wrap"><ul>
   <li><a href="#overview">總覽</a></li><li><a href="#process">辦理流程</a></li><li><a href="#schedule">總期程</a></li><li><a href="#report">進度報告</a></li><li><a href="#docs">文件與圖說</a></li><li><a href="#check">送審檢查表</a></li>
-  <li><a href="#todos">待辦與追蹤</a></li><li><a href="#meetings">會議與來函</a></li><li><a href="#raci">責任分工</a></li><li><a href="#org">聯合廠商與發包</a></li><li><a href="#cw">纜車興建管控</a></li><li><a href="#decisions">決策紀錄</a></li><li><a href="#risks">風險登錄</a></li><li><a href="#news">外部動態</a></li>
+  <li><a href="#todos">待辦與追蹤</a></li><li><a href="#meetings">會議與來函</a></li><li><a href="#raci">責任分工</a></li><li><a href="#org">聯合廠商與發包</a></li><li><a href="#cw">纜車興建管控</a></li><li><a href="#pmsys">管理體系</a></li><li><a href="#decisions">決策紀錄</a></li><li><a href="#risks">風險登錄</a></li><li><a href="#news">外部動態</a></li>
 </ul></div></nav>
 <main class="wrap">
 <section id="overview" aria-labelledby="h-ov"><h2 id="h-ov">總覽 <small id="today"></small></h2><div class="ovg"><div id="focus"></div><div class="card lm" id="linemap"></div></div><div class="zones" id="zones"></div><div id="mdet"></div><div class="kpis" id="kpis"></div></section>
@@ -620,6 +778,12 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
   <div id="cwbody"></div>
 </section>
 
+<section id="pmsys" aria-labelledby="h-ps"><h2 id="h-ps">管理體系 <small id="pssum"></small></h2>
+  <p class="lead">依《PMBOK 第八版逐章重點暨本案管理應用手冊》與各整合管制包（2026-08 版）整理；2026-11-30 已依現行定案更正並另存新版：D 日＝契約生效日（民國 117 年 1 月 1 日）、興建期 60 個月、全線 1,874.6 m、門架 P1／P2、Unicar-T U4-431-01、興建工程經費 69.75 億元、不辦理都市計畫變更。</p>
+  <div class="tools"><div class="seg" role="group" aria-label="檢視" id="psseg"><button data-t="life" aria-pressed="true">主時程與管制包</button><button data-t="pmbok" aria-pressed="false">PMBOK 第八版架構</button><button data-t="wbs" aria-pressed="false">663 項 WBS</button><button data-t="files" aria-pressed="false">檔案下載</button></div></div>
+  <div id="psbody"></div>
+</section>
+
 <section id="decisions" aria-labelledby="h-de"><h2 id="h-de">決策紀錄 <small id="decsum"></small></h2>
   <div id="pend"></div>
   <div class="tools"><input id="dq" type="search" placeholder="搜尋編號、標題或內容" aria-label="搜尋決策"><span class="sp"></span><button class="btn" data-csv="decisions">匯出 CSV</button></div>
@@ -650,6 +814,7 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
 <script src="data.js"></script>
 <script src="org.js"></script>
 <script src="cw.js"></script>
+<script src="sys.js"></script>
 <script>
 (function(){
 var D=window.PM, $=function(s){return document.querySelector(s)};
@@ -742,7 +907,7 @@ var ds={f:'all',k:null,dir:'asc'};
 var nf=D.docs.filter(function(d){return d.st==='final'}).length;
 $('#docsum').textContent='共 '+D.docs.length+' 項｜定稿 '+nf+'｜連動中 '+D.docs.filter(function(d){return d.st==='sync'}).length+'｜待補資料 '+D.docs.filter(function(d){return d.st==='input'}).length+'｜待更新 '+D.docs.filter(function(d){return d.st==='update'}).length;
 chips($('#dtools'),[['all','全部'],['final','定稿'],['sync','T4 連動中'],['input','待補資料'],['update','待更新至現行定案']],ds,'f',rDocs,'<span class="sp"></span><button class="btn" data-csv="docs">匯出 CSV</button>');
-function rDocs(){var a=D.docs.filter(function(d){return ds.f==='all'||d.st===ds.f}); if(ds.k) a=sortBy(a,ds.k,ds.dir);
+function rDocs(){if(VZ) vDocs(); var a=D.docs.filter(function(d){return (ds.f==='all'||d.st===ds.f)&&(!ds.g||d.grp===ds.g)}); if(ds.k) a=sortBy(a,ds.k,ds.dir);
   $('#dtbl tbody').innerHTML=a.length?a.map(function(d){return '<tr><td class="muted">'+esc(d.grp)+'</td><td>'+(d.href?'<a href="'+esc(d.href)+'" target="_blank" rel="noopener">'+esc(d.name)+' ↗</a>':esc(d.name))+'</td><td class="num">'+esc(d.ver)+'</td><td class="num">'+esc(d.date)+'</td><td class="num">'+esc(d.size||'—')+'</td><td><span class="st s-'+d.st+'">'+DS[d.st]+'</span></td><td><span class="st s-'+d.cv+'">'+CV[d.cv]+'</span></td><td class="muted">'+esc(d.note||'')+'</td></tr>'}).join(''):'<tr><td colspan="8" class="empty">沒有符合的文件</td></tr>'}
 bindSort($('#dtbl'),ds,rDocs); rDocs();
 
@@ -752,7 +917,7 @@ var ts={f:'open',k:'due',dir:'asc'};
 $('#todosum').textContent='未結 '+openT.length+' 項｜逾期 '+over.length+' 項｜已完成 '+(D.todos.length-openT.length)+' 項';
 var owners=[]; D.todos.forEach(function(t){if(owners.indexOf(t.own)<0) owners.push(t.own)});
 chips($('#ttools'),[['open','未結'],['over','逾期與今日到期'],['done','已完成'],['all','全部']].concat(owners.map(function(o){return ['own:'+o,o]})),ts,'f',rTodos,'<span class="sp"></span><button class="btn" data-csv="todos">匯出 CSV</button>');
-function rTodos(){var a=D.todos.filter(function(t){var f=ts.f; if(f==='open') return t.st!=='done'; if(f==='done') return t.st==='done'; if(f==='over') return isOver(t)||dueToday(t); if(f.indexOf('own:')===0) return t.own===f.slice(4)&&t.st!=='done'; return true});
+function rTodos(){if(VZ) vTodos(); var a=D.todos.filter(function(t){var f=ts.f; if(f==='open') return t.st!=='done'; if(f==='done') return t.st==='done'; if(f==='over') return isOver(t)||dueToday(t); if(f.indexOf('own:')===0) return t.own===f.slice(4)&&t.st!=='done'; return true});
   a.forEach(function(t){t.pk={'高':1,'中':2,'低':3}[t.pri]||9}); a=sortBy(a,ts.k,ts.dir);
   $('#ttbl tbody').innerHTML=a.length?a.map(function(t){var o=isOver(t), dt=dueToday(t), lab=o?'逾期':dt?'今日到期':TS[t.st];
     return '<tr data-i="'+D.todos.indexOf(t)+'" id="todo-'+t.id+'" class="'+(o||dt?'over':'')+'"><td>'+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener">'+esc(t.t)+' ↗</a>':esc(t.t))+(t.note?'<span class="tnote">'+esc(t.note)+'</span>':'')+'</td><td><span class="pri p-'+esc(t.pri)+'">'+esc(t.pri||'—')+'</span></td><td class="todo-own">'+esc(t.own)+'</td><td class="num">'+esc(t.st==='done'&&t.done?t.done:fmt(t.due))+'</td><td><span class="st s-'+(o||dt?'over':t.st)+'">'+lab+'</span></td><td class="acc">'+esc(t.acc||'—')+'</td><td>'+(t.src?'<button class="srcbtn" data-m="'+t.src+'">'+t.src+'</button>':'<span class="muted">—</span>')+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">沒有符合的事項</td></tr>'}
@@ -761,7 +926,7 @@ bindSort($('#ttbl'),ts,rTodos); rTodos();
 /* ---------- 決策 ---------- */
 $('#decsum').textContent='共 '+D.decisions.length+' 筆，新到舊';
 function hl(s,q){s=esc(s); if(!q) return s; var i=s.toLowerCase().indexOf(q.toLowerCase()); return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)}
-function rDec(){var q=$('#dq').value.trim(); var a=D.decisions.filter(function(d){return !q||(d.id+d.t+d.s+d.d).toLowerCase().indexOf(q.toLowerCase())>=0});
+function rDec(){if(VZ) vDec(); var q=$('#dq').value.trim(); var a=D.decisions.filter(function(d){return (!q||(d.id+d.t+d.s+d.d).toLowerCase().indexOf(q.toLowerCase())>=0)&&(!dw||(/^\d{4}-\d\d-\d\d$/.test(d.d)&&wk(d.d)===dw))});
   $('#declist').innerHTML=a.length?a.map(function(d){return '<div class="dec"><div class="id"><b>'+hl(d.id==='—'?'裁示':d.id,q)+'</b>'+esc(d.d)+'</div><div><div class="tt">'+hl(d.t,q)+'</div>'+(d.s?'<div class="ss">'+hl(d.s,q)+'</div>':'')+'</div></div>'}).join(''):'<div class="empty">沒有符合的決策</div>'}
 $('#dq').addEventListener('input',rDec); rDec();
 
@@ -785,7 +950,7 @@ rRisk();
 var ns={f:'all'}, nk={}; D.news.forEach(function(n){nk[n.kind]=(nk[n.kind]||0)+1});
 $('#newssum').textContent='共 '+D.news.length+' 則｜'+['官方','議會','媒體'].filter(function(k){return nk[k]}).map(function(k){return k+' '+nk[k]}).join('｜')+'；均附原始連結';
 chips($('#ntools'),[['all','全部']].concat(['官方','議會','媒體'].filter(function(k){return nk[k]}).map(function(k){return [k,k]})),ns,'f',rNews);
-function rNews(){$('#feed').innerHTML=D.news.filter(function(n){return ns.f==='all'||n.kind===ns.f}).map(function(n){return '<li class="k-'+n.kind+'"><span class="d">'+esc(n.d)+'</span><span class="k'+(n.kind==='媒體'?' m':n.kind==='議會'?' c':'')+'">'+esc(n.kind)+'</span><div><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+' ↗</a></div></li>'}).join('')}
+function rNews(){if(VZ) vNews(); $('#feed').innerHTML=D.news.filter(function(n){return (ns.f==='all'||n.kind===ns.f)&&(!ny||n.d.slice(0,4)===ny)}).map(function(n){return '<li class="k-'+n.kind+'"><span class="d">'+esc(n.d)+'</span><span class="k'+(n.kind==='媒體'?' m':n.kind==='議會'?' c':'')+'">'+esc(n.kind)+'</span><div><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+' ↗</a></div></li>'}).join('')}
 rNews();
 $('#foot1').textContent='資料更新：'+D.updated+'。本頁為雲天新能源科技內部專案管理資料，僅供團隊成員使用。';
 
@@ -846,7 +1011,7 @@ rReport();
 var CKS={pass:'已對應',sync:'T4 連動中',input:'待補資料'}, CKK='hutoupi-pm-check-v1';
 var ck={f:'all', rev:lsGet(CKK)||{}};
 chips($('#cktools'),[['all','全部'],['A','政策公告 30 項'],['B','送件文件'],['todo','未複核'],['sync','T4 連動中'],['input','待補資料']],ck,'f',rCheck,'<span class="sp"></span><button class="btn" id="ckclr">清除複核</button><button class="btn" data-csv="checklist">匯出 CSV</button>');
-function rCheck(){
+function rCheck(){if(VZ) vCheck();
   var f=ck.f, a=D.checklist.filter(function(c){return f==='all'||(f==='A'||f==='B'?c.g===f:f==='todo'?!ck.rev[c.n]:c.st===f)});
   var np=D.checklist.filter(function(c){return c.st==='pass'}).length, nr=D.checklist.filter(function(c){return ck.rev[c.n]}).length, N=D.checklist.length;
   $('#ckprog').innerHTML='<span>已對應 <b>'+np+'</b> / '+N+'</span><span class="bar"><i style="width:'+Math.round(np/N*100)+'%"></i></span><span>已複核 <b>'+nr+'</b> / '+N+'</span><span class="bar"><i style="width:'+Math.round(nr/N*100)+'%;background:var(--lake)"></i></span>';
@@ -1245,6 +1410,233 @@ $('#overview').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key
 rFocus(); rMap();
 })();
 
+
+/* ---------- 可視化面板（2026-11-30 V2 精緻版） ---------- */
+var VZ=true;
+var CO={ok:'#3a7d5c',info:'#2f6f78',watch:'#c08a2e',act:'#b4432f',idle:'#9aa7a2',lite:'#cfd9d5',ink:'#17302a',sand:'#d9a441'};
+var STC={final:CO.ok,sync:CO.info,input:CO.watch,update:CO.act,pass:CO.ok};
+var TSC={done:CO.ok,doing:CO.info,wait:CO.idle,block:CO.watch,todo:CO.lite};
+var KC={'來函':'#b9651e','會議':CO.info,'發文':'#6b5a8e','內部':CO.ok};
+var NC={'官方':CO.info,'議會':CO.watch,'媒體':CO.idle};
+var XT=document.getElementById('vtip');
+function xtShow(h,x,y){XT.innerHTML=h; XT.style.display='block'; var r=XT.getBoundingClientRect(); var L=Math.min(x+14,innerWidth-r.width-8), T=y+16; if(T+r.height>innerHeight-8) T=y-r.height-12; XT.style.left=Math.max(8,L)+'px'; XT.style.top=Math.max(8,T)+'px'}
+function xtHide(){XT.style.display='none'}
+document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('.vx [data-vt]'); if(t) xtShow(t.getAttribute('data-vt'),e.clientX,e.clientY); else if(e.target.closest&&e.target.closest('.vx')) xtHide()});
+document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.vx [data-vt]'); if(t){var r=t.getBoundingClientRect(); xtShow(t.getAttribute('data-vt'),r.left,r.bottom)}});
+document.addEventListener('focusout',function(e){if(e.target.closest&&e.target.closest('.vx')) xtHide()});
+function raw(s){return String(s==null?'':s)}
+function vt(t,b){return ' data-vt="'+esc('<b>'+t+'</b>'+(b||''))+'"'}
+function panel(id,before){var p=document.getElementById(id); if(!p){p=document.createElement('div'); p.id=id; p.className='vx'; before.parentNode.insertBefore(p,before); requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('on')})})} return p}
+function head(eb,t,meta,sub){return '<header class="vh"><div><span class="veb">'+eb+'</span><h3>'+t+'</h3>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+(meta?'<div class="vmeta">'+meta+'</div>':'')+'</header>'}
+function seg(n,N,c,lab,attrs,dim){if(!n) return ''; var w=n/N*100; return '<button class="vseg'+(dim?' dim':'')+'" style="--w:'+w+'%;--c:'+c+'"'+attrs+vt(lab,n+' 項・'+Math.round(w)+'%')+' aria-label="'+esc(lab+' '+n+' 項')+'"></button>'}
+function bar(parts,N,scale){return '<div class="vtrack"><div class="vbar" style="width:'+(scale==null?100:scale)+'%">'+parts+'</div></div>'}
+function keys(a){return '<ul class="vkeys">'+a.map(function(x){return '<li><i style="background:'+x[1]+'"></i>'+esc(x[0])+(x[2]!=null?'<b>'+x[2]+'</b>':'')+'</li>'}).join('')+'</ul>'}
+function ring(v,N,c,big,small){var r=30, C=2*Math.PI*r, f=N?v/N:0;
+  return '<svg class="vring" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="'+r+'" class="rt"/><circle cx="38" cy="38" r="'+r+'" class="rv" stroke="'+c+'" stroke-dasharray="'+(C*f)+' '+C+'" style="--C:'+C+'"/><text x="38" y="'+(small?37:42)+'" class="rn">'+big+'</text>'+(small?'<text x="38" y="51" class="rs">'+small+'</text>':'')+'</svg>'}
+function dnum(s){var d=pd(s); return d?+d:null}
+function cnt(a,k,v){return a.filter(function(x){return x[k]===v}).length}
+
+/* 一、進度報告：專案健康度 */
+function vReport(){var p=panel('vxrep',$('#rtools2'));
+  var T=D.todos, N=T.length, ov=T.filter(function(t){return isOver(t)||dueToday(t)}).length;
+  var pN=D.process.length, pD=cnt(D.process,'status','done');
+  var lastL=D.meetings.filter(function(m){return m.st==='held'&&(m.kind==='來函'||m.kind==='會議')&&!/^我司/.test(m.org)&&/^\d{4}-\d\d-\d\d$/.test(m.d)}).sort(function(a,b){return pd(b.d)-pd(a.d)})[0];
+  var tile=function(eb,ringH,big,cap,body,go){return '<div class="vk"><span class="veb">'+eb+'</span><div class="vkt">'+ringH+'<div class="vkn"><b>'+big+'</b><span>'+cap+'</span></div></div>'+body+'</div>'};
+  var h='<div class="card vz">'+head('PROJECT HEALTH','專案健康度','資料日期 '+esc(D.updated),'點色塊或項目，跳到該區並套用篩選')+'<div class="vkp">';
+  h+=tile('政府程序',ring(pD,pN,CO.info,Math.round(pD/pN*100)+'%','完成'),pD+'<small> / '+pN+'</small>','程序節點',
+     '<div class="vsteps">'+D.process.map(function(s,i){return '<button class="vst '+s.status+'" data-vgo="step:'+i+'"'+vt(s.name,esc(dspan(s))+'｜'+SL[s.status])+' aria-label="'+esc(s.name)+'"></button>'}).join('')+'</div><p class="vkf">目前　'+esc(cur?cur.name:'—')+(lastL?'<br>最近官方來函　'+esc(lastL.d)+'・'+Math.round((TODAY-pd(lastL.d))/864e5)+' 天前':'')+'</p>');
+  var tk=['done','doing','wait','block','todo'];
+  h+=tile('待辦',ring(cnt(T,'st','done'),N,CO.ok,Math.round(cnt(T,'st','done')/N*100)+'%','完成'),cnt(T,'st','done')+'<small> / '+N+'</small>','已完成',
+     bar(tk.map(function(k){return seg(cnt(T,'st',k),N,TSC[k],TS[k],' data-vgo="todo:'+k+'"')}).join(''),N)+'<p class="vkf">'+(ov?'<span class="vflag">逾期與今日到期 '+ov+'</span>':'無逾期')+'</p>');
+  var dk=['final','sync','input','update'], dN=D.docs.length;
+  h+=tile('文件與圖說',ring(cnt(D.docs,'st','final'),dN,CO.ok,Math.round(cnt(D.docs,'st','final')/dN*100)+'%','定稿'),cnt(D.docs,'st','final')+'<small> / '+dN+'</small>','已定稿',
+     bar(dk.map(function(k){return seg(cnt(D.docs,'st',k),dN,STC[k],DS[k],' data-vgo="doc:'+k+'"')}).join(''),dN)+'<p class="vkf">T4 連動中 '+cnt(D.docs,'st','sync')+'・待補資料 '+cnt(D.docs,'st','input')+'</p>');
+  var cN=D.checklist.length;
+  h+=tile('送審檢查表',ring(cnt(D.checklist,'st','pass'),cN,CO.ok,Math.round(cnt(D.checklist,'st','pass')/cN*100)+'%','對應'),cnt(D.checklist,'st','pass')+'<small> / '+cN+'</small>','已對應',
+     bar(['pass','sync','input'].map(function(k){return seg(cnt(D.checklist,'st',k),cN,STC[k],CKS[k],' data-vgo="ck:'+k+'"')}).join(''),cN)+'<p class="vkf">T4 連動中 '+cnt(D.checklist,'st','sync')+'・待補資料 '+cnt(D.checklist,'st','input')+'</p>');
+  var RB=[['≥ 15',15,99,CO.act],['10–14',10,14,'#d0802a'],['6–9',6,9,'#c9b13a'],['≤ 5',0,5,'#7fa88c']], RN=D.risks.length, hr=D.risks.filter(function(r){return r.p*r.i>=12}).length;
+  h+=tile('風險',ring(hr,RN,CO.act,hr,'高風險'),RN+'<small> 項</small>','登錄風險',
+     bar(RB.map(function(x){return seg(D.risks.filter(function(r){var v=r.p*r.i; return v>=x[1]&&v<=x[2]}).length,RN,x[3],'分數 '+x[0],' data-vgo="risk"')}).join(''),RN)+'<p class="vkf">待決事項 '+D.pending.length+'・高風險門檻 ≥ 12</p>');
+  h+='</div></div>'; p.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vgo]'); if(!b) return; var a=b.getAttribute('data-vgo').split(':');
+  if(a[0]==='step'){showStep(+a[1]); jump('#process'); return}
+  if(a[0]==='todo'){ts.f=a[1]==='done'?'done':'open'; setChips('#ttools',ts.f); rTodos(); jump('#todos'); return}
+  if(a[0]==='doc'){ds.f=a[1]; ds.g=null; setChips('#dtools',a[1]); rDocs(); jump('#docs'); return}
+  if(a[0]==='ck'){ck.f=a[1]==='pass'?'all':a[1]; setChips('#cktools',ck.f); rCheck(); jump('#check'); return}
+  if(a[0]==='risk'){jump('#risks'); return}});
+
+/* 二、文件：類別 × 狀態 */
+function vDocs(){var p=panel('vxdoc',$('#dtools')); var G=[]; D.docs.forEach(function(d){if(G.indexOf(d.grp)<0) G.push(d.grp)});
+  var mx=Math.max.apply(null,G.map(function(g){return cnt(D.docs,'grp',g)})), K=['final','sync','input','update'];
+  var h='<div class="card vz">'+head('DOCUMENTS','各類文件狀態',ds.g?'<span class="vpill">'+esc(ds.g)+'・'+DS[ds.f]+'</span><button class="vclr" data-vdoc="clr">清除</button>':'',"點色塊只看該類別、該狀態的文件")+'<div class="vrows">';
+  G.forEach(function(g){var a=D.docs.filter(function(d){return d.grp===g}), n=a.length, f=cnt(a,'st','final');
+    h+='<div class="vrow'+(ds.g&&ds.g!==g?' dim':'')+'"><span class="vlab">'+esc(g)+'</span>'+bar(K.map(function(k){return seg(cnt(a,'st',k),n,STC[k],g+'｜'+DS[k],' data-vdoc="'+esc(g)+'|'+k+'"',ds.g===g&&ds.f!=='all'&&ds.f!==k)}).join(''),n,n/mx*100)+'<span class="vn"><b>'+f+'</b> / '+n+'<em>定稿</em></span></div>'});
+  h+='</div>'+keys(K.map(function(k){return [DS[k],STC[k],cnt(D.docs,'st',k)]}))+'</div>'; p.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vdoc]'); if(!b) return; var v=b.getAttribute('data-vdoc');
+  if(v==='clr'){ds.g=null; ds.f='all'} else {var a=v.split('|'); if(ds.g===a[0]&&ds.f===a[1]){ds.g=null; ds.f='all'} else {ds.g=a[0]; ds.f=a[1]}}
+  setChips('#dtools',ds.f); rDocs()});
+
+/* 三、送審檢查表：35 格 */
+function vCheck(){var p=panel('vxck',$('#cktools'));
+  var T={pass:'p',sync:'s',input:'i'};
+  var cell=function(c){return '<button class="wf w'+T[c.st]+(ck.rev[c.n]?' rv':'')+'" data-vck="'+c.n+'"'+vt('第 '+c.n+' 項・'+CKS[c.st],esc(c.req)+'<br><span style="color:#5d6b66">出處 '+esc(c.src)+'｜節次 '+esc(c.sec)+(ck.rev[c.n]?'｜已複核 '+esc(ck.rev[c.n]):'')+'</span>')+'>'+c.n+'</button>'};
+  var A=D.checklist.filter(function(c){return c.g==='A'}), B=D.checklist.filter(function(c){return c.g==='B'}), N=D.checklist.length, np=cnt(D.checklist,'st','pass'), nr=D.checklist.filter(function(c){return ck.rev[c.n]}).length;
+  p.innerHTML='<div class="card vz">'+head('SUBMISSION CHECK','逐項對應一覽','','每格一項，顏色為對應狀態，右上角圓點為已複核；點格子跳到該列')+
+   '<div class="wfw"><div class="wfs">'+ring(np,N,CO.ok,np,'/ '+N+' 對應')+ring(nr,N,CO.sand,nr,'/ '+N+' 複核')+'</div>'+
+   '<div><div class="wfh">A　政策公告硬性要求<span>'+A.length+' 項</span></div><div class="wfg">'+A.map(cell).join('')+'</div></div>'+
+   '<div><div class="wfh">B　送件文件<span>'+B.length+' 項</span></div><div class="wfg wb">'+B.map(cell).join('')+'</div></div></div>'+
+   keys([['已對應',CO.ok,np],['T4 連動中',CO.info,cnt(D.checklist,'st','sync')],['待補資料',CO.watch,cnt(D.checklist,'st','input')],['已複核',CO.sand,nr]])+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vck]'); if(!b) return; var n=b.getAttribute('data-vck');
+  if(!document.querySelector('#cktbl tr[data-n="'+n+'"]')){ck.f='all'; setChips('#cktools','all'); rCheck()}
+  var r=document.querySelector('#cktbl tr[data-n="'+n+'"]'); if(r){r.scrollIntoView({behavior:'smooth',block:'center'}); flash('#cktbl tr[data-n="'+n+'"]')}});
+
+/* 四、待辦：負責方、期限時間軸 */
+function vTodos(){var p=panel('vxtd',$('#ttools')); var O=[]; D.todos.forEach(function(t){if(O.indexOf(t.own)<0) O.push(t.own)}); var K=['done','doing','wait','block','todo'];
+  var mx=Math.max.apply(null,O.map(function(o){return cnt(D.todos,'own',o)}));
+  var h='<div class="vz2"><div class="card vz">'+head('OWNERS','各負責方待辦',ts.f.indexOf('own:')===0?'<span class="vpill">'+esc(ts.f.slice(4))+'</span><button class="vclr" data-vtd="'+esc(ts.f)+'">清除</button>':'','點長條只看該負責方的未結待辦')+'<div class="vrows">';
+  O.forEach(function(o){var a=D.todos.filter(function(t){return t.own===o}), n=a.length, ov=a.filter(function(t){return isOver(t)||dueToday(t)}).length, op=a.filter(function(t){return t.st!=='done'}).length;
+    h+='<div class="vrow'+(ts.f.indexOf('own:')===0&&ts.f!=='own:'+o?' dim':'')+'"><span class="vlab">'+esc(o)+'</span>'+bar(K.map(function(k){return seg(cnt(a,'st',k),n,TSC[k],o+'｜'+TS[k],' data-vtd="own:'+esc(o)+'"')}).join(''),n,n/mx*100)+'<span class="vn"><b>'+op+'</b> 未結'+(ov?'<em class="bad">逾 '+ov+'</em>':'')+'</span></div>'});
+  h+='</div>'+keys(K.map(function(k){return [TS[k],TSC[k],cnt(D.todos,'st',k)]}))+'</div>';
+  var open=D.todos.filter(function(t){return t.st!=='done'}), withD=open.filter(function(t){return t.due}), noD=open.filter(function(t){return !t.due});
+  var t0=+TODAY-10*864e5, t1=Math.max.apply(null,withD.map(function(t){return dnum(t.due)}).concat([+TODAY+40*864e5]))+8*864e5;
+  var W=680, L=78, R=W-16, LH=40, Hh=O.length*LH+44, x=function(t){return L+(t-t0)/(t1-t0)*(R-L)};
+  var s='<svg viewBox="0 0 '+W+' '+Hh+'" class="vsvg" role="img" aria-label="未結待辦期限時間軸">';
+  for(var d=new Date(+t0);+d<=t1;d=new Date(+d+864e5)){if(d.getDay()!==1) continue; var X=x(+d), mo=d.getDate()<=7; s+='<line x1="'+X+'" x2="'+X+'" y1="18" y2="'+(Hh-24)+'" class="'+(mo?'gm':'gl')+'"/>'+(mo||d.getDate()%14<7?'<text x="'+X+'" y="'+(Hh-8)+'" class="ax" text-anchor="middle">'+(d.getMonth()+1)+'/'+d.getDate()+'</text>':'')}
+  var X0=x(+TODAY); s+='<line x1="'+X0+'" x2="'+X0+'" y1="18" y2="'+(Hh-24)+'" class="today"/><rect x="'+(X0-17)+'" y="2" width="34" height="16" rx="8" class="tpill"/><text x="'+X0+'" y="13.5" class="tpt" text-anchor="middle">今日</text>';
+  O.forEach(function(o,i){var Y=34+i*LH; s+='<text x="0" y="'+(Y+4)+'" class="lab">'+esc(o)+'</text><line x1="'+L+'" x2="'+R+'" y1="'+Y+'" y2="'+Y+'" class="ln"/>';
+    var a=withD.filter(function(t){return t.own===o}).sort(function(a,b){return dnum(a.due)-dnum(b.due)}), last=-99, k=0;
+    a.forEach(function(t){var X=x(dnum(t.due)); k=(X-last<12)?k+1:0; last=X; var o2=isOver(t)||dueToday(t), r=t.pri==='高'?6.5:t.pri==='中'?5:4;
+      s+='<g class="vdot" tabindex="0" data-vtd="id:'+t.id+'"'+vt(t.id+'　'+raw(t.t),'期限 '+raw(t.due)+'｜'+TS[t.st]+'｜優先 '+raw(t.pri)+(o2?'<br><b style="color:#b4432f">逾期或今日到期</b>':''))+'><circle cx="'+X+'" cy="'+(Y-k*10)+'" r="'+r+'" fill="'+(o2?CO.act:TSC[t.st])+'"/></g>'})});
+  s+='</svg>';
+  h+='<div class="card vz">'+head('DEADLINES','未結待辦期限','',"圓點大小為優先度，紅色為逾期或今日到期；點圓點跳到該項")+s+'<div class="vnod"><span>未訂期限 '+noD.length+' 項</span>'+noD.map(function(t){return '<button class="vchip" data-vtd="id:'+t.id+'"'+vt(t.id+'　'+raw(t.t),TS[t.st]+'｜'+raw(t.own))+'>'+t.id+'</button>'}).join('')+'</div></div></div>';
+  p.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vtd]'); if(!b) return; var v=b.getAttribute('data-vtd');
+  if(v.indexOf('id:')===0){showTodo(v.slice(3)); return}
+  ts.f=ts.f===v?'open':v; setChips('#ttools',ts.f); rTodos()});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'){var g=e.target.closest&&e.target.closest('g[data-vtd]'); if(g) showTodo(g.getAttribute('data-vtd').slice(3))}});
+
+/* 五、會議與來函：程序與公文時間軸 */
+function vMeet(){var p=panel('vxmt',$('#mtools'));
+  var K=['來函','會議','發文','內部'], t0=+new Date(2023,8,1), t1=+new Date(2027,11,31);
+  var W=1240, L=64, R=W-16, Y0=86, LH=34, Hh=Y0+K.length*LH+30, x=function(t){return L+(t-t0)/(t1-t0)*(R-L)};
+  var s='<svg viewBox="0 0 '+W+' '+Hh+'" class="vsvg" role="img" aria-label="程序與公文時間軸">';
+  for(var y=2024;y<=2027;y++) for(var q=0;q<4;q++){var X=x(+new Date(y,q*3,1)); s+='<line x1="'+X+'" x2="'+X+'" y1="48" y2="'+(Hh-26)+'" class="'+(q?'gl':'gm')+'"/>'+(q?'':'<text x="'+(X+6)+'" y="'+(Hh-8)+'" class="ax yr">'+y+'<tspan class="ax"> 民國 '+(y-1911)+'</tspan></text>')}
+  s+='<text x="0" y="24" class="lab mute">辦理流程</text>';
+  D.process.forEach(function(ph,i){var a=dnum(ph.date), b=dnum(ph.end)||a; if(!a) return; var X1=x(a), X2=Math.max(x(b),X1+5), row=i%2;
+    s+='<g class="vph" data-vgo="step:'+i+'"'+vt(ph.name,raw(dspan(ph))+'｜'+SL[ph.status])+'><rect x="'+X1+'" y="'+(14+row*12)+'" width="'+(X2-X1)+'" height="7" rx="3.5" fill="'+COL[ph.status]+'" opacity="'+(ph.status==='plan'?.5:1)+'"/></g>'});
+  var X0=x(+TODAY); s+='<line x1="'+X0+'" x2="'+X0+'" y1="44" y2="'+(Hh-26)+'" class="today"/><rect x="'+(X0-17)+'" y="44" width="34" height="16" rx="8" class="tpill"/><text x="'+X0+'" y="55.5" class="tpt" text-anchor="middle">今日</text>';
+  K.forEach(function(k,i){var Y=Y0+i*LH, n=cnt(D.meetings,'kind',k); s+='<text x="0" y="'+(Y+4)+'" class="lab">'+k+'<tspan class="ax"> '+n+'</tspan></text><line x1="'+L+'" x2="'+R+'" y1="'+Y+'" y2="'+Y+'" class="ln"/>';
+    var a=D.meetings.filter(function(m){return m.kind===k}).sort(function(a,b){return (dnum(a.d)||t1)-(dnum(b.d)||t1)}), last=-99, j=0;
+    a.forEach(function(m){var t=dnum(m.d), X=t?x(t):x(+TODAY+75*864e5); j=(X-last<13)?j+1:0; last=X; var Yy=Y-(j%2?9:0), pl=m.st==='plan';
+      s+='<g class="vdot" tabindex="0" data-vmt="'+m.id+'"'+vt(m.id+'　'+raw(m.t),raw(m.dt||m.d||'日期待定')+'<br><span style="color:#5d6b66">'+raw(m.org)+'</span>')+'><circle cx="'+X+'" cy="'+Yy+'" r="6" fill="'+(pl?'#fff':KC[k])+'"'+(pl?' class="pl" style="stroke:'+KC[k]+'"':'')+'/></g>'})});
+  s+='</svg>';
+  p.innerHTML='<div class="card vz">'+head('TIMELINE','程序與公文時間軸',keys(K.map(function(k){return [k,KC[k]]})),'上方細帶為辦理流程（點選看說明），圓點為會議與來函，空心為預定；點圓點跳到該筆')+s+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vmt]'); if(b) showMeeting(b.getAttribute('data-vmt'))});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'){var g=e.target.closest&&e.target.closest('[data-vmt]'); if(g) showMeeting(g.getAttribute('data-vmt'))}});
+
+/* 六、決策：每週節奏 */
+var dw=null;
+function wk(s){var d=pd(s); var k=(d.getDay()+6)%7; d=new Date(+d-k*864e5); return fmtD(d)}
+function cols(items,mx,attr,sel,stack){return '<div class="vcols">'+items.map(function(it){var n=it.n;
+    return '<button class="vcol'+(sel&&sel!==it.k?' dim':'')+(sel===it.k?' on':'')+'" '+attr+'="'+it.k+'"'+vt(it.tt,it.tb)+' aria-label="'+esc(it.tt+' '+n)+'"><b>'+(n||'')+'</b><span class="vcb" style="--h:'+(mx?n/mx*100:0)+'%">'+(stack?it.stk:'<i style="flex:1;background:'+CO.info+'"></i>')+'</span><span class="vcl">'+it.lab+'</span></button>'}).join('')+'</div>'}
+function vDec(){var p=panel('vxdec',$('#dq').parentNode); var B={}; D.decisions.forEach(function(d){if(/^\d{4}-\d\d-\d\d$/.test(d.d)){var k=wk(d.d); B[k]=(B[k]||0)+1}});
+  var ks=Object.keys(B).sort(), all=[]; for(var d=pd(ks[0]);+d<=+pd(wk(fmtD(TODAY)));d=new Date(+d+7*864e5)) all.push(fmtD(d));
+  var mx=Math.max.apply(null,all.map(function(k){return B[k]||0})), tot=D.decisions.length;
+  p.innerHTML='<div class="card vz">'+head('DECISIONS','決策節奏',(dw?'<span class="vpill">'+dw.slice(5).replace('-','/')+' 當週</span><button class="vclr" data-vdec="clr">清除</button>':'<span class="vstat"><b>'+tot+'</b> 筆・近 '+all.length+' 週</span>'),'每週決策筆數；點長條只看該週')+cols(all.map(function(k){return {k:k,n:B[k]||0,lab:k.slice(5).replace('-','/'),tt:k+' 當週',tb:(B[k]||0)+' 筆決策'}}),mx,'data-vdec',dw)+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vdec]'); if(!b) return; var v=b.getAttribute('data-vdec'); dw=(v==='clr'||dw===v)?null:v; rDec()});
+
+/* 七、外部動態：年度分布 */
+var ny=null;
+function vNews(){var p=panel('vxnw',$('#ntools')); var Y={}, K=['官方','議會','媒體']; D.news.forEach(function(n){var y=n.d.slice(0,4); Y[y]=Y[y]||{}; Y[y][n.kind]=(Y[y][n.kind]||0)+1});
+  var ys=Object.keys(Y).sort(), tot=function(y){return K.reduce(function(s,k){return s+(Y[y][k]||0)},0)}, mx=Math.max.apply(null,ys.map(tot));
+  p.innerHTML='<div class="card vz">'+head('COVERAGE','各年度動態',ny?'<span class="vpill">'+ny+' 年</span><button class="vclr" data-vnw="clr">清除</button>':keys(K.map(function(k){return [k,NC[k]]})),'依官方、議會、媒體分色；點長條只看該年度')+
+   cols(ys.map(function(y){return {k:y,n:tot(y),lab:y+'<small>民國 '+(y-1911)+'</small>',tt:y+' 年（民國 '+(y-1911)+'）',tb:K.filter(function(k){return Y[y][k]}).map(function(k){return k+' '+Y[y][k]}).join('、'),stk:K.map(function(k){return Y[y][k]?'<i style="flex:'+Y[y][k]+';background:'+NC[k]+'"></i>':''}).join('')}}),mx,'data-vnw',ny,true)+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-vnw]'); if(!b) return; var v=b.getAttribute('data-vnw'); ny=(v==='clr'||ny===v)?null:v; rNews()});
+
+/* 八、RACI：各方角色負荷 */
+function vRaci(){var p=panel('vxrc',$('#racitbl').parentNode.previousElementSibling); var P=D.raciParties, C={A:CO.ink,R:CO.info,C:CO.sand,I:CO.lite};
+  var mx=0, rows=P.map(function(pt,j){var c={A:0,R:0,C:0,I:0}; D.raci.forEach(function(r){var v=r.r[j]; if(v==='A/R'){c.A++;c.R++} else if(v) c[v]++}); var n=c.A+c.R+c.C+c.I; if(n>mx) mx=n; return [pt,c,n]});
+  p.innerHTML='<div class="card vz">'+head('RESPONSIBILITY','各方角色負荷',keys([['A 當責',C.A],['R 執行',C.R],['C 諮詢',C.C],['I 知會',C.I]]),'A／R 兩者皆計；長度為參與項數')+'<div class="vrows">'+rows.map(function(r){return '<div class="vrow"><span class="vlab">'+esc(r[0])+'</span>'+bar(['A','R','C','I'].map(function(k){return seg(r[1][k],r[2],C[k],r[0]+'｜'+k,'')}).join(''),r[2],r[2]/mx*100)+'<span class="vn"><b>'+r[1].A+'</b> 當責<em>'+r[2]+' 項</em></span></div>'}).join('')+'</div></div>'}
+
+vReport(); vDocs(); vCheck(); vTodos(); vMeet(); vDec(); vNews(); vRaci();
+
+
+/* ---------- 管理體系（PMBOK 第八版與整合管制包） ---------- */
+(function(){
+var S=D.sys; if(!S) return;
+var ps={v:'life',pk:null,l1:null,dom:0,wi:null,ws:null,wc:null,q:''};
+var GC={'治理':'#17302a','時程與 WBS':'#2f6f78','簽約至開工':'#c08a2e','施工與整合':'#b9651e','驗收與移交':'#6b5a8e','營運與返還':'#3a7d5c'};
+var CRC={'是':CO.act,'近要徑':CO.watch,'否':CO.info};
+function rocm(m){var t=2028*12+m, y=Math.floor(t/12)-1911, mo=t%12+1; return y+'/'+(mo<10?'0':'')+mo}
+function dl(m){return m===0?'D':(m>0?'D+':'D−')+Math.abs(m)}
+function span(s,e){return s==null?'全期':s>=60&&e>=540&&s<540?'營運期（122–166 年）':s>=540?'期滿前 60 個月（161–166 年）':dl(s)+' 至 '+dl(e)+'（'+rocm(s)+'～'+rocm(e)+'）'}
+var nF=S.pk.reduce(function(a,p){return a+p.files.length},0), nR=S.pk.reduce(function(a,p){return a+p.rows},0), nS=S.pk.reduce(function(a,p){return a+p.sheets},0);
+$('#pssum').textContent=S.pk.length+' 項管制包｜'+nF+' 個檔案｜'+nS+' 張工作表｜約 '+nR.toLocaleString()+' 列受控資料｜663 項 WBS';
+function lifeView(){
+  var t0=-16,t1=61,W=1200,L=250,R=W-20,TOP=74,LH=26,Hh=TOP+S.L1.length*LH+40,x=function(m){return L+(m-t0)/(t1-t0)*(R-L)};
+  var s='<svg viewBox="0 0 '+W+' '+Hh+'" class="vsvg" role="img" aria-label="IMS L1 主時程與階段門">';
+  for(var m=-12;m<=60;m+=12){var X=x(m); s+='<line x1="'+X+'" x2="'+X+'" y1="56" y2="'+(Hh-26)+'" class="gm"/><text x="'+X+'" y="'+(Hh-8)+'" class="ax yr" text-anchor="middle">'+(117+m/12)+' 年</text><text x="'+X+'" y="'+(Hh-22)+'" class="ax" text-anchor="middle" dy="-4">'+dl(m)+'</text>'}
+  for(var m2=-15;m2<=60;m2+=3){if(m2%12) s+='<line x1="'+x(m2)+'" x2="'+x(m2)+'" y1="60" y2="'+(Hh-30)+'" class="gl"/>'}
+  S.G.forEach(function(g,i){var mm_=g.t.match(/D ?([+−-]?) ?(\d*)/g)||['D'], v=mm_.map(function(z){var q=z.replace(/\s/g,''); return q==='D'?0:(q.indexOf('−')>0||q.indexOf('-')>0?-1:1)*parseInt(q.slice(2)||'0')}), a=v[v.length-1], X=x(a);
+    s+='<g class="vph" data-psg="'+i+'"'+vt(g.id,esc(g.t)+'<br>'+esc(g.who)+'<br><span style="color:#5d6b66">'+esc(g.k)+'</span>')+'><line x1="'+X+'" x2="'+X+'" y1="'+(14+(i%2)*18)+'" y2="'+(Hh-30)+'" stroke="#17302a" stroke-width="1" stroke-dasharray="2 3" opacity=".45"/><rect x="'+(X-15)+'" y="'+(6+(i%2)*18)+'" width="30" height="16" rx="8" fill="#17302a"/><text x="'+X+'" y="'+(17.5+(i%2)*18)+'" class="tpt" text-anchor="middle">'+g.id.split(' ')[0]+'</text></g>'});
+  S.L0.forEach(function(m){var X=x(m.m+(String(m.t).indexOf('日')>0?0:0)); s+='<g class="vdot" tabindex="0"'+vt(m.id+'　'+m.n,esc(m.t)+'｜'+esc(m.own)+'<br><span style="color:#5d6b66">'+esc(m.ev)+'</span>')+'><path d="M'+X+' 52 l6 6 l-6 6 l-6 -6z" fill="#d9a441" stroke="#fff" stroke-width="1.5"/></g>'});
+  s+='<text x="0" y="62" class="lab mute">里程碑 L0</text>';
+  S.L1.forEach(function(r,i){var Y=TOP+i*LH, X1=x(r.s), X2=Math.max(x(r.e),X1+4), on=ps.l1===r.id;
+    s+='<g class="vph" data-psl="'+esc(r.id)+'"'+vt(r.id+'　'+r.n,span(r.s,r.e)+'<br>'+esc(r.d)+'｜'+esc(r.own)+'<br>要徑：'+esc(r.c))+'><rect x="0" y="'+(Y-11)+'" width="'+W+'" height="22" fill="'+(on?'#eef4f2':'transparent')+'"/><text x="0" y="'+(Y+4)+'" class="lab"><tspan font-weight="600">'+esc(r.id)+'</tspan>　'+esc(r.n.length>15?r.n.slice(0,15)+'…':r.n)+'</text><rect x="'+X1+'" y="'+(Y-5)+'" width="'+(X2-X1)+'" height="10" rx="5" fill="'+(CRC[r.c]||CO.info)+'" opacity="'+(ps.l1&&!on?.35:1)+'"/></g>'});
+  var X0=x((TODAY.getFullYear()*12+TODAY.getMonth())-2028*12); s+='<line x1="'+X0+'" x2="'+X0+'" y1="40" y2="'+(Hh-30)+'" class="today"/>';
+  s+='</svg>';
+  var det='';
+  if(ps.l1){var r=S.L1.filter(function(z){return z.id===ps.l1})[0]; det='<div class="psdet"><b>'+esc(r.id)+'　'+esc(r.n)+'</b><span>'+esc(r.w)+'｜'+span(r.s,r.e)+'｜'+esc(r.d)+'｜主責 '+esc(r.own)+'｜關卡 '+esc(r.g)+'｜要徑 '+esc(r.c)+'</span></div>'}
+  var h='<div class="card vz">'+head('MASTER SCHEDULE','IMS 主時程與階段門',keys([['要徑',CO.act],['近要徑',CO.watch],['一般',CO.info],['里程碑','#d9a441']]),'D 日＝契約生效日（民國 117 年 1 月 1 日），D+60＝民國 122 年 1 月正式營運；點橫條看說明')+s+det+'</div>';
+  // 管制包
+  var GS=['治理','時程與 WBS','簽約至開工','施工與整合','驗收與移交','營運與返還'];
+  h+='<div class="card vz" style="margin-top:14px">'+head('CONTROL PACKAGES','整合管制包地圖',keys(GS.map(function(g){return [g,GC[g]]})),'依生命週期分組；色條為管制時窗（D−15 至 D+60，營運期另計）。點卡片看檔案與下載')+'<div class="pkg">';
+  GS.forEach(function(g){var a=S.pk.filter(function(p){return p.g===g});
+    h+='<div class="pkgc"><div class="pkgh"><i style="background:'+GC[g]+'"></i>'+g+'<em>'+a.length+'</em></div>'+a.map(function(p){
+      var lo=p.s==null?0:Math.max(0,(Math.min(p.s,61)+16)/77*100), hi=p.s==null?100:p.s>=60?100:Math.min(100,(Math.min(p.e,61)+16)/77*100);
+      if(p.s!=null&&p.s>=60){lo=0;hi=100}
+      return '<button class="pkb2'+(ps.pk===p.id?' on':'')+'" data-psp="'+p.id+'"><span class="pkid" style="color:'+GC[g]+'">'+p.id+'</span><span class="pkn">'+esc(p.n)+'</span><span class="pkw"><i style="left:'+lo+'%;width:'+Math.max(2,hi-lo)+'%;background:'+GC[g]+'"></i></span><span class="pkm">'+esc(span(p.s,p.e))+'</span><span class="pkm">'+p.files.length+' 檔'+(p.sheets?'・'+p.sheets+' 表・'+p.rows.toLocaleString()+' 列':'')+'</span></button>'}).join('')+'</div>'});
+  h+='</div>';
+  if(ps.pk){var p=S.pk.filter(function(z){return z.id===ps.pk})[0]; h+='<div class="psdet"><b>'+esc(p.id)+'　'+esc(p.n)+'</b><span>'+esc(p.g)+'｜'+esc(span(p.s,p.e))+'</span><ul class="psf">'+p.files.map(function(f){return '<li><a href="docs/manual/'+encodeURIComponent(f.f)+'" download><span class="ft ft-'+f.t+'">'+f.t.toUpperCase()+'</span>'+esc(f.f)+'</a><em>'+f.kb.toLocaleString()+' KB</em></li>'}).join('')+'</ul></div>'}
+  h+='</div>'; return h}
+function pmbokView(){var P=S.pmbok, dm=P.dom[ps.dom], tot=P.dom.reduce(function(a,d){return a+d.proc.length},0), mx=Math.max.apply(null,P.dom.map(function(d){return d.proc.length}));
+  var h='<div class="card vz">'+head('PMBOK 8TH EDITION','第八版管理骨架','<span class="vstat"><b>6</b> 原則・<b>5</b> 焦點・<b>7</b> 領域・<b>'+tot+'</b> 流程</span>','原則回答如何判斷、焦點領域回答何時關注、績效領域回答管理什麼、流程回答怎麼做')+
+   '<div class="pr6">'+P.pr.map(function(p,i){return '<div class="prc8"><span class="prn">0'+(i+1)+'</span><b>'+esc(p[0])+'</b><p>'+esc(p[1])+'</p></div>'}).join('')+'</div>'+
+   '<div class="fa5">'+P.fa.map(function(f,i){return '<span>'+esc(f)+'</span>'}).join('')+'</div><p class="vkf" style="margin-top:8px">五個焦點領域在生命週期中反覆重疊，不等於工程五階段。</p></div>';
+  h+='<div class="vz2" style="margin-top:14px;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)"><div class="card vz">'+head('PERFORMANCE DOMAINS','七大績效領域','','點領域看本節重點、最低產出、KPI 與 40 流程對照')+'<div class="doms">'+P.dom.map(function(d,i){return '<button class="domb'+(i===ps.dom?' on':'')+'" data-psd="'+i+'"><span class="dn">'+esc(d.n)+'</span><span class="vtrack"><span class="dbar" style="width:'+(d.proc.length/mx*100)+'%"></span></span><b>'+d.proc.length+'</b></button>'}).join('')+'</div><p class="vkf">數字為該領域流程數，合計 '+tot+' 個；流程可裁適，資料與決策關閉不可省略。</p></div>';
+  h+='<div class="card vz">'+head('DOMAIN · '+(ps.dom+1),esc(dm.n)+'績效領域','<span class="vstat"><b>'+dm.proc.length+'</b> 個流程</span>',esc(dm.sub))+
+   '<div class="dgrid"><div><h4 class="psh">本節重點</h4><ul class="psl">'+dm.pts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div><div><h4 class="psh">建議最低管理產出</h4><div class="chips2">'+dm.out.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+(dm.kpi?'<h4 class="psh" style="margin-top:14px">一頁式 KPI</h4><dl class="kpid"><dt>領先指標</dt><dd>'+esc(dm.kpi[0])+'</dd><dt>落後／成果</dt><dd>'+esc(dm.kpi[1])+'</dd></dl>':'')+'</div></div>'+
+   '<h4 class="psh" style="margin-top:16px">流程與本案應用</h4><div class="tbl"><table class="pst"><thead><tr><th>流程</th><th>主要管理產出</th><th>本案典型應用</th></tr></thead><tbody>'+dm.proc.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td class="muted">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'}).join('')+'</tbody></table></div></div></div>';
+  h+='<div class="vz2" style="margin-top:14px"><div class="card vz">'+head('STAGE GATES','手冊建議五階段門','','本案執行層再細分為 IMS 的 G0–G6 關卡')+'<ol class="gt5">'+P.gates.map(function(g,i){return '<li><span class="gn">'+esc(g[0].split(' ')[0])+'</span><div><b>'+esc(g[0].split(' ').slice(1).join(' '))+'</b><em>'+esc(g[1])+'</em><p>'+esc(g[2])+'</p></div></li>'}).join('')+'</ol></div>'+
+   '<div class="card vz">'+head('CADENCE','治理節奏','','由日、週、月、階段門與事件觸發組成')+'<div class="cad">'+P.cad.map(function(c){return '<div class="cadr"><span class="cadf">'+esc(c[0])+'</span><div><b>'+esc(c[1])+'</b><p>輸入　'+esc(c[2])+'</p><p>輸出　'+esc(c[3])+'</p></div></div>'}).join('')+'</div></div></div>';
+  return h}
+function wbsView(){var I=S.ind, ST=S.st, W=S.wbs, M={}, mx=0, mn=1e9;
+  W.forEach(function(w){var k=w[1]+'|'+w[2]; M[k]=(M[k]||0)+1; if(M[k]>mx) mx=M[k]}); Object.keys(M).forEach(function(k){if(M[k]<mn) mn=M[k]});
+  var f=W.filter(function(w){return (ps.wi==null||w[1]===ps.wi)&&(ps.ws==null||w[2]===ps.ws)&&(ps.wc==null||w[3]===ps.wc)&&(!ps.q||(w[0]+I[w[1]]+S.ca[w[3]]+w[6]+w[7]).indexOf(ps.q)>=0)});
+  var h='<div class="vz2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)"><div class="card vz">'+head('WBS × INDUSTRY','30 產業 × 6 階段',ps.wi!=null||ps.ws!=null?'<button class="vclr" data-psw="clr">清除</button>':'','每格為主控工作包數；點格子、產業名或階段名篩選下方清單')+'<div class="hm"><div class="hmr hmh"><span></span>'+ST.map(function(s,j){return '<button class="hmc'+(ps.ws===j?' on':'')+'" data-psw="s:'+j+'">'+esc(s)+'</button>'}).join('')+'</div>'+
+   I.map(function(n,i){return '<div class="hmr'+(ps.wi!=null&&ps.wi!==i?' dim':'')+'"><button class="hml'+(ps.wi===i?' on':'')+'" data-psw="i:'+i+'">'+esc(n)+'</button>'+ST.map(function(s,j){var v=M[i+'|'+j]||0; return '<button class="hmv'+(ps.wi===i&&ps.ws===j?' on':'')+'" style="--a:'+(mx>mn?(v-mn)/(mx-mn):1)+'" data-psw="c:'+i+':'+j+'"'+vt(esc(n),esc(s)+'｜'+v+' 項')+'>'+(v||'')+'</button>'}).join('')+'</div>'}).join('')+'</div></div>';
+  var C={}; W.forEach(function(w){C[w[3]]=(C[w[3]]||[0,99,-99]); C[w[3]][0]++; C[w[3]][1]=Math.min(C[w[3]][1],w[4]); C[w[3]][2]=Math.max(C[w[3]][2],w[5])}); var cm=Math.max.apply(null,Object.keys(C).map(function(k){return C[k][0]}));
+  h+='<div class="card vz">'+head('CONTROL ACCOUNTS','15 個控制帳戶',ps.wc!=null?'<button class="vclr" data-psw="ca:clr">清除</button>':'','長條為工作包數，右側為 D 日時窗；點選篩選')+'<div class="vrows">'+S.ca.map(function(c,k){var v=C[k]; return '<button class="vrow car'+(ps.wc!=null&&ps.wc!==k?' dim':'')+'" data-psw="ca:'+k+'"><span class="vlab">'+esc(c)+'</span><span class="vtrack"><span class="dbar" style="width:'+(v[0]/cm*100)+'%"></span></span><span class="vn"><b>'+v[0]+'</b><em>'+dl(v[1])+'～'+dl(v[2])+'</em></span></button>'}).join('')+'</div></div></div>';
+  h+='<div class="card vz" style="margin-top:14px">'+head('WORK PACKAGES','主控工作包清單','<input id="psq" type="search" placeholder="搜尋編號、產業、範圍或主責" value="'+esc(ps.q)+'" aria-label="搜尋工作包"><span class="vstat"><b>'+f.length+'</b> / 663</span>','顯示前 120 筆；D 日起訖已依現行定案換算')+'<div class="tbl"><table class="pst"><thead><tr><th>WBS</th><th>產業</th><th>階段</th><th>控制帳戶</th><th>時窗</th><th>工作範圍</th><th>主責</th></tr></thead><tbody>'+f.slice(0,120).map(function(w){return '<tr><td class="num"><b>'+esc(w[0].replace('B0-WBS-',''))+'</b></td><td class="muted">'+esc(I[w[1]].split(' ')[0])+'</td><td>'+esc(ST[w[2]])+'</td><td class="muted">'+esc(S.ca[w[3]])+'</td><td class="num">'+dl(w[4])+'～'+dl(w[5])+'</td><td>'+esc(w[6])+'</td><td class="muted">'+esc(w[7])+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  return h}
+function filesView(){var h='<div class="card vz">'+head('DOWNLOADS','手冊與管制包檔案（依現行定案更正版）','<span class="vstat"><b>'+nF+'</b> 個檔案</span>','原檔另存新版；版號與日期標於檔名。更正項目見「更正說明」')+'<div class="tbl"><table class="pst"><thead><tr><th>代碼</th><th>名稱</th><th>階段</th><th>檔案</th></tr></thead><tbody>'+S.pk.map(function(p){return '<tr><td><b style="color:'+GC[p.g]+'">'+p.id+'</b></td><td>'+esc(p.n)+'</td><td class="muted">'+esc(p.g)+'</td><td>'+p.files.map(function(f){return '<a class="fdl" href="docs/manual/'+encodeURIComponent(f.f)+'" download'+vt(f.f,f.kb.toLocaleString()+' KB')+'><span class="ft ft-'+f.t+'">'+f.t.toUpperCase()+'</span></a>'}).join(' ')+'</td></tr>'}).join('')+'</tbody></table></div><p class="vkf">另附《更正說明》：<a href="docs/manual/更正說明_20261130.md" download>下載</a>。PMBOK 第八版原書（PMI 著作）不在此提供。</p></div>';
+  return h}
+function rPS(){var v=ps.v, h=v==='life'?lifeView():v==='pmbok'?pmbokView():v==='wbs'?wbsView():filesView(); $('#psbody').innerHTML='<div class="vx on">'+h+'</div>'}
+$('#psseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; ps.v=b.dataset.t; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); rPS()});
+$('#psbody').addEventListener('click',function(e){var b;
+  if((b=e.target.closest('[data-psl]'))){ps.l1=ps.l1===b.dataset.psl?null:b.dataset.psl; rPS(); return}
+  if((b=e.target.closest('[data-psp]'))){ps.pk=ps.pk===b.dataset.psp?null:b.dataset.psp; rPS(); var d=$('#psbody .card:nth-child(2) .psdet'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'}); return}
+  if((b=e.target.closest('[data-psd]'))){ps.dom=+b.dataset.psd; rPS(); return}
+  if((b=e.target.closest('[data-psw]'))){var a=b.dataset.psw.split(':');
+    if(a[0]==='clr'){ps.wi=ps.ws=null}
+    else if(a[0]==='i'){ps.wi=ps.wi===+a[1]?null:+a[1]}
+    else if(a[0]==='s'){ps.ws=ps.ws===+a[1]?null:+a[1]}
+    else if(a[0]==='c'){var i=+a[1],j=+a[2]; if(ps.wi===i&&ps.ws===j){ps.wi=ps.ws=null} else {ps.wi=i; ps.ws=j}}
+    else if(a[0]==='ca'){ps.wc=a[1]==='clr'||ps.wc===+a[1]?null:+a[1]}
+    rPS(); return}});
+$('#psbody').addEventListener('input',function(e){if(e.target.id==='psq'){ps.q=e.target.value.trim(); var pos=e.target.selectionStart; rPS(); var q=$('#psq'); q.focus(); q.setSelectionRange(pos,pos)}});
+rPS();
+})();
 
 /* ---------- 區段導覽高亮 ---------- */
 var links=[].slice.call(document.querySelectorAll('nav.sec a'));
