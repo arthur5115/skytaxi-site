@@ -15,7 +15,8 @@
 
 1. 在對應資料夾下建立新目錄，例如 `www/新頁面/index.html`（單一 HTML 檔，圖片放同目錄下）。
 2. 在入口頁加上連結：公開區改 `www/index.html` 的「互動展示」卡片；審查區改 `review/index.html` 的對應分組。
-3. 提交並推送到 `main`，Cloudflare 會在數分鐘內自動上線。
+3. 執行 `python3 tools/add_home.py`，在新頁左下角加上「← 首頁」按鈕（公開區回 `/`；審查區為「← 審查目錄｜公司首頁」；可重複執行）。
+4. 提交並推送到 `main`，Cloudflare 會在數分鐘內自動上線。
 
 ## Cloudflare 專案
 
