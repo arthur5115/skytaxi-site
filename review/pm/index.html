@@ -392,23 +392,112 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.risk{grid-template-columns:1fr}.matrix{max-width:440px}}
 @media (max-width:760px){.steps{grid-template-columns:1fr;gap:0}.step{text-align:left;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:0 0 14px}.step::before{left:14px;top:-50%;width:3px;height:100%}.step .dot{margin:0;grid-row:1/3}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dec{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
 @media print{nav.sec,.gtool,.tools,.top .ver,#sk-home{display:none!important}.hero{background:#fff;color:#000}.hero h1{color:#000}section{break-inside:avoid-page}body{background:#fff}}
+/* ================= 設計系統（大螢幕優先＋A3 列印）=================
+   色彩：品牌（森林綠、湖色）／狀態（保留給狀態，一律附文字）／分類（僅發包歸屬 6 類，取自已驗證色盤）
+   互動：膠囊鈕＝篩選；卡片、列、掛牌＝原地展開（選取＝外框加深）；「→」＝跳到其他區段 */
+:root{--act:#b4432f;--act-bg:#f6e0db;--act-ink:#8f2f22;--watch:#b7791f;--watch-bg:#f5ead2;--watch-ink:#7a5512;--ok:#2f7d4f;--ok-bg:#e3efe7;--ok-ink:#24603d;--info:#2f6f78;--info-bg:#e1edef;--info-ink:#245a62;--idle:#8a9792;--idle-bg:#eceff0;--idle-ink:#4a5652;
+ --done:var(--ok);--active:var(--info);--next:var(--watch);--plan:var(--idle);--bad:var(--act);--sel:0 0 0 2px var(--ink);--hov:var(--lake)}
+.s-final,.s-done,.s-pass{background:var(--ok-bg);color:var(--ok-ink)}
+.s-sync,.s-doing{background:var(--info-bg);color:var(--info-ink)}
+.s-input,.s-todo,.s-update,.st.s-update{background:var(--watch-bg);color:var(--watch-ink)}
+.s-block,.s-wait{background:var(--idle-bg);color:var(--idle-ink)}
+.s-over{background:var(--act-bg);color:var(--act-ink)}
+.bar i{background:var(--ok)}
+/* 控制元件：同一高度與外觀 */
+.chip,.lg{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;font-size:13.5px;font-weight:500;line-height:1;border:1.5px solid #c3cfca;border-radius:999px;background:#fff;color:var(--ink);white-space:nowrap}
+.lg[style*="cursor:default"]{border-color:transparent;padding:0 6px}
+.chip:hover,.lg:hover{border-color:var(--hov)}
+.chip[aria-pressed=true],.lg[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:none}
+.lg i{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}.lg[aria-pressed=true] i{box-shadow:0 0 0 2px #fff}
+.chip:focus-visible,.lg:focus-visible{outline:3px solid var(--cabin);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;height:30px;padding:0 15px;line-height:1}
+.seg button{height:28px;display:inline-flex;align-items:center;padding:0 15px}
+/* 卡片標題與說明 */
+.vz,.lm,.mdet{padding:16px 18px}
+.vz h3,.lmh h3,.gh,.selh b{font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink)}
+.vz .sub,.lmh .muted{font-size:13px;color:var(--muted)}
+/* 選取與滑過：全頁一致 */
+.mt[aria-pressed=true],.pkb.on,.gtl .gs.on,.wpx[aria-pressed=true],.oc-h[aria-pressed=true],.oc-col.on,.rk[aria-pressed=true]{box-shadow:var(--sel)!important;border-color:var(--ink)!important}
+.mt:hover,.pkb:hover,.gtl .gs:hover,.wpx:hover,.oc-i:hover,.kpi:hover,.ovb:hover{border-color:var(--hov)}
+.mt:hover{box-shadow:0 0 0 2px var(--hov),0 3px 12px rgba(23,48,42,.12)}
+/* 「→」：跳到其他區段 */
+.mrow,.fn:not(.more),.oc-i{position:relative;padding-right:24px}
+.mrow::after,.fn:not(.more)::after,.oc-i::after{content:"→";position:absolute;right:7px;top:6px;color:#a9b5b0;font-size:13px}
+.mrow:hover::after,.fn:hover::after,.oc-i:hover::after{color:var(--lake)}
+.fb .btn.pri::after{content:"→";margin-left:6px}
+/* 狀態掛牌：改用狀態色票 */
+.mt.lv-act{--c:var(--act)}.mt.lv-watch{--c:var(--watch)}.mt.lv-ok{--c:var(--ok)}
+.lgx i.lv-act,.mt.lv-act .mc i{background:var(--act)}.lgx i.lv-watch,.mt.lv-watch .mc i{background:var(--watch)}.lgx i.lv-ok,.mt.lv-ok .mc i{background:var(--ok)}
+.fcs .fl{border-left-color:var(--act)}
+/* 任務組：中性標籤（不佔分類色） */
+.tgc{background:#eef2ef;border:1px solid var(--rule);border-radius:4px;padding:0 6px;font-size:12px;line-height:1.6}
+.tgc::before{display:none}
+/* 大螢幕 */
+.ovg>#focus .fcs{margin-top:16px}
+@media (min-width:1500px){
+ .wrap{max-width:1640px;padding:0 32px}
+ body{font-size:16px}
+ .ovg{display:grid;grid-template-columns:400px minmax(0,1fr);gap:16px;align-items:stretch;margin-top:16px}
+ .ovg>#focus .fcs{grid-template-columns:1fr;margin-top:0;height:100%}
+ .ovg>#focus .fcs .fr{border-left:0;border-top:1px solid var(--rule)}
+ .ovg>#linemap{margin-top:0}
+ .lmtags .mt{width:220px}
+ .vz2{grid-template-columns:1fr 1fr}
+ table{font-size:14.5px}
+}
+@media (min-width:1900px){.wrap{max-width:1800px}.ovg{grid-template-columns:440px minmax(0,1fr)}}
+/* A3 橫式列印（全冊）；週報另以 A4 直式 */
+.a3btn{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.a3btn:hover{background:rgba(255,255,255,.14)}.a3btn:focus-visible{outline:3px solid var(--cabin)}
+.prinfo{display:none}
+@page{size:A3 landscape;margin:12mm 12mm 13mm}
+@page rpt{size:A4 portrait;margin:14mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html{scroll-padding-top:0}
+ body{background:#fff!important;font-size:10.5pt;line-height:1.55}
+ .wrap{max-width:none!important;padding:0!important}
+ nav.sec,.tools,.gtool,#orgseg,.btn,.chip,.a3btn,.vtip,.gtip,#sk-home,.top .ver,.fb,.lmh>.muted,.selh .btn,.ovk em,.kpi .k::after{display:none!important}
+ .hero{background:#fff!important;color:var(--ink);padding:0 0 4mm;border-bottom:2.5pt solid var(--forest)}
+ .hero h1{color:var(--forest)!important;font-size:18pt;margin:1mm 0 0}.hero{padding-bottom:2mm!important}.hero .sub{font-size:9.5pt}.hero .meta{margin-top:1mm;font-size:9pt}.hero .sub,.hero .meta{color:#333!important}.top b{color:var(--forest)!important}
+ .prinfo{display:block;font-size:9.5pt;color:#333;margin-top:1mm}
+ section{padding:0 0 4mm;break-before:page;break-inside:auto!important}
+ section#overview{break-before:auto;padding-top:3mm}
+ #overview .kpis{display:none!important}
+ body:not(.pr) main{zoom:.82}
+ footer{break-before:avoid}.risk{display:grid!important;grid-template-columns:110mm minmax(0,1fr)!important;gap:5mm}.risk .matrix{max-width:none}
+ h2{font-size:17pt;margin-bottom:2mm}
+ .card{box-shadow:none!important;break-inside:auto}.card:not(.mt){border-color:#c9d3cf}
+ .kpi,.mt,.fcs,.lm,.vz,.mdet,.gates li,.wpc,.pkb,.gs,.oc-col,.detail,.dec{break-inside:avoid}
+ h2,h3,.lmh,.selh{break-after:avoid}
+ .tbl,.card.tbl,#gantt{overflow:visible!important}
+ table{font-size:9.5pt}th,td{padding:5px 8px}tr{break-inside:avoid}thead{display:table-header-group}
+ .ovg{display:grid;grid-template-columns:98mm minmax(0,1fr);gap:5mm;align-items:stretch;margin-top:3mm}
+ .ovg>#focus .fcs{grid-template-columns:1fr;margin-top:0;height:100%}.ovg>#focus .fcs .fr{border-left:0;border-top:1px solid var(--rule)}
+ .ovg>#linemap{margin-top:0}
+ .lmw{aspect-ratio:2000/1040}.lmsvg{position:absolute;height:100%}.lmtags{display:block}.lmtags .mt{position:absolute;transform:translate(-50%,-50%);width:46mm}.lmsvg .ld{display:inline}
+ .zones{grid-template-columns:repeat(4,1fr)}.kpis{grid-template-columns:repeat(6,1fr)}
+ .mrow::after,.fn::after,.oc-i::after{display:none}
+ a{color:inherit;text-decoration:none}
+ body.pr #report{page:rpt}
+}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <div class="top"><b>SKYTAXI　雲天新能源科技</b>
-    <nav class="ver" aria-label="版本切換"><a href="https://www.skytaxi.com.tw/">資料版</a><a href="https://www.skytaxi.com.tw/brand/">形象版</a><span aria-current="page">專案管理</span></nav>
+    <span style="display:inline-flex;gap:10px;align-items:center"><button class="a3btn" id="a3print" title="A3 橫式全冊列印">列印 A3</button><nav class="ver" aria-label="版本切換"><a href="https://www.skytaxi.com.tw/">資料版</a><a href="https://www.skytaxi.com.tw/brand/">形象版</a><span aria-current="page">專案管理</span></nav></span>
   </div>
   <h1>虎頭埤纜車 BOT 案　專案管理</h1>
   <p class="sub" id="caseName"></p>
-  <div class="meta"><span id="agency"></span><span id="basis"></span><span id="upd"></span></div>
+  <div class="meta"><span id="agency"></span><span id="basis"></span><span id="upd"></span></div><div class="prinfo" id="prinfo"></div>
 </div></header>
 <nav class="sec" aria-label="區段"><div class="wrap"><ul>
   <li><a href="#overview">總覽</a></li><li><a href="#process">辦理流程</a></li><li><a href="#schedule">總期程</a></li><li><a href="#report">進度報告</a></li><li><a href="#docs">文件與圖說</a></li><li><a href="#check">送審檢查表</a></li>
   <li><a href="#todos">待辦與追蹤</a></li><li><a href="#meetings">會議與來函</a></li><li><a href="#raci">責任分工</a></li><li><a href="#org">聯合廠商與發包</a></li><li><a href="#decisions">決策紀錄</a></li><li><a href="#risks">風險登錄</a></li><li><a href="#news">外部動態</a></li>
 </ul></div></nav>
 <main class="wrap">
-<section id="overview" aria-labelledby="h-ov"><h2 id="h-ov">總覽 <small id="today"></small></h2><div id="focus"></div><div class="card lm" id="linemap"></div><div class="zones" id="zones"></div><div id="mdet"></div><div class="kpis" id="kpis"></div></section>
+<section id="overview" aria-labelledby="h-ov"><h2 id="h-ov">總覽 <small id="today"></small></h2><div class="ovg"><div id="focus"></div><div class="card lm" id="linemap"></div></div><div class="zones" id="zones"></div><div id="mdet"></div><div class="kpis" id="kpis"></div></section>
 
 <section id="process" aria-labelledby="h-pr"><h2 id="h-pr">案件辦理流程 <small>促參法第 46 條民間自行規劃申請　點選節點看說明與來源</small></h2>
   <div class="steps" id="steps" role="list"></div>
@@ -675,6 +764,8 @@ function rReport(){
 }
 $('#rpseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; rp.d=+b.dataset.d; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); rReport()});
 $('#rpprint').addEventListener('click',function(){document.body.classList.add('pr'); window.print()});
+window.addEventListener('beforeprint',function(){var n=new Date(); $('#prinfo').textContent='列印 '+n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')+'｜機密，限團隊內部使用'});
+$('#a3print').addEventListener('click',function(){document.body.classList.remove('pr'); window.print()});
 window.addEventListener('afterprint',function(){document.body.classList.remove('pr')});
 rReport();
 
@@ -748,7 +839,7 @@ rPend();
 /* ---------- 聯合廠商與發包 ---------- */
 (function(){
 var O=D.org; if(!O) return;
-var TGC={TG01:'#257de0',TG02:'#f47230',TG03:'#00b894',TG04:'#f2a600',TG05:'#ee7fac',TG06:'#008a17',TG07:'#6a4ce2',TG08:'#ec4647'};
+var TGC={TG01:'#2f6f78',TG02:'#2f6f78',TG03:'#2f6f78',TG04:'#2f6f78',TG05:'#2f6f78',TG06:'#2f6f78',TG07:'#2f6f78',TG08:'#2f6f78'};
 var PC={'獨立發包':'#257de0','納入 EPC':'#f47230','混合':'#00b894','專業分包':'#f2a600','第三方獨立驗證':'#ee7fac','業主保留':'#008a17'};
 var os={tab:'viz',tg:'all',pr:'all',open:null,sel:null,pks:null,gs:null};
 var nP={}; O.ind.forEach(function(i){nP[i.proc]=(nP[i.proc]||0)+1});
