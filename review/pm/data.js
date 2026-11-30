@@ -88,6 +88,8 @@ window.PM = {
     { grp: '專案管理文件', name: '30 產業單一工作說明表', ver: 'V1.1', date: '2026-11-30', size: '30 表', st: 'final', cv: 'pass', note: '財務、期程、需求改第五章現行值' },
     { grp: '專案管理文件', name: '30 產業細部工作矩陣（Excel）', ver: 'V1.1', date: '2026-11-30', size: '10 分頁', st: 'final', cv: 'pass', note: '財務口徑改現行值；待決事項改已定事項' },
     { grp: '專案管理文件', name: '30 產業總覽與組織關係圖', ver: 'V1.1／V1.2', date: '2026-11-30', size: '2 張', st: 'final', cv: 'pass', note: '一般版 V1.1、16:9 版 V1.2；I21 改專業分包配色' },
+    { grp: '纜車興建管控', name: 'uSky 纜車興建完整項目管理作業手冊', ver: 'V1.1', date: '2026-11-30', size: '60 頁', st: 'final', cv: 'pass', note: '依現行定案更正（路線、門架、錨碇、車型、岩盤、60 個月興建期）；驗證機制維持' },
+    { grp: '纜車興建管控', name: 'uSky 纜車興建整合管制台帳（Excel）', ver: 'V1.1', date: '2026-11-30', size: '28 分頁', st: 'final', cv: 'pass', note: 'D 日 117/1/1 已填入；WBS 135 列與 22 里程碑依 3.11 換算' },
     { grp: '展示與網站', name: 'T4 站體互動 3D', ver: '—', date: '2026-11-16', size: '', st: 'sync', cv: 'pass', note: '改懸臂；覆寫線上頁前取得同意' }
   ],
 
@@ -250,7 +252,7 @@ window.PM = {
       T3: { todos: [], risks: [], docs: [], meet: [], dec: [] },
       P2: { todos: [], risks: ['R4'], docs: [], meet: [], dec: [] },
       T4: { todos: ['T3', 'T4', 'T5', 'T6'], risks: ['R2'], docs: ['3.7 T4 新化林場站（中文）', '3.7 T4 新化林場站（英文）', 'T4 實景渲染圖', 'T4 站體互動 3D'], meet: ['M5'], dec: ['DEC-20261128-047'] },
-      LINE: { todos: ['T1', 'T2'], risks: ['R3', 'R5'], docs: [], meet: ['M7'], dec: [] }
+      LINE: { todos: ['T1', 'T2'], risks: ['R3', 'R5'], docs: ['uSky 纜車興建完整項目管理作業手冊', 'uSky 纜車興建整合管制台帳（Excel）'], meet: ['M7'], dec: [] }
     },
     zones: [
       { id: 'GOV', n: '政府程序與地方', s: '再審、核定、議會、環評、地方溝通', todos: ['T10', 'T11'], risks: ['R1', 'R9', 'R11', 'R12'], docs: [], meet: ['M6'], dec: [] },
