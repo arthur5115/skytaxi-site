@@ -43,7 +43,20 @@ h2 small{font-family:var(--sans);font-size:13.5px;font-weight:400;color:var(--mu
 .card{background:var(--paper);border:1px solid var(--rule);border-radius:10px}
 /* 總覽 */
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
-.kpi{padding:14px 16px}
+.kpi{padding:0;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.kpi:hover{border-color:var(--lake);box-shadow:0 3px 12px rgba(23,48,42,.10)}
+.kgo{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:14px 16px 8px;border-radius:10px;flex:1}
+.kgo:focus-visible{outline:3px solid var(--cabin);outline-offset:-3px}
+.kpi .k::after{content:"  →";color:#9aa7a2;transition:color .2s}
+.kpi:hover .k::after{color:var(--lake)}
+.ksubs{display:flex;flex-wrap:wrap;gap:5px;padding:0 16px 13px}
+.ksub{all:unset;cursor:pointer;font-size:12.5px;line-height:1.5;border:1px solid #c3cfca;border-radius:999px;padding:1px 9px;background:#fff;white-space:nowrap}
+.ksub:hover{background:var(--forest);border-color:var(--forest);color:#fff}
+.ksub:focus-visible{outline:3px solid var(--cabin);outline-offset:1px}
+.ksub.red{border-color:#e2b3a9;color:var(--bad)}
+@keyframes flash{0%,30%{background:#fbe7a6}100%{background:transparent}}
+tr.flash td{animation:flash 2.4s ease-out}
+.rk.dim{opacity:.3}
 .kpi .k{font-size:13px;color:var(--muted)}
 .kpi .v{font-family:var(--serif);font-weight:900;font-size:28px;line-height:1.25;margin:2px 0}
 .kpi .v small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);margin-left:3px}
@@ -197,6 +210,7 @@ footer p+p{margin-top:6px}
 </section>
 
 <section id="risks" aria-labelledby="h-rk"><h2 id="h-rk">風險登錄 <small>可能性 × 影響，1–5 分　點選看對策</small></h2>
+  <div class="tools" id="rtools"></div>
   <div class="risk">
     <div class="card matrix"><div class="ax y">可能性 →</div><div class="mgrid" id="mgrid"></div><div class="ax x">影響 →</div></div>
     <div class="card tbl"><table class="rlist" id="rtbl"><thead><tr><th>編號</th><th>類別</th><th>風險</th><th>分數</th><th>對策</th></tr></thead><tbody></tbody></table></div>
@@ -240,14 +254,18 @@ var upcoming=openT.filter(function(t){return t.due&&pd(t.due)>=TODAY}).sort(func
 var finals=D.docs.filter(function(d){return d.st==='final'}).length;
 var hi=D.risks.filter(function(r){return r.p*r.i>=12}).length;
 function days(s){return Math.round((pd(s)-TODAY)/864e5)}
+var nOwn={}; openT.forEach(function(t){nOwn[t.own]=(nOwn[t.own]||0)+1});
+var hot=openT.filter(function(t){return isOver(t)||dueToday(t)});
+var nSync=D.docs.filter(function(d){return d.st==='sync'}).length, nIn=D.docs.filter(function(d){return d.st==='input'}).length;
 var K=[
- {k:'目前階段',v:esc(cur?cur.name.replace(/（.*）/,''):'—'),d:cur?'下一步：'+esc(nxt?nxt.name:'—'):''},
- {k:'最近期限',v:upcoming?(days(upcoming.due)===0?'今天':days(upcoming.due)+'<small>天</small>'):'—',d:upcoming?esc(upcoming.due+'｜'+upcoming.t):''},
- {k:'文件定稿',v:finals+'<small>/ '+D.docs.length+'</small>',d:'其餘為 T4 連動中或待補資料',bar:finals/D.docs.length},
- {k:'待辦',v:openT.length+'<small>項未結</small>',d:(over.length?'逾期 '+over.length+' 項':'無逾期')+'｜已完成 '+(D.todos.length-openT.length)+' 項',warn:over.length>0},
- {k:'高風險',v:hi+'<small>項</small>',d:'分數 ≥ 12（共 '+D.risks.length+' 項）',warn:hi>0}
+ {k:'目前階段',go:'stage',v:esc(cur?cur.name.replace(/（.*）/,''):'—'),d:'看本階段說明與來源',sub:nxt?[['下一步：'+nxt.name,'stage:next']]:[]},
+ {k:'最近期限',go:'due',v:upcoming?(days(upcoming.due)===0?'今天':days(upcoming.due)+'<small>天</small>'):'—',d:upcoming?esc(upcoming.due+'｜'+upcoming.t):'',sub:[]},
+ {k:'文件定稿',go:'docs:final',v:finals+'<small>/ '+D.docs.length+'</small>',d:'',bar:finals/D.docs.length,sub:[['T4 連動中 '+nSync,'docs:sync']].concat(nIn?[['待補資料 '+nIn,'docs:input']]:[])},
+ {k:'待辦',go:'todos:open',v:openT.length+'<small>項未結</small>',d:'已完成 '+(D.todos.length-openT.length)+' 項',warn:over.length>0,
+  sub:(hot.length?[[(over.length?'逾期':'今日到期')+' '+hot.length,'todos:over','red']]:[]).concat(Object.keys(nOwn).map(function(o){return [o+' '+nOwn[o],'todos:own:'+o]}))},
+ {k:'高風險',go:'risk:high',v:hi+'<small>項</small>',d:'分數 ≥ 12',warn:hi>0,sub:[['全部 '+D.risks.length+' 項','risk:all']]}
 ];
-$('#kpis').innerHTML=K.map(function(x){return '<div class="card kpi'+(x.warn?' warn':'')+'"><div class="k">'+x.k+'</div><div class="v">'+x.v+'</div><div class="d">'+x.d+'</div>'+(x.bar!=null?'<div class="bar"><i style="width:'+Math.round(x.bar*100)+'%"></i></div>':'')+'</div>'}).join('');
+$('#kpis').innerHTML=K.map(function(x){return '<div class="card kpi'+(x.warn?' warn':'')+'"><button class="kgo" data-go="'+esc(x.go)+'"><div class="k">'+x.k+'</div><div class="v">'+x.v+'</div>'+(x.d?'<div class="d">'+x.d+'</div>':'')+(x.bar!=null?'<div class="bar"><i style="width:'+Math.round(x.bar*100)+'%"></i></div>':'')+'</button>'+(x.sub.length?'<div class="ksubs">'+x.sub.map(function(s){return '<button class="ksub'+(s[2]?' '+s[2]:'')+'" data-go="'+esc(s[1])+'">'+esc(s[0])+'</button>'}).join('')+'</div>':'')+'</div>'}).join('');
 
 /* ---------- 流程 ---------- */
 var SL={done:'完成',active:'進行中',next:'下一步',plan:'預定'};
@@ -315,7 +333,7 @@ chips($('#ttools'),[['open','未結'],['over','逾期與今日到期'],['done','
 function rTodos(){var a=D.todos.filter(function(t){var f=ts.f; if(f==='open') return t.st!=='done'; if(f==='done') return t.st==='done'; if(f==='over') return isOver(t)||dueToday(t); if(f.indexOf('own:')===0) return t.own===f.slice(4)&&t.st!=='done'; return true});
   a=sortBy(a,ts.k,ts.dir);
   $('#ttbl tbody').innerHTML=a.length?a.map(function(t){var o=isOver(t), dt=dueToday(t), lab=o?'逾期':dt?'今日到期':TS[t.st];
-    return '<tr class="'+(o||dt?'over':'')+'"><td>'+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener">'+esc(t.t)+' ↗</a>':esc(t.t))+'</td><td class="todo-own">'+esc(t.own)+'</td><td class="num">'+esc(fmt(t.due))+'</td><td><span class="st s-'+(o||dt?'over':t.st)+'">'+lab+'</span></td><td class="muted">'+esc(t.note)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">沒有符合的事項</td></tr>'}
+    return '<tr data-i="'+D.todos.indexOf(t)+'" class="'+(o||dt?'over':'')+'"><td>'+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener">'+esc(t.t)+' ↗</a>':esc(t.t))+'</td><td class="todo-own">'+esc(t.own)+'</td><td class="num">'+esc(fmt(t.due))+'</td><td><span class="st s-'+(o||dt?'over':t.st)+'">'+lab+'</span></td><td class="muted">'+esc(t.note)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">沒有符合的事項</td></tr>'}
 bindSort($('#ttbl'),ts,rTodos); rTodos();
 
 /* ---------- 決策 ---------- */
@@ -328,11 +346,12 @@ $('#dq').addEventListener('input',rDec); rDec();
 /* ---------- 風險 ---------- */
 function rc(v){return v>=15?'#b4432f':v>=10?'#d0802a':v>=6?'#c9b13a':'#6e9e7f'}
 function cellBg(p,i){var v=p*i; return v>=15?'#f3d3cc':v>=10?'#f7e1c6':v>=6?'#f4edc9':'#dcebe1'}
-var rsel=null;
-function rRisk(){var g=''; for(var p=5;p>=1;p--) for(var i=1;i<=5;i++){var rs=D.risks.filter(function(r){return r.p===p&&r.i===i});
-   g+='<div class="cell" style="background:'+cellBg(p,i)+'" title="可能性 '+p+'、影響 '+i+'">'+rs.map(function(r){return '<button class="rk" data-r="'+r.id+'" aria-pressed="'+(rsel===r.id)+'">'+r.id+'</button>'}).join('')+'</div>'}
+var rsel=null, rs={f:'all'};
+chips($('#rtools'),[['all','全部'],['high','高風險（≥ 12）']],rs,'f',rRisk);
+function rRisk(){var g=''; for(var p=5;p>=1;p--) for(var i=1;i<=5;i++){var rs_=D.risks.filter(function(r){return r.p===p&&r.i===i});
+   g+='<div class="cell" style="background:'+cellBg(p,i)+'" title="可能性 '+p+'、影響 '+i+'">'+rs_.map(function(r){return '<button class="rk'+(rs.f==='high'&&r.p*r.i<12?' dim':'')+'" data-r="'+r.id+'" aria-pressed="'+(rsel===r.id)+'">'+r.id+'</button>'}).join('')+'</div>'}
   $('#mgrid').innerHTML=g;
-  var a=D.risks.slice().sort(function(x,y){return y.p*y.i-x.p*x.i});
+  var a=D.risks.filter(function(r){return rs.f!=='high'||r.p*r.i>=12}).sort(function(x,y){return y.p*y.i-x.p*x.i});
   $('#rtbl tbody').innerHTML=a.map(function(r){var v=r.p*r.i; return '<tr data-r="'+r.id+'" class="'+(rsel===r.id?'sel':'')+'" tabindex="0"><td class="num"><b>'+r.id+'</b></td><td class="muted">'+esc(r.cat)+'</td><td>'+esc(r.t)+'</td><td class="num"><span class="lv" style="background:'+rc(v)+'">'+v+'</span> <span class="muted">'+r.p+'×'+r.i+'</span></td><td class="muted">'+esc(r.m)+'</td></tr>'}).join('')}
 function pick(id){rsel=rsel===id?null:id; rRisk(); if(rsel){var tr=document.querySelector('#rtbl tr[data-r="'+id+'"]'); if(tr) tr.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 $('#mgrid').addEventListener('click',function(e){var b=e.target.closest('.rk'); if(b) pick(b.dataset.r)});
@@ -352,6 +371,20 @@ var CSV={docs:[['類別','文件','版次','日期','規模','狀態','交叉驗
 document.addEventListener('click',function(e){var b=e.target.closest('[data-csv]'); if(!b) return; var k=b.dataset.csv, c=CSV[k];
   var rows=[c[0]].concat(D[k].map(c[1])); var txt='﻿'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n');
   var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download='虎頭埤纜車_'+{docs:'文件狀態',todos:'待辦',decisions:'決策紀錄',risks:'風險登錄'}[k]+'_'+D.updated+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove()},500)});
+
+/* ---------- 總覽互動 ---------- */
+function setChips(sel,v){[].forEach.call(document.querySelectorAll(sel+' .chip'),function(c){c.setAttribute('aria-pressed',c.dataset.v===v)})}
+function jump(sel){document.querySelector(sel).scrollIntoView({behavior:'smooth',block:'start'})}
+function flash(sel){setTimeout(function(){[].forEach.call(document.querySelectorAll(sel),function(r){r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash')})},350)}
+function sortTodosByDue(){ts.k='due'; ts.dir='asc'; [].forEach.call(document.querySelectorAll('#ttbl th button'),function(x){x.removeAttribute('data-dir')}); var b=document.querySelector('#ttbl th button[data-k=due]'); if(b) b.setAttribute('data-dir','asc')}
+function go(a){var p=a.split(':');
+  if(p[0]==='stage'){var i=D.process.indexOf(p[1]==='next'?nxt:cur); showStep(i); jump('#process'); var b=document.querySelector('.step[data-i="'+i+'"]'); if(b) b.focus({preventScroll:true}); return}
+  if(p[0]==='due'){ts.f='open'; sortTodosByDue(); setChips('#ttools','open'); rTodos(); jump('#todos'); flash('#ttbl tr[data-i="'+D.todos.indexOf(upcoming)+'"]'); return}
+  if(p[0]==='docs'){ds.f=p[1]; setChips('#dtools',p[1]); rDocs(); jump('#docs'); flash('#dtbl tbody tr'); return}
+  if(p[0]==='todos'){ts.f=p.slice(1).join(':'); sortTodosByDue(); setChips('#ttools',ts.f); rTodos(); jump('#todos'); flash('#ttbl tbody tr'); return}
+  if(p[0]==='risk'){rs.f=p[1]; rsel=null; setChips('#rtools',p[1]); rRisk(); jump('#risks'); flash('#rtbl tbody tr'); return}
+}
+$('#kpis').addEventListener('click',function(e){var b=e.target.closest('[data-go]'); if(b) go(b.dataset.go)});
 
 /* ---------- 區段導覽高亮 ---------- */
 var links=[].slice.call(document.querySelectorAll('nav.sec a'));
