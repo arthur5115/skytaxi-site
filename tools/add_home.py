@@ -3,7 +3,7 @@
 # 公開區（www）子頁：← 首頁（/）；審查區（review）子頁：← 審查目錄（/）＋ 公司首頁
 import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {'www/index.html', 'www/brand/index.html', 'review/index.html', 'review/m/index.html', 'www/v2/index.html', 'www/v2/hutoupi/index.html'}
+SKIP = {'www/index.html', 'www/brand/index.html', 'review/index.html', 'review/m/index.html', 'www/v2/index.html', 'www/v2/hutoupi/index.html', 'review/brief/index.html'}
 STYLE = ('<style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;'
          'display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;'
          'box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}'

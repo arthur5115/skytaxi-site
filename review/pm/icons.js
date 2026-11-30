@@ -99,7 +99,7 @@
       }
     });
     q('.ver a, .ver span, #sk-home a').forEach(function (a) { pre(a, byText(a, TXT)); });
-    q('#a3print').forEach(function (b) { pre(b, 'printer'); });
+    q('#a3print').forEach(function (b) { pre(b, 'printer'); }); q('#brieflink').forEach(function (b) { pre(b, 'report'); });
     q('button[data-t]').forEach(function (b) { pre(b, TAB[b.getAttribute('data-t')]); });
     q('button[data-d], button[data-r="near"], button[data-r="all"], .btn, button.vclr, button.fn.more').forEach(function (b) { pre(b, byText(b, TXT)); });
     q('header.vh').forEach(function (hd) {
