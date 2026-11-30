@@ -145,8 +145,9 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,32,27,.12
 .ride{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .ride>div{border-top:2px solid var(--forest);padding-top:14px}
 .ride .v{font-size:34px;font-weight:700}.ride .k{font-size:15px;color:var(--sub)}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:2px solid rgba(255,255,255,.35)}
-.tl li{padding:16px 12px 0 0;position:relative}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:40px}
+.tl li{padding:16px 14px 0 0;position:relative;border-top:2px solid rgba(255,255,255,.35)}
+.tl .no{display:block;font-size:12px;opacity:.6;margin-top:4px}
 .tl li:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;box-sizing:border-box}
 .tl li.fut:before{border:2px solid #fff;background:var(--forest)}
 .tl li.now:before{background:var(--wood);box-shadow:0 0 0 5px rgba(217,164,65,.3)}
@@ -168,7 +169,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,32,27,.12
 
 @media (max-width:1100px){
   .band .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}
+  .tl{grid-template-columns:repeat(4,minmax(0,1fr))}
   .acc{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:860px){
