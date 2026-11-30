@@ -9,6 +9,8 @@ OUT = ROOT / 'www' / 'gallery'
 SRC = pathlib.Path(sys.argv[1])
 STN = {'SYS': '纜車系統', 'T1': 'T1 新化之門站', 'T2': 'T2 湖濱旅館站', 'T3': 'T3 湖濱山城站', 'T4': 'T4 新化林場站'}
 ORDER = ['T1', 'T2', 'T3', 'T4', 'SYS']
+# 不收錄：T4 舊站體外觀（未含跨南 173 線懸臂桁架，與 2026-11-28 懸臂修正定案不符）
+EXCLUDE = {'T4-R001', 'T4-R001-V01', 'T4-R008', 'T4-R008-V01'}
 # T4 分組無編號前綴，依參觀動線排序
 T4G = ['站體外觀與林緣量體', '林場驛站迎賓與等候', '垂直交通與跨層導引', '中間層與林間平台', '林冠展示與觀景',
        '環境教育與親子體驗', '可撤收策展與活動候選', '環境保護與低干擾細節']
@@ -27,10 +29,13 @@ def ikey(i):
 best = {}
 for p in SRC.rglob('*.png'):
     st, g, iid, ver = p.parts[-5], p.parts[-4], p.parts[-3], p.parts[-2]
+    if iid in EXCLUDE: continue
     if iid not in best or ver > best[iid][3]: best[iid] = (p, st, g, ver)
 
 (OUT / 'full').mkdir(parents=True, exist_ok=True); (OUT / 'th').mkdir(parents=True, exist_ok=True)
 items = []
+for iid in EXCLUDE:
+    for d in ('full', 'th'): (OUT / d / f'{iid}.jpg').unlink(missing_ok=True)
 for iid, (p, st, g, ver) in best.items():
     f, t = OUT / 'full' / f'{iid}.jpg', OUT / 'th' / f'{iid}.jpg'
     im = Image.open(p).convert('RGB')
