@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>專案管理｜虎頭埤纜車 BOT 案｜Skytaxi</title>
+<meta name="theme-color" content="#17302a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#17302a;--forest-2:#21423a;--lake:#2f6f78;--mist:#eef2ef;--paper:#fff;--ink:#1b2622;--muted:#5d6b66;--rule:#d5ddd9;--cabin:#d9a441;
+--done:#3f7d5a;--active:#2f6f78;--next:#c98a1c;--plan:#9aa7a2;--bad:#b4432f;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{font-family:var(--sans);color:var(--ink);background:var(--mist);line-height:1.65;-webkit-font-smoothing:antialiased;font-size:15.5px}
+a{color:var(--lake)}
+:focus-visible{outline:3px solid var(--cabin);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+/* 頁首 */
+.hero{background:var(--forest);color:#e8f0ec;padding:18px 0 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.top b{font-family:"Noto Sans TC",sans-serif;letter-spacing:.12em;color:#fff}
+.ver{display:inline-flex;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.ver a,.ver span{padding:6px 14px;text-decoration:none;color:#dbe7e1;white-space:nowrap}
+.ver a:hover{background:rgba(255,255,255,.12)}
+.ver span{background:#fff;color:var(--forest);font-weight:700}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3.4vw,40px);line-height:1.25;margin:26px 0 6px;color:#fff}
+.hero .sub{color:#b9cbc3;max-width:58em}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13.5px;color:#9fb6ac}
+/* 區段導覽 */
+nav.sec{position:sticky;top:0;z-index:30;background:rgba(238,242,239,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.sec ul{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+nav.sec ul::-webkit-scrollbar{display:none}
+nav.sec li{flex:0 0 auto}
+nav.sec a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+nav.sec a:hover,nav.sec a.on{background:var(--forest);color:#fff}
+section{padding:34px 0 8px}
+h2{font-family:var(--serif);font-weight:900;font-size:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h2 small{font-family:var(--sans);font-size:13.5px;font-weight:400;color:var(--muted)}
+.lead{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:10px}
+/* 總覽 */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
+.kpi{padding:14px 16px}
+.kpi .k{font-size:13px;color:var(--muted)}
+.kpi .v{font-family:var(--serif);font-weight:900;font-size:28px;line-height:1.25;margin:2px 0}
+.kpi .v small{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);margin-left:3px}
+.kpi .d{font-size:13px;color:var(--muted)}
+.kpi.warn .v{color:var(--bad)}
+.bar{height:6px;background:#e3e9e6;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--done)}
+/* 流程 */
+.steps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;margin-top:6px;position:relative}
+.step{all:unset;cursor:pointer;position:relative;text-align:center;padding:0 4px 10px}
+.step .dot{width:30px;height:30px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;position:relative;z-index:2;border:3px solid var(--mist)}
+.step::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:var(--rule);z-index:1}
+.step:first-child::before{display:none}
+.step.done::before,.step.active::before{background:var(--done)}
+.step .nm{display:block;font-size:13.5px;font-weight:700;line-height:1.35}
+.step .dt{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.step.done .dot{background:var(--done)}
+.step.active .dot{background:var(--active);box-shadow:0 0 0 5px rgba(47,111,120,.22)}
+.step.next .dot{background:var(--next)}
+.step.plan .dot{background:var(--plan)}
+.step[aria-expanded=true] .nm{color:var(--lake);text-decoration:underline;text-underline-offset:4px}
+.step:focus-visible{outline:3px solid var(--cabin);outline-offset:2px;border-radius:8px}
+.detail{margin-top:8px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.detail h3{grid-column:1/-1;font-size:17px}
+.detail .lab{font-size:13px;color:var(--muted);white-space:nowrap}
+.src a{margin-right:12px;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;color:#fff;vertical-align:1px}
+.t-done{background:var(--done)}.t-active{background:var(--active)}.t-next{background:var(--next)}.t-plan{background:var(--plan)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+/* 甘特圖 */
+.gtool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1.5px solid var(--forest);border-radius:999px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:5px 14px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--cabin);outline-offset:-3px}
+#gantt{padding:10px 4px 4px;overflow-x:auto}
+#gantt svg{display:block;min-width:820px;width:100%;height:auto}
+#gantt text{font-family:var(--sans)}
+.gtip{position:fixed;z-index:50;pointer-events:none;background:var(--forest);color:#fff;font-size:13px;padding:7px 10px;border-radius:6px;max-width:300px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+/* 表格共用 */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{all:unset;cursor:pointer;font-size:13.5px;font-weight:500;border:1.5px solid #c3cfca;border-radius:999px;padding:4px 12px;background:#fff;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.chip:focus-visible{outline:3px solid var(--cabin);outline-offset:2px}
+.tools input{font:inherit;font-size:14px;border:1.5px solid #c3cfca;border-radius:999px;padding:5px 14px;background:#fff;min-width:220px;flex:0 1 280px}
+.tools .sp{flex:1}
+.btn{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;border:1.5px solid var(--forest);color:var(--forest);border-radius:999px;padding:4px 13px;white-space:nowrap}
+.btn:hover{background:var(--forest);color:#fff}
+.btn:focus-visible{outline:3px solid var(--cabin);outline-offset:2px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e4eae7;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:500;background:#f7f9f8;white-space:nowrap}
+th button{all:unset;cursor:pointer}
+th button::after{content:" ↕";color:#b3c0bb;font-size:11px}
+th button[data-dir=asc]::after{content:" ↑";color:var(--ink)}
+th button[data-dir=desc]::after{content:" ↓";color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{display:inline-block;font-size:12.5px;font-weight:700;border-radius:4px;padding:1px 8px;white-space:nowrap}
+.s-final,.s-done,.s-pass{background:#e2efe7;color:#2c6646}
+.s-sync,.s-doing{background:#e1eef0;color:#245a62}
+.s-input,.s-todo{background:#f6ecd6;color:#7e5710}
+.s-block,.s-wait{background:#eee9f3;color:#5b4778}
+.s-over{background:#f6e0db;color:var(--bad)}
+.muted{color:var(--muted);font-size:13px}
+.empty{padding:18px;color:var(--muted);text-align:center}
+/* 待辦 */
+.todo-own{font-size:13px;white-space:nowrap}
+tr.over td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+/* 決策 */
+.dec{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:12px 16px;border-bottom:1px solid #e4eae7}
+.dec:last-child{border-bottom:0}
+.dec .id{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.dec .id b{display:block;color:var(--ink);font-size:14px}
+.dec .tt{font-weight:700}
+.dec .ss{font-size:14px;color:#3b4844}
+mark{background:#f7e3a8;color:inherit;border-radius:2px}
+/* 風險 */
+.risk{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+.matrix{padding:16px 16px 12px 44px;position:relative}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);aspect-ratio:1/1;gap:3px}
+.cell{border-radius:4px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:3px}
+.rk{all:unset;cursor:pointer;font-size:12px;font-weight:700;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:1px 6px;line-height:1.4}
+.rk[aria-pressed=true]{background:var(--ink);color:#fff}
+.rk:focus-visible{outline:3px solid var(--cabin);outline-offset:1px}
+.ax{position:absolute;font-size:12.5px;color:var(--muted)}
+.ax.y{left:6px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;width:24px;text-align:center}
+.ax.x{position:static;text-align:center;margin-top:6px}
+.rlist tr{cursor:pointer}
+.rlist tr.sel td{background:#fbf3df}
+.lv{display:inline-block;min-width:26px;text-align:center;font-weight:700;border-radius:4px;padding:0 6px;color:#fff;font-size:12.5px}
+/* 動態 */
+.feed{list-style:none;position:relative;padding-left:22px}
+.feed::before{content:"";position:absolute;left:24px;top:22px;bottom:22px;width:2px;background:var(--rule)}
+.feed li{position:relative;padding:8px 0 12px}
+.feed li::before{content:"";position:absolute;left:-21px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--lake);border:2px solid var(--mist)}
+.feed li.k-媒體::before{background:var(--cabin)}
+.feed .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.feed .k{font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:8px;background:#e1eef0;color:#245a62}
+.feed .k.m{background:#f6ecd6;color:#7e5710}
+footer{margin-top:40px;padding:24px 0 60px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
+footer p+p{margin-top:6px}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.risk{grid-template-columns:1fr}.matrix{max-width:440px}}
+@media (max-width:760px){.steps{grid-template-columns:1fr;gap:0}.step{text-align:left;display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:0 0 14px}.step::before{left:14px;top:-50%;width:3px;height:100%}.step .dot{margin:0;grid-row:1/3}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dec{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
+@media print{nav.sec,.gtool,.tools,.top .ver,#sk-home{display:none!important}.hero{background:#fff;color:#000}.hero h1{color:#000}section{break-inside:avoid-page}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top"><b>SKYTAXI　雲天新能源科技</b>
+    <nav class="ver" aria-label="版本切換"><a href="https://www.skytaxi.com.tw/">資料版</a><a href="https://www.skytaxi.com.tw/brand/">形象版</a><span aria-current="page">專案管理</span></nav>
+  </div>
+  <h1>虎頭埤纜車 BOT 案　專案管理</h1>
+  <p class="sub" id="caseName"></p>
+  <div class="meta"><span id="agency"></span><span id="basis"></span><span id="upd"></span></div>
+</div></header>
+<nav class="sec" aria-label="區段"><div class="wrap"><ul>
+  <li><a href="#overview">總覽</a></li><li><a href="#process">辦理流程</a></li><li><a href="#schedule">總期程</a></li><li><a href="#docs">文件與圖說</a></li>
+  <li><a href="#todos">待辦與追蹤</a></li><li><a href="#decisions">決策紀錄</a></li><li><a href="#risks">風險登錄</a></li><li><a href="#news">外部動態</a></li>
+</ul></div></nav>
+<main class="wrap">
+<section id="overview" aria-labelledby="h-ov"><h2 id="h-ov">總覽 <small id="today"></small></h2><div class="kpis" id="kpis"></div></section>
+
+<section id="process" aria-labelledby="h-pr"><h2 id="h-pr">案件辦理流程 <small>促參法第 46 條民間自行規劃申請　點選節點看說明與來源</small></h2>
+  <div class="steps" id="steps" role="list"></div>
+  <div class="card detail" id="pdetail" aria-live="polite"></div>
+  <div class="legend"><span><i style="background:var(--done)"></i>完成</span><span><i style="background:var(--active)"></i>進行中</span><span><i style="background:var(--next)"></i>下一步</span><span><i style="background:var(--plan)"></i>預定</span></div>
+</section>
+
+<section id="schedule" aria-labelledby="h-sc"><h2 id="h-sc">總期程 <small>政府程序、我方準備、興建與營運</small></h2>
+  <div class="gtool"><div class="seg" role="group" aria-label="範圍"><button data-r="near" aria-pressed="true">近程 2023–2028</button><button data-r="all" aria-pressed="false">全期 2023–2077</button></div><span class="muted">紅線為今日；◆ 為里程碑。民國年 ＝ 西元 − 1911。</span></div>
+  <div class="card" id="gantt"></div>
+</section>
+
+<section id="docs" aria-labelledby="h-dc"><h2 id="h-dc">文件與圖說狀態 <small id="docsum"></small></h2>
+  <p class="lead">現行版次以 2026-11-23 全書交叉驗證（主冊合冊 V2.3、附冊合冊 V1.10）為準。「連動中」為 T4 改懸臂桁架（DEC-047）待更新項目。</p>
+  <div class="tools" id="dtools"></div>
+  <div class="card tbl"><table id="dtbl"><thead><tr><th><button data-k="grp">類別</button></th><th><button data-k="name">文件</button></th><th><button data-k="ver">版次</button></th><th><button data-k="date">日期</button></th><th>規模</th><th><button data-k="st">狀態</button></th><th>交叉驗證</th><th>說明</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="todos" aria-labelledby="h-td"><h2 id="h-td">待辦與追蹤 <small id="todosum"></small></h2>
+  <div class="tools" id="ttools"></div>
+  <div class="card tbl"><table id="ttbl"><thead><tr><th>事項</th><th><button data-k="own">負責</button></th><th><button data-k="due" data-dir="asc">期限</button></th><th><button data-k="st">狀態</button></th><th>說明</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="decisions" aria-labelledby="h-de"><h2 id="h-de">決策紀錄 <small id="decsum"></small></h2>
+  <div class="tools"><input id="dq" type="search" placeholder="搜尋編號、標題或內容" aria-label="搜尋決策"><span class="sp"></span><button class="btn" data-csv="decisions">匯出 CSV</button></div>
+  <div class="card" id="declist"></div>
+</section>
+
+<section id="risks" aria-labelledby="h-rk"><h2 id="h-rk">風險登錄 <small>可能性 × 影響，1–5 分　點選看對策</small></h2>
+  <div class="risk">
+    <div class="card matrix"><div class="ax y">可能性 →</div><div class="mgrid" id="mgrid"></div><div class="ax x">影響 →</div></div>
+    <div class="card tbl"><table class="rlist" id="rtbl"><thead><tr><th>編號</th><th>類別</th><th>風險</th><th>分數</th><th>對策</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="tools" style="margin-top:10px"><span class="sp"></span><button class="btn" data-csv="risks">匯出 CSV</button></div>
+</section>
+
+<section id="news" aria-labelledby="h-nw"><h2 id="h-nw">外部動態與資料來源 <small>市府、採購網與新聞；均附原始連結</small></h2>
+  <ul class="feed card" id="feed" style="padding:16px 18px 6px 40px"></ul>
+</section>
+
+<footer>
+  <p id="foot1"></p>
+  <p>資料更新方式：由專案團隊交代變更，修改資料檔後推送。外部來源只採官方公告、會議紀錄、採購公告與新聞報導，並附原始連結。</p>
+  <p><button class="btn" onclick="window.print()">列印／存成 PDF（週報）</button></p>
+</footer>
+</main>
+<div class="gtip" id="gtip"></div>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.PM, $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var TODAY=new Date(); TODAY.setHours(0,0,0,0);
+function pd(s){if(!s) return null; var p=String(s).split('-'); return new Date(+p[0],(+p[1]||1)-1,+p[2]||1)}
+function fmt(s){return s||'—'}
+function roc(s){var d=pd(s); return d? '民國 '+(d.getFullYear()-1911)+' 年':''}
+$('#caseName').textContent=D.caseName;
+$('#agency').textContent='主辦機關：'+D.agency; $('#basis').textContent='依據：'+D.basis; $('#upd').textContent='資料更新：'+D.updated;
+var td=TODAY.getFullYear()+'-'+String(TODAY.getMonth()+1).padStart(2,'0')+'-'+String(TODAY.getDate()).padStart(2,'0');
+$('#today').textContent='今日 '+td;
+
+/* ---------- 總覽 ---------- */
+var cur=D.process.filter(function(p){return p.status==='active'})[0]||D.process.filter(function(p){return p.status==='next'})[0];
+var nxt=D.process.filter(function(p){return p.status==='next'})[0];
+var openT=D.todos.filter(function(t){return t.st!=='done'});
+function isOver(t){return t.st!=='done'&&t.due&&pd(t.due)<TODAY}
+function dueToday(t){return t.st!=='done'&&t.due&&+pd(t.due)===+TODAY}
+var over=openT.filter(isOver);
+var upcoming=openT.filter(function(t){return t.due&&pd(t.due)>=TODAY}).sort(function(a,b){return pd(a.due)-pd(b.due)})[0];
+var finals=D.docs.filter(function(d){return d.st==='final'}).length;
+var hi=D.risks.filter(function(r){return r.p*r.i>=12}).length;
+function days(s){return Math.round((pd(s)-TODAY)/864e5)}
+var K=[
+ {k:'目前階段',v:esc(cur?cur.name.replace(/（.*）/,''):'—'),d:cur?'下一步：'+esc(nxt?nxt.name:'—'):''},
+ {k:'最近期限',v:upcoming?(days(upcoming.due)===0?'今天':days(upcoming.due)+'<small>天</small>'):'—',d:upcoming?esc(upcoming.due+'｜'+upcoming.t):''},
+ {k:'文件定稿',v:finals+'<small>/ '+D.docs.length+'</small>',d:'其餘為 T4 連動中或待補資料',bar:finals/D.docs.length},
+ {k:'待辦',v:openT.length+'<small>項未結</small>',d:(over.length?'逾期 '+over.length+' 項':'無逾期')+'｜已完成 '+(D.todos.length-openT.length)+' 項',warn:over.length>0},
+ {k:'高風險',v:hi+'<small>項</small>',d:'分數 ≥ 12（共 '+D.risks.length+' 項）',warn:hi>0}
+];
+$('#kpis').innerHTML=K.map(function(x){return '<div class="card kpi'+(x.warn?' warn':'')+'"><div class="k">'+x.k+'</div><div class="v">'+x.v+'</div><div class="d">'+x.d+'</div>'+(x.bar!=null?'<div class="bar"><i style="width:'+Math.round(x.bar*100)+'%"></i></div>':'')+'</div>'}).join('');
+
+/* ---------- 流程 ---------- */
+var SL={done:'完成',active:'進行中',next:'下一步',plan:'預定'};
+function dspan(p){return p.dt||(p.date+(p.end?' ～ '+p.end:''))}
+$('#steps').innerHTML=D.process.map(function(p,i){return '<button class="step '+p.status+'" role="listitem" data-i="'+i+'" aria-expanded="false"><span class="dot">'+(p.status==='done'?'✓':i+1)+'</span><span class="nm">'+esc(p.name)+'</span><span class="dt">'+esc(p.dt||p.date)+'</span></button>'}).join('');
+function showStep(i){var p=D.process[i];
+  [].forEach.call(document.querySelectorAll('.step'),function(b){b.setAttribute('aria-expanded',b.dataset.i==i)});
+  $('#pdetail').innerHTML='<h3>'+esc(p.name)+'　<span class="tag t-'+p.status+'">'+SL[p.status]+'</span></h3><span class="lab">日期</span><span>'+esc(dspan(p))+'</span><span class="lab">說明</span><span>'+esc(p.note)+'</span><span class="lab">來源</span><span class="src">'+(p.src.length?p.src.map(function(s){return '<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+' ↗</a>'}).join(''):'<span class="muted">我方資料</span>')+'</span>';
+}
+$('#steps').addEventListener('click',function(e){var b=e.target.closest('.step'); if(b) showStep(+b.dataset.i)});
+showStep(D.process.indexOf(cur));
+
+/* ---------- 甘特圖 ---------- */
+var COL={done:'#3f7d5a',active:'#2f6f78',next:'#c98a1c',plan:'#9aa7a2'};
+var range='near', tip=$('#gtip');
+function gantt(){
+  var y0=2023, y1=range==='near'?2029:2078, W=1180, L=230, R=16, T=34, RH=26, GH=24;
+  var groups=[]; D.gantt.forEach(function(r){if(groups.indexOf(r.g)<0) groups.push(r.g)});
+  var rows=[]; groups.forEach(function(g){rows.push({hdr:g}); D.gantt.filter(function(r){return r.g===g}).forEach(function(r){rows.push(r)})});
+  var H=T+rows.reduce(function(a,r){return a+(r.hdr?GH:RH)},0)+8;
+  var t0=new Date(y0,0,1), t1=new Date(y1,0,1), sx=function(d){return L+(W-L-R)*((d-t0)/(t1-t0))};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="總期程甘特圖">';
+  var step=range==='near'?1:5;
+  for(var y=y0;y<=y1;y+=step){var x=sx(new Date(y,0,1)); s+='<line x1="'+x+'" x2="'+x+'" y1="'+(T-6)+'" y2="'+H+'" stroke="#e3e9e6"/>'; if(x<W-R-60) s+='<text x="'+(x+4)+'" y="'+(T-12)+'" font-size="12" fill="#5d6b66">'+y+'<tspan font-size="10.5" fill="#9aa7a2"> 民'+(y-1911)+'</tspan></text>'}
+  var yy=T;
+  rows.forEach(function(r){
+    if(r.hdr){s+='<text x="8" y="'+(yy+17)+'" font-size="13" font-weight="700" fill="#17302a">'+esc(r.hdr)+'</text><line x1="8" x2="'+(W-R)+'" y1="'+(yy+GH-1)+'" y2="'+(yy+GH-1)+'" stroke="#d5ddd9"/>'; yy+=GH; return}
+    var a=pd(r.s), b=pd(r.e), x1=Math.max(sx(a),L), x2=Math.min(sx(b),W-R), c=COL[r.st], cy=yy+RH/2;
+    s+='<text x="18" y="'+(cy+4.5)+'" font-size="12.5" fill="#1b2622">'+esc(r.name)+'</text>';
+    var title=esc(r.name+'｜'+r.s+(r.e!==r.s?' ～ '+r.e:'')+'｜'+SL[r.st]);
+    if(r.ms){if(x1>=L&&x1<=W-R) s+='<path class="gb" data-t="'+title+'" d="M'+x1+' '+(cy-8)+' l8 8 -8 8 -8 -8z" fill="'+c+'"/>'}
+    else if(x2>L) s+='<rect class="gb" data-t="'+title+'" x="'+x1+'" y="'+(cy-7)+'" width="'+Math.max(3,x2-x1)+'" height="14" rx="3" fill="'+c+'"'+(r.st==='plan'?' fill-opacity=".75"':'')+'/>';
+    yy+=RH;
+  });
+  var xt=sx(TODAY); s+='<line x1="'+xt+'" x2="'+xt+'" y1="'+(T-6)+'" y2="'+H+'" stroke="#b4432f" stroke-width="2"/><text x="'+(xt+4)+'" y="'+(H-4)+'" font-size="11.5" fill="#b4432f">今日</text>';
+  s+='</svg>'; $('#gantt').innerHTML=s;
+}
+$('.seg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; range=b.dataset.r; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); gantt()});
+$('#gantt').addEventListener('mousemove',function(e){var g=e.target.closest('.gb'); if(!g){tip.style.display='none';return} tip.textContent=g.getAttribute('data-t'); tip.style.display='block'; tip.style.left=Math.min(e.clientX+14,innerWidth-310)+'px'; tip.style.top=(e.clientY+14)+'px'});
+$('#gantt').addEventListener('mouseleave',function(){tip.style.display='none'});
+gantt();
+
+/* ---------- 表格工具 ---------- */
+function sortBy(arr,k,dir){return arr.slice().sort(function(a,b){var x=a[k]||'',y=b[k]||''; if(k==='due'){x=x||'9999';y=y||'9999'} return (x>y?1:x<y?-1:0)*(dir==='desc'?-1:1)})}
+function bindSort(tbl,state,render){tbl.querySelector('thead').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; var k=b.dataset.k; state.dir=(state.k===k&&state.dir==='asc')?'desc':'asc'; state.k=k; [].forEach.call(tbl.querySelectorAll('th button'),function(x){x.removeAttribute('data-dir')}); b.setAttribute('data-dir',state.dir); render()})}
+function chips(el,opts,state,key,render,extra){el.innerHTML=opts.map(function(o){return '<button class="chip" data-v="'+esc(o[0])+'" aria-pressed="'+(state[key]===o[0])+'">'+esc(o[1])+'</button>'}).join('')+(extra||'');
+  el.addEventListener('click',function(e){var b=e.target.closest('.chip'); if(!b) return; state[key]=b.dataset.v; [].forEach.call(el.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',c===b)}); render()})}
+
+/* ---------- 文件 ---------- */
+var DS={final:'定稿',sync:'T4 連動中',input:'待補資料'}, CV={pass:'通過',pending:'待驗證'};
+var ds={f:'all',k:null,dir:'asc'};
+var nf=D.docs.filter(function(d){return d.st==='final'}).length;
+$('#docsum').textContent='共 '+D.docs.length+' 項｜定稿 '+nf+'｜連動中 '+D.docs.filter(function(d){return d.st==='sync'}).length+'｜待補資料 '+D.docs.filter(function(d){return d.st==='input'}).length;
+chips($('#dtools'),[['all','全部'],['final','定稿'],['sync','T4 連動中'],['input','待補資料']],ds,'f',rDocs,'<span class="sp"></span><button class="btn" data-csv="docs">匯出 CSV</button>');
+function rDocs(){var a=D.docs.filter(function(d){return ds.f==='all'||d.st===ds.f}); if(ds.k) a=sortBy(a,ds.k,ds.dir);
+  $('#dtbl tbody').innerHTML=a.length?a.map(function(d){return '<tr><td class="muted">'+esc(d.grp)+'</td><td>'+(d.href?'<a href="'+esc(d.href)+'" target="_blank" rel="noopener">'+esc(d.name)+' ↗</a>':esc(d.name))+'</td><td class="num">'+esc(d.ver)+'</td><td class="num">'+esc(d.date)+'</td><td class="num">'+esc(d.size||'—')+'</td><td><span class="st s-'+d.st+'">'+DS[d.st]+'</span></td><td><span class="st s-'+d.cv+'">'+CV[d.cv]+'</span></td><td class="muted">'+esc(d.note||'')+'</td></tr>'}).join(''):'<tr><td colspan="8" class="empty">沒有符合的文件</td></tr>'}
+bindSort($('#dtbl'),ds,rDocs); rDocs();
+
+/* ---------- 待辦 ---------- */
+var TS={todo:'待辦',doing:'進行中',wait:'等待回覆',block:'等待資料',done:'完成'};
+var ts={f:'open',k:'due',dir:'asc'};
+$('#todosum').textContent='未結 '+openT.length+' 項｜逾期 '+over.length+' 項｜已完成 '+(D.todos.length-openT.length)+' 項';
+var owners=[]; D.todos.forEach(function(t){if(owners.indexOf(t.own)<0) owners.push(t.own)});
+chips($('#ttools'),[['open','未結'],['over','逾期與今日到期'],['done','已完成'],['all','全部']].concat(owners.map(function(o){return ['own:'+o,o]})),ts,'f',rTodos,'<span class="sp"></span><button class="btn" data-csv="todos">匯出 CSV</button>');
+function rTodos(){var a=D.todos.filter(function(t){var f=ts.f; if(f==='open') return t.st!=='done'; if(f==='done') return t.st==='done'; if(f==='over') return isOver(t)||dueToday(t); if(f.indexOf('own:')===0) return t.own===f.slice(4)&&t.st!=='done'; return true});
+  a=sortBy(a,ts.k,ts.dir);
+  $('#ttbl tbody').innerHTML=a.length?a.map(function(t){var o=isOver(t), dt=dueToday(t), lab=o?'逾期':dt?'今日到期':TS[t.st];
+    return '<tr class="'+(o||dt?'over':'')+'"><td>'+(t.link?'<a href="'+esc(t.link)+'" target="_blank" rel="noopener">'+esc(t.t)+' ↗</a>':esc(t.t))+'</td><td class="todo-own">'+esc(t.own)+'</td><td class="num">'+esc(fmt(t.due))+'</td><td><span class="st s-'+(o||dt?'over':t.st)+'">'+lab+'</span></td><td class="muted">'+esc(t.note)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="empty">沒有符合的事項</td></tr>'}
+bindSort($('#ttbl'),ts,rTodos); rTodos();
+
+/* ---------- 決策 ---------- */
+$('#decsum').textContent='共 '+D.decisions.length+' 筆，新到舊';
+function hl(s,q){s=esc(s); if(!q) return s; var i=s.toLowerCase().indexOf(q.toLowerCase()); return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+q.length)+'</mark>'+s.slice(i+q.length)}
+function rDec(){var q=$('#dq').value.trim(); var a=D.decisions.filter(function(d){return !q||(d.id+d.t+d.s+d.d).toLowerCase().indexOf(q.toLowerCase())>=0});
+  $('#declist').innerHTML=a.length?a.map(function(d){return '<div class="dec"><div class="id"><b>'+hl(d.id==='—'?'裁示':d.id,q)+'</b>'+esc(d.d)+'</div><div><div class="tt">'+hl(d.t,q)+'</div>'+(d.s?'<div class="ss">'+hl(d.s,q)+'</div>':'')+'</div></div>'}).join(''):'<div class="empty">沒有符合的決策</div>'}
+$('#dq').addEventListener('input',rDec); rDec();
+
+/* ---------- 風險 ---------- */
+function rc(v){return v>=15?'#b4432f':v>=10?'#d0802a':v>=6?'#c9b13a':'#6e9e7f'}
+function cellBg(p,i){var v=p*i; return v>=15?'#f3d3cc':v>=10?'#f7e1c6':v>=6?'#f4edc9':'#dcebe1'}
+var rsel=null;
+function rRisk(){var g=''; for(var p=5;p>=1;p--) for(var i=1;i<=5;i++){var rs=D.risks.filter(function(r){return r.p===p&&r.i===i});
+   g+='<div class="cell" style="background:'+cellBg(p,i)+'" title="可能性 '+p+'、影響 '+i+'">'+rs.map(function(r){return '<button class="rk" data-r="'+r.id+'" aria-pressed="'+(rsel===r.id)+'">'+r.id+'</button>'}).join('')+'</div>'}
+  $('#mgrid').innerHTML=g;
+  var a=D.risks.slice().sort(function(x,y){return y.p*y.i-x.p*x.i});
+  $('#rtbl tbody').innerHTML=a.map(function(r){var v=r.p*r.i; return '<tr data-r="'+r.id+'" class="'+(rsel===r.id?'sel':'')+'" tabindex="0"><td class="num"><b>'+r.id+'</b></td><td class="muted">'+esc(r.cat)+'</td><td>'+esc(r.t)+'</td><td class="num"><span class="lv" style="background:'+rc(v)+'">'+v+'</span> <span class="muted">'+r.p+'×'+r.i+'</span></td><td class="muted">'+esc(r.m)+'</td></tr>'}).join('')}
+function pick(id){rsel=rsel===id?null:id; rRisk(); if(rsel){var tr=document.querySelector('#rtbl tr[data-r="'+id+'"]'); if(tr) tr.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+$('#mgrid').addEventListener('click',function(e){var b=e.target.closest('.rk'); if(b) pick(b.dataset.r)});
+$('#rtbl').addEventListener('click',function(e){var t=e.target.closest('tr[data-r]'); if(t) pick(t.dataset.r)});
+$('#rtbl').addEventListener('keydown',function(e){if(e.key==='Enter'){var t=e.target.closest('tr[data-r]'); if(t) pick(t.dataset.r)}});
+rRisk();
+
+/* ---------- 動態 ---------- */
+$('#feed').innerHTML=D.news.map(function(n){return '<li class="k-'+n.kind+'"><span class="d">'+esc(n.d)+'</span><span class="k'+(n.kind==='媒體'?' m':'')+'">'+esc(n.kind)+'</span><div><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+' ↗</a></div></li>'}).join('');
+$('#foot1').textContent='資料更新：'+D.updated+'。本頁為雲天新能源科技內部專案管理資料，僅供團隊成員使用。';
+
+/* ---------- CSV ---------- */
+var CSV={docs:[['類別','文件','版次','日期','規模','狀態','交叉驗證','說明'],function(d){return [d.grp,d.name,d.ver,d.date,d.size,DS[d.st],CV[d.cv],d.note]}],
+ todos:[['事項','負責','期限','狀態','說明'],function(t){return [t.t,t.own,t.due,isOver(t)?'逾期':TS[t.st],t.note]}],
+ decisions:[['編號','日期','決策','內容'],function(d){return [d.id,d.d,d.t,d.s]}],
+ risks:[['編號','類別','風險','可能性','影響','分數','對策','負責'],function(r){return [r.id,r.cat,r.t,r.p,r.i,r.p*r.i,r.m,r.own]}]};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-csv]'); if(!b) return; var k=b.dataset.csv, c=CSV[k];
+  var rows=[c[0]].concat(D[k].map(c[1])); var txt='﻿'+rows.map(function(r){return r.map(function(v){v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')}).join('\r\n');
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download='虎頭埤纜車_'+{docs:'文件狀態',todos:'待辦',decisions:'決策紀錄',risks:'風險登錄'}[k]+'_'+D.updated+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove()},500)});
+
+/* ---------- 區段導覽高亮 ---------- */
+var links=[].slice.call(document.querySelectorAll('nav.sec a'));
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+})();
+</script>
+<!--sk-home--><style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}#sk-home a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none}#sk-home a:first-child{background:#17302a;color:#fff}#sk-home a:hover{filter:brightness(1.12)}#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style><nav id="sk-home" aria-label="返回"><a href="/">← 審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav><script>if(self!==top){var h=document.getElementById("sk-home");h&&h.remove()}</script><!--/sk-home-->
+</body>
+</html>
