@@ -34,7 +34,3 @@
 - 縮圖在 `review/thumbs/`，以 `thumbs.py` 擷取。
 - `review/m/index.html` 只做轉址到 `../`。
 - 新增項目：在 build_index.py 的 SECTIONS 或 ARCHIVE 加一列後重新產生。
-
-## 案件進度頁（www/progress）
-
-內容取自 willychien.com/hutoupi/ 公開頁的靜態版。更新：`python3 tools/sync_progress.py && python3 tools/add_home.py`，再提交推送。
