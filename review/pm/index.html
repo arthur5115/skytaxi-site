@@ -1565,7 +1565,7 @@ vReport(); vDocs(); vCheck(); vTodos(); vMeet(); vDec(); vNews(); vRaci();
 (function(){
 var S=D.sys; if(!S) return;
 var ps={v:'life',pk:null,l1:null,dom:0,wi:null,ws:null,wc:null,q:''};
-var GC={'治理':'#17302a','時程與 WBS':'#2f6f78','簽約至開工':'#c08a2e','施工與整合':'#b9651e','驗收與移交':'#6b5a8e','營運與返還':'#3a7d5c'};
+var GC={'治理':'#17302a','時程與 WBS':'#2f6f78','簽約至開工':'#c08a2e','施工與整合':'#b9651e','驗收與移交':'#6b5a8e','營運與返還':'#3a7d5c','工程包與 30 產業':'#8a4b5c'};
 var CRC={'是':CO.act,'近要徑':CO.watch,'否':CO.info};
 function rocm(m){var t=2028*12+m, y=Math.floor(t/12)-1911, mo=t%12+1; return y+'/'+(mo<10?'0':'')+mo}
 function dl(m){return m===0?'D':(m>0?'D+':'D−')+Math.abs(m)}
@@ -1589,7 +1589,7 @@ function lifeView(){
   if(ps.l1){var r=S.L1.filter(function(z){return z.id===ps.l1})[0]; det='<div class="psdet"><b>'+esc(r.id)+'　'+esc(r.n)+'</b><span>'+esc(r.w)+'｜'+span(r.s,r.e)+'｜'+esc(r.d)+'｜主責 '+esc(r.own)+'｜關卡 '+esc(r.g)+'｜要徑 '+esc(r.c)+'</span></div>'}
   var h='<div class="card vz">'+head('MASTER SCHEDULE','IMS 主時程與階段門',keys([['要徑',CO.act],['近要徑',CO.watch],['一般',CO.info],['里程碑','#d9a441']]),'D 日＝契約生效日（民國 117 年 1 月 1 日），興建 5 年，D+60＝民國 122 年 1 月全線開業；點橫條看說明')+s+det+'</div>';
   // 管制包
-  var GS=['治理','時程與 WBS','簽約至開工','施工與整合','驗收與移交','營運與返還'];
+  var GS=['治理','時程與 WBS','簽約至開工','施工與整合','驗收與移交','營運與返還','工程包與 30 產業'];
   h+='<div class="card vz" style="margin-top:14px">'+head('CONTROL PACKAGES','整合管制包地圖',keys(GS.map(function(g){return [g,GC[g]]})),'依生命週期分組；色條為管制時窗（D−15 至 D+60，營運期另計）。點卡片看檔案與下載')+'<div class="pkg">';
   GS.forEach(function(g){var a=S.pk.filter(function(p){return p.g===g});
     h+='<div class="pkgc"><div class="pkgh"><i style="background:'+GC[g]+'"></i>'+g+'<em>'+a.length+'</em></div>'+a.map(function(p){
@@ -1619,7 +1619,7 @@ function wbsView(){var I=S.ind, ST=S.st, W=S.wbs, M={}, mx=0, mn=1e9;
   h+='<div class="card vz">'+head('CONTROL ACCOUNTS','15 個控制帳戶',ps.wc!=null?'<button class="vclr" data-psw="ca:clr">清除</button>':'','長條為工作包數，右側為 D 日時窗；點選篩選')+'<div class="vrows">'+S.ca.map(function(c,k){var v=C[k]; return '<button class="vrow car'+(ps.wc!=null&&ps.wc!==k?' dim':'')+'" data-psw="ca:'+k+'"><span class="vlab">'+esc(c)+'</span><span class="vtrack"><span class="dbar" style="width:'+(v[0]/cm*100)+'%"></span></span><span class="vn"><b>'+v[0]+'</b><em>'+dl(v[1])+'～'+dl(v[2])+'</em></span></button>'}).join('')+'</div></div></div>';
   h+='<div class="card vz" style="margin-top:14px">'+head('WORK PACKAGES','主控工作包清單','<input id="psq" type="search" placeholder="搜尋編號、產業、範圍或主責" value="'+esc(ps.q)+'" aria-label="搜尋工作包"><span class="vstat"><b>'+f.length+'</b> / 663</span>','顯示前 120 筆；D 日起訖已依現行定案換算')+'<div class="tbl"><table class="pst"><thead><tr><th>WBS</th><th>產業</th><th>階段</th><th>控制帳戶</th><th>時窗</th><th>工作範圍</th><th>主責</th></tr></thead><tbody>'+f.slice(0,120).map(function(w){return '<tr><td class="num"><b>'+esc(w[0].replace('B0-WBS-',''))+'</b></td><td class="muted">'+esc(I[w[1]].split(' ')[0])+'</td><td>'+esc(ST[w[2]])+'</td><td class="muted">'+esc(S.ca[w[3]])+'</td><td class="num">'+dl(w[4])+'～'+dl(w[5])+'</td><td>'+esc(w[6])+'</td><td class="muted">'+esc(w[7])+'</td></tr>'}).join('')+'</tbody></table></div></div>';
   return h}
-function filesView(){var h='<div class="card vz">'+head('DOWNLOADS','手冊與管制包檔案（依現行定案更正版）','<span class="vstat"><b>'+nF+'</b> 個檔案</span>','原檔另存新版；版號與日期標於檔名。更正項目見「更正說明」')+'<div class="tbl"><table class="pst"><thead><tr><th>代碼</th><th>名稱</th><th>階段</th><th>檔案</th></tr></thead><tbody>'+S.pk.map(function(p){return '<tr><td><b style="color:'+GC[p.g]+'">'+p.id+'</b></td><td>'+esc(p.n)+'</td><td class="muted">'+esc(p.g)+'</td><td>'+p.files.map(function(f){return '<a class="fdl" href="docs/manual/'+encodeURIComponent(f.f)+'" download'+vt(f.f,f.kb.toLocaleString()+' KB')+'><span class="ft ft-'+f.t+'">'+f.t.toUpperCase()+'</span></a>'}).join(' ')+'</td></tr>'}).join('')+'</tbody></table></div><p class="vkf">另附《更正說明》：<a href="docs/manual/更正說明_20261130.md" download>下載</a>。PMBOK 第八版原書（PMI 著作）不在此提供。</p></div>';
+function filesView(){var h='<div class="card vz">'+head('DOWNLOADS','手冊與管制包檔案（依現行定案更正版）','<span class="vstat"><b>'+nF+'</b> 個檔案</span>','原檔另存新版；版號與日期標於檔名。更正項目見「更正說明」')+'<div class="tbl"><table class="pst"><thead><tr><th>代碼</th><th>名稱</th><th>階段</th><th>檔案</th></tr></thead><tbody>'+S.pk.map(function(p){return '<tr><td><b style="color:'+GC[p.g]+'">'+p.id+'</b></td><td>'+esc(p.n)+'</td><td class="muted">'+esc(p.g)+'</td><td>'+p.files.map(function(f){return '<a class="fdl" href="docs/manual/'+encodeURIComponent(f.f)+'" download'+vt(f.f,f.kb.toLocaleString()+' KB')+'><span class="ft ft-'+f.t+'">'+f.t.toUpperCase()+'</span></a>'}).join(' ')+'</td></tr>'}).join('')+'</tbody></table></div><p class="vkf">另附《更正說明》：<a href="docs/manual/更正說明_20261130.md" download>手冊</a>、<a href="docs/manual/更正說明_細部工作_20261130.md" download>細部工作</a>。PMBOK 第八版原書（PMI 著作）不在此提供。</p></div>';
   return h}
 function rPS(){var v=ps.v, h=v==='life'?lifeView():v==='pmbok'?pmbokView():v==='wbs'?wbsView():filesView(); $('#psbody').innerHTML='<div class="vx on">'+h+'</div>'}
 $('#psseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; ps.v=b.dataset.t; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); rPS()});
