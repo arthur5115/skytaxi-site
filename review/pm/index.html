@@ -705,6 +705,24 @@ table.pst tr:hover td{background:#f7faf8}
 @media (max-width:1280px){.pkg{grid-template-columns:repeat(2,minmax(0,1fr))}.pr6{grid-template-columns:repeat(3,minmax(0,1fr))}.dgrid{grid-template-columns:1fr}}
 @media print{#psseg{display:none}}
 .vx .vrow.car{grid-template-columns:17em minmax(0,1fr) 8.5em}.vx .car .vtrack,.domb .vtrack{display:block;background:#edf1ef;border-radius:4px;height:8px}
+/* 圖示系統 */
+.ic{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;margin-right:.42em}
+nav.sec a{display:inline-flex;align-items:center;padding:6px 9px}nav.sec ul{gap:2px}
+nav.sec a .ic{width:15px;height:15px;margin-right:5px;opacity:.8}
+nav.sec a:hover .ic,nav.sec a.on .ic{opacity:1}
+h2 .h2ic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--forest);color:#fff;align-self:center;flex:none;box-shadow:0 2px 6px rgba(23,48,42,.18)}
+h2 .h2ic .ic{width:20px;height:20px;margin:0;stroke-width:1.65}
+.ver a,.ver span{display:inline-flex;align-items:center}
+.ver .ic{width:14px;height:14px;margin-right:6px}
+.a3btn{display:inline-flex;align-items:center}.a3btn .ic{width:15px;height:15px;margin-right:6px}
+#sk-home a .ic{width:16px;height:16px;margin-right:7px}
+.btn .ic,.seg button .ic{width:15px;height:15px;margin-right:6px}
+.vclr{display:inline-flex;align-items:center}.vclr .ic{width:12px;height:12px;margin-right:4px}
+.fn.more .ic{width:15px;height:15px}
+.vh h3 .ic.vhic{width:28px;height:28px;padding:5px;border-radius:8px;background:#e5efeb;color:var(--lake);stroke-width:1.8;vertical-align:-7px;margin-right:10px}
+.veb .ic.vkic{width:13px;height:13px;margin-right:5px;vertical-align:-2px;stroke-width:2}
+h3 .ic.hic,h4 .ic.hic{color:var(--lake);width:1.05em;height:1.05em;margin-right:.4em;vertical-align:-.15em}
+@media print{.ic{stroke-width:1.6}h2 .h2ic{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -815,6 +833,7 @@ table.pst tr:hover td{background:#f7faf8}
 <script src="org.js"></script>
 <script src="cw.js"></script>
 <script src="sys.js"></script>
+<script src="icons.js"></script>
 <script>
 (function(){
 var D=window.PM, $=function(s){return document.querySelector(s)};
@@ -1644,6 +1663,6 @@ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isInt
 document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
 })();
 </script>
-<!--sk-home--><style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}#sk-home a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none}#sk-home a:first-child{background:#17302a;color:#fff}#sk-home a:hover{filter:brightness(1.12)}#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style><nav id="sk-home" aria-label="返回"><a href="/">← 審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav><script>if(self!==top){var h=document.getElementById("sk-home");h&&h.remove()}</script><!--/sk-home-->
+<!--sk-home--><style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}#sk-home a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none}#sk-home a:first-child{background:#17302a;color:#fff}#sk-home a:hover{filter:brightness(1.12)}#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style><nav id="sk-home" aria-label="返回"><a href="/">審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav><script>if(self!==top){var h=document.getElementById("sk-home");h&&h.remove()}</script><!--/sk-home-->
 </body>
 </html>
