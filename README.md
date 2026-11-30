@@ -34,3 +34,7 @@
 - 縮圖在 `review/thumbs/`，以 `thumbs.py` 擷取。
 - `review/m/index.html` 只做轉址到 `../`。
 - 新增項目：在 build_index.py 的 SECTIONS 或 ARCHIVE 加一列後重新產生。
+
+## 照片級效果圖庫（www/gallery）
+
+新批次的原生 PNG 歸檔解壓後執行 `python3 tools/build_gallery.py <archive 資料夾>`（同圖號自動取最新版次，產生全尺寸 JPEG、縮圖與 data.js），再執行 `python3 tools/add_home.py` 後提交推送。
