@@ -159,6 +159,8 @@ mark{background:#f7e3a8;color:inherit;border-radius:2px}
 .feed .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .feed .k{font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:8px;background:#e1eef0;color:#245a62}
 .feed .k.m{background:#f6ecd6;color:#7e5710}
+.feed .k.c{background:#eee9f3;color:#5b4778}
+.feed li.k-議會::before{background:#7a64a0}
 footer{margin-top:40px;padding:24px 0 60px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
 footer p+p{margin-top:6px}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.risk{grid-template-columns:1fr}.matrix{max-width:440px}}
@@ -218,7 +220,8 @@ footer p+p{margin-top:6px}
   <div class="tools" style="margin-top:10px"><span class="sp"></span><button class="btn" data-csv="risks">匯出 CSV</button></div>
 </section>
 
-<section id="news" aria-labelledby="h-nw"><h2 id="h-nw">外部動態與資料來源 <small>市府、採購網與新聞；均附原始連結</small></h2>
+<section id="news" aria-labelledby="h-nw"><h2 id="h-nw">外部動態與資料來源 <small id="newssum"></small></h2>
+  <div class="tools" id="ntools"></div>
   <ul class="feed card" id="feed" style="padding:16px 18px 6px 40px"></ul>
 </section>
 
@@ -360,7 +363,11 @@ $('#rtbl').addEventListener('keydown',function(e){if(e.key==='Enter'){var t=e.ta
 rRisk();
 
 /* ---------- 動態 ---------- */
-$('#feed').innerHTML=D.news.map(function(n){return '<li class="k-'+n.kind+'"><span class="d">'+esc(n.d)+'</span><span class="k'+(n.kind==='媒體'?' m':'')+'">'+esc(n.kind)+'</span><div><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+' ↗</a></div></li>'}).join('');
+var ns={f:'all'}, nk={}; D.news.forEach(function(n){nk[n.kind]=(nk[n.kind]||0)+1});
+$('#newssum').textContent='共 '+D.news.length+' 則｜'+['官方','議會','媒體'].filter(function(k){return nk[k]}).map(function(k){return k+' '+nk[k]}).join('｜')+'；均附原始連結';
+chips($('#ntools'),[['all','全部']].concat(['官方','議會','媒體'].filter(function(k){return nk[k]}).map(function(k){return [k,k]})),ns,'f',rNews);
+function rNews(){$('#feed').innerHTML=D.news.filter(function(n){return ns.f==='all'||n.kind===ns.f}).map(function(n){return '<li class="k-'+n.kind+'"><span class="d">'+esc(n.d)+'</span><span class="k'+(n.kind==='媒體'?' m':n.kind==='議會'?' c':'')+'">'+esc(n.kind)+'</span><div><a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+' ↗</a></div></li>'}).join('')}
+rNews();
 $('#foot1').textContent='資料更新：'+D.updated+'。本頁為雲天新能源科技內部專案管理資料，僅供團隊成員使用。';
 
 /* ---------- CSV ---------- */
