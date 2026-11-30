@@ -226,8 +226,66 @@ tr.reviewed td{background:#f4f8f5}
 .dm tr.tot td{border-top:2px solid var(--forest);font-weight:700;background:#f7f9f8}
 .dm td.best{background:#e2efe7!important;color:#2c6646}
 .dm .memo{font-size:13px;color:var(--muted);margin-top:8px}
-.tgc{display:inline-block;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:0 7px}
-.prc{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid;border-radius:999px;padding:0 8px;white-space:nowrap;background:#fff}
+.tgc{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.tgc::before,.prc::before,.lg i{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c)}
+.prc{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.ov{display:grid;gap:14px}
+.ovk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ovk .card{padding:12px 14px}.ovk b{display:block;font:700 28px/1.1 var(--serif);color:var(--forest)}.ovk span{font-size:13px;color:var(--muted)}
+.vz{padding:16px 18px}.vz h3{font-size:15.5px;margin-bottom:2px}.vz .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:12px}
+.lg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:3px 10px;background:#fff}
+.lg[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lg:focus-visible{outline:3px solid var(--cabin)}
+.oc-top{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;align-items:center}
+.oc-n{border-radius:8px;padding:9px 12px;text-align:center;font-size:13.5px;line-height:1.4}
+.oc-n b{display:block;font-size:14.5px}
+.oc-g{background:var(--forest);color:#fff}.oc-s{background:var(--lake);color:#fff}.oc-p{background:#fff;border:1.5px solid var(--lake);color:var(--ink)}.oc-v{background:#fff;border:1.5px dashed var(--bad);color:var(--ink)}
+.oc-mid{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin-top:10px;align-items:center}
+.oc-line{height:14px;margin:0 auto;width:2px;background:var(--lake)}
+.oc-tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:0;border-top:2px solid var(--lake);padding-top:12px}
+.oc-col{border:1px solid var(--rule);border-radius:8px;padding:8px;background:#fbfcfb}
+.oc-col h4{font-size:13px;margin:0 0 6px;display:flex;gap:6px;align-items:baseline}
+.oc-col h4 span{color:var(--muted);font-weight:500;font-size:12px}
+.oc-i{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:0 7px;width:100%;font-size:12.5px;line-height:1.35;padding:5px 7px 5px 9px;margin-top:4px;border-radius:5px;background:#fff;border:1px solid var(--rule);border-left:5px solid var(--c);transition:opacity .15s}
+.oc-i b{font-size:12px}.oc-i:hover{border-color:var(--ink);border-left-color:var(--c)}
+.oc-i:focus-visible{outline:3px solid var(--cabin)}
+.oc-i.dim{opacity:.22}
+.oc-i .k{grid-column:2;font-size:11.5px;color:var(--muted)}
+.vz2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hb{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:6px 10px;align-items:center;font-size:13px}
+.hb .l{color:var(--ink);white-space:nowrap}
+.hb .tr{position:relative;height:18px;display:flex;align-items:center}
+.hb .bar{height:100%;border-radius:0 4px 4px 0;background:var(--c);min-width:3px;cursor:default}
+.hb .v{margin-left:7px;font-size:12.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sb{display:flex;height:100%;gap:2px}.sb .bar{border-radius:0}.sb .bar:last-child{border-radius:0 4px 4px 0}
+.hb .bar:hover,.hb .bar:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.hb .ax{grid-column:2;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);border-top:1px solid var(--rule);padding-top:3px}
+.col{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;align-items:end;height:190px;border-bottom:1px solid var(--rule);position:relative}
+.col .cb{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col .bar{width:62%;max-width:34px;border-radius:4px 4px 0 0;background:#257de0;cursor:default}
+.col .cb.now .bar{background:#0e4f9c}
+.col .v{font-size:12px;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.col .bar:hover,.col .bar:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.colx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;font-size:12px;text-align:center;color:var(--muted);margin-top:4px}
+.colx .now{color:var(--ink);font-weight:700}
+.vtip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid var(--rule);box-shadow:0 6px 20px rgba(23,48,42,.16);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;max-width:320px;display:none;color:var(--ink)}
+.vtip b{display:block;font-size:13px}
+.lane{display:grid;grid-template-columns:120px 2fr repeat(4,minmax(0,1fr));gap:6px;font-size:12.5px}
+.lane .hd{font-weight:700;color:var(--muted);font-size:12px;text-align:center;padding:4px 0;border-bottom:2px solid var(--rule)}
+.lane .ly{font-weight:700;font-size:13px;padding:8px 6px;border-right:3px solid var(--lake);display:flex;flex-direction:column;justify-content:center}
+.lane .ly small{font-weight:500;color:var(--muted);font-size:11.5px;line-height:1.35}
+.lane .cl{display:grid;grid-template-columns:1fr;align-content:start;gap:5px;padding:6px 0;border-bottom:1px solid #edf1ef}.lane .cl.c0{grid-template-columns:1fr 1fr}
+.pkb{background:#fff;border:1px solid var(--rule);border-left:4px solid var(--lake);border-radius:5px;padding:4px 7px;line-height:1.3}
+.pkb b{font-size:12px}.pkb span{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:6px}
+.gtl .gs{position:relative;padding:22px 8px 8px;font-size:12px;line-height:1.4;border-top:4px solid var(--plan);background:#fff;border-radius:0 0 6px 6px;border:1px solid var(--rule);border-top-width:4px}
+.gtl .gs.on{border-top-color:var(--next);background:#fffaf0}
+.gtl .gs b{position:absolute;top:4px;left:8px;font-size:12px}
+.gtl .gs .t{font-weight:700;color:var(--ink);display:block}
+.gtl .gs .w{color:#3b4844}
+@media (max-width:1000px){.oc-tg{grid-template-columns:1fr 1fr}.vz2{grid-template-columns:1fr}.ovk{grid-template-columns:repeat(3,1fr)}.gtl{grid-template-columns:repeat(4,1fr)}.lane{grid-template-columns:90px 2fr repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){.oc-tg{grid-template-columns:1fr}.oc-top,.oc-mid{grid-template-columns:1fr}.gtl{grid-template-columns:1fr 1fr}.lane{display:block}.lane .hd{display:none}}
 .ktag{display:inline-block;font-size:12px;border-radius:4px;padding:0 7px;background:#fbf3df;color:#7e5710;white-space:nowrap}
 .orgt tr.orow{cursor:pointer}.orgt tr.orow:hover td,.orgt tr.open td{background:#f4f8f5}
 .orgt tr.orow:focus-visible{outline:3px solid var(--cabin);outline-offset:-3px}
@@ -313,8 +371,8 @@ tr.reviewed td{background:#f4f8f5}
 
 <section id="org" aria-labelledby="h-og"><h2 id="h-og">聯合廠商與發包 <small id="orgsum"></small></h2>
   <p class="lead">依 PMO 任務編組文件（2026-07～08）整理；路線長度、車型、地層與用語已依現行定案更新。</p>
-  <div class="tools"><div class="seg" role="group" aria-label="檢視" id="orgseg"><button data-t="ind" aria-pressed="true">產業與任務編組</button><button data-t="phase" aria-pressed="false">參與階段</button><button data-t="pk" aria-pressed="false">採購包與關卡</button></div><span class="sp"></span><button class="btn" data-csv="org">匯出產業 CSV</button><button class="btn" data-csv="pk">匯出採購包 CSV</button></div>
-  <div id="orgbody"></div>
+  <div class="tools"><div class="seg" role="group" aria-label="檢視" id="orgseg"><button data-t="viz" aria-pressed="true">圖表總覽</button><button data-t="ind" aria-pressed="false">產業與任務編組</button><button data-t="phase" aria-pressed="false">參與階段</button><button data-t="pk" aria-pressed="false">採購包與關卡</button></div><span class="sp"></span><button class="btn" data-csv="org">匯出產業 CSV</button><button class="btn" data-csv="pk">匯出採購包 CSV</button></div>
+  <div id="orgbody"></div><div class="vtip" id="vtip" role="tooltip"></div>
 </section>
 
 <section id="decisions" aria-labelledby="h-de"><h2 id="h-de">決策紀錄 <small id="decsum"></small></h2>
@@ -606,17 +664,60 @@ rPend();
 /* ---------- 聯合廠商與發包 ---------- */
 (function(){
 var O=D.org; if(!O) return;
-var TGC={TG01:'#17302a',TG02:'#3f7d5a',TG03:'#2f6f78',TG04:'#7a64a0',TG05:'#4f7fb0',TG06:'#c98a1c',TG07:'#b4432f',TG08:'#8a6d3b'};
-var PC={'業主保留':'#17302a','獨立發包':'#2f6f78','混合':'#6a8f9a','專業分包':'#c98a1c','納入 EPC':'#3f7d5a','第三方獨立驗證':'#b4432f'};
-var os={tab:'ind',tg:'all',pr:'all',open:null};
+var TGC={TG01:'#257de0',TG02:'#f47230',TG03:'#00b894',TG04:'#f2a600',TG05:'#ee7fac',TG06:'#008a17',TG07:'#6a4ce2',TG08:'#ec4647'};
+var PC={'獨立發包':'#257de0','納入 EPC':'#f47230','混合':'#00b894','專業分包':'#f2a600','第三方獨立驗證':'#ee7fac','業主保留':'#008a17'};
+var os={tab:'viz',tg:'all',pr:'all',open:null,hl:null};
 var nP={}; O.ind.forEach(function(i){nP[i.proc]=(nP[i.proc]||0)+1});
 $('#orgsum').textContent=O.ind.length+' 類產業｜'+Object.keys(O.tg).length+' 個任務組｜'+O.wp.length+' 個工程包（WP0–WP8）｜'+O.pk.length+' 個採購包';
 $('#orgseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; os.tab=b.dataset.t; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); rOrg()});
-function tgChip(id){return '<span class="tgc" style="background:'+TGC[id]+'">'+id+'</span>'}
-function prChip(p){return '<span class="prc" style="border-color:'+PC[p]+';color:'+PC[p]+'">'+esc(p)+'</span>'}
+function tgChip(id){return '<span class="tgc" style="--c:'+TGC[id]+'">'+id+'</span>'}
+function prChip(p){return '<span class="prc" style="--c:'+PC[p]+'">'+esc(p)+'</span>'}
+function tip(t,b){return ' tabindex="0" data-tip="'+esc('<b>'+t+'</b>'+b)+'"'}
+var TGK=Object.keys(O.tg), PK=Object.keys(PC);
+function rViz(){
+  var h='<div class="ov">';
+  h+='<div class="ovk">'+[[O.ind.length,'類產業'],[TGK.length,'個任務編組'],[O.wp.length,'個工程包（WP0–WP8）'],[O.pk.length,'個採購包'],[O.gates.length,'道採購關卡']].map(function(k){return '<div class="card"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('')+'</div>';
+  /* 組織關係圖 */
+  h+='<div class="card vz"><h3>聯合廠商組織關係圖</h3><div class="sub">SPV 為對政府單一權責窗口；PMO 統籌 8 個任務編組、30 類產業。色條為發包歸屬，點選圖例可標示同類，點選產業看職責。</div>';
+  h+='<div class="lgd" role="group" aria-label="標示發包歸屬">'+PK.map(function(k){return '<button class="lg" data-hl="'+esc(k)+'" aria-pressed="'+(os.hl===k)+'"><i style="--c:'+PC[k]+'"></i>'+esc(k)+'　'+(nP[k]||0)+'</button>'}).join('')+'</div>';
+  h+='<div class="oc-top"><div class="oc-n oc-g"><b>臺南市政府</b>主辦機關｜觀光旅遊局</div><div class="oc-n oc-s"><b>特許公司 SPV（雲天新能源發起）</b>董事會｜投資、技術安全、稽核風險</div><div class="oc-n oc-g"><b>融資銀行團</b>保險人｜信託</div></div>';
+  h+='<div class="oc-line"></div><div class="oc-mid"><div class="oc-n oc-p"><b>業主工程師</b>基準、進度、介面、文件、關卡</div><div class="oc-n oc-s"><b>PMO 專案管理辦公室</b>SPV 執行長／專案總監　單一整體履約責任</div><div class="oc-n oc-v"><b>獨立驗證</b>監造、設計審查、ISA／IV&amp;V（I25、I26）</div></div><div class="oc-line"></div>';
+  h+='<div class="oc-tg">'+TGK.map(function(tg){var m=O.ind.filter(function(i){return i.tg===tg});
+    return '<div class="oc-col"><h4>'+tgChip(tg)+'<span>'+esc(O.tg[tg].replace(/組$/,''))+'</span></h4>'+m.map(function(i){
+      return '<button class="oc-i'+(os.hl&&os.hl!==i.proc?' dim':'')+'" style="--c:'+PC[i.proc]+'" data-go="'+i.id+'" data-tip="'+esc('<b>'+i.id+'　'+esc(i.n)+'</b>'+esc(i.proc)+'｜'+esc(i.pos)+'｜'+esc(i.wp)+(i.tag?'<br>關鍵：'+esc(i.tag):''))+'"><b>'+i.id+'</b><span>'+esc(i.n)+'</span>'+(i.tag?'<span class="k">'+esc(i.tag)+'</span>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div></div>';
+  /* 發包歸屬分布 */
+  var mx=Math.max.apply(null,PK.map(function(k){return nP[k]||0}));
+  var srt=PK.slice().sort(function(a,b){return (nP[b]||0)-(nP[a]||0)});
+  h+='<div class="vz2"><div class="card vz"><h3>發包歸屬分布</h3><div class="sub">30 類產業依發包方式計數</div><div class="hb">'+srt.map(function(k){var ids=O.ind.filter(function(i){return i.proc===k}).map(function(i){return i.id+' '+i.n});
+    return '<span class="l">'+esc(k)+'</span><div class="tr"><div class="bar" style="--c:'+PC[k]+';width:'+((nP[k]||0)/mx*88)+'%"'+tip(esc(k)+'　'+(nP[k]||0)+' 類',ids.map(esc).join('<br>'))+'></div><span class="v">'+(nP[k]||0)+'</span></div>'}).join('')+'</div></div>';
+  /* 任務組 × 發包歸屬 */
+  var tmx=Math.max.apply(null,TGK.map(function(t){return O.ind.filter(function(i){return i.tg===t}).length}));
+  h+='<div class="card vz"><h3>任務編組 × 發包歸屬</h3><div class="sub">各任務編組所轄產業數，依發包方式堆疊</div><div class="lgd">'+PK.map(function(k){return '<span class="lg" style="cursor:default"><i style="--c:'+PC[k]+'"></i>'+esc(k)+'</span>'}).join('')+'</div><div class="hb">'+TGK.map(function(t){var m=O.ind.filter(function(i){return i.tg===t});
+    return '<span class="l">'+t+'</span><div class="tr"><div class="sb" style="width:'+(m.length/tmx*88)+'%">'+PK.filter(function(k){return m.some(function(i){return i.proc===k})}).map(function(k){var g=m.filter(function(i){return i.proc===k});
+      return '<div class="bar" style="--c:'+PC[k]+';flex:'+g.length+'"'+tip(t+' '+esc(O.tg[t])+'｜'+esc(k)+' '+g.length,g.map(function(i){return i.id+' '+esc(i.n)}).join('<br>'))+'></div>'}).join('')+'</div><span class="v">'+m.length+'</span></div>'}).join('')+'</div></div></div>';
+  /* 各階段參與產業數 */
+  var cnt=O.stages.map(function(st,k){return O.ind.filter(function(i){return i.ph.charAt(k)==='1'})}), cm=Math.max.apply(null,cnt.map(function(c){return c.length}));
+  var SN=['前置規劃','甄審議約','簽約設立','許可審查','融資到位','設計定案','施工興建','整測驗收','試營運','營運與移轉'];
+  h+='<div class="card vz"><h3>各階段參與產業數</h3><div class="sub">G0–G8 與營運期，同時投入之產業類別數；本案目前位於 G0（複審中）</div><div class="col">'+cnt.map(function(c,k){
+    return '<div class="cb'+(k===0?' now':'')+'"><span class="v">'+c.length+'</span><div class="bar" style="height:'+(c.length/cm*82)+'%"'+tip(O.stages[k]+' '+SN[k]+'　'+c.length+' 類',c.map(function(i){return i.id}).join('、'))+'></div></div>'}).join('')+'</div><div class="colx">'+O.stages.map(function(st,k){return '<span'+(k===0?' class="now"':'')+'>'+st+(k===0?'<br>目前':'')+'</span>'}).join('')+'</div></div>';
+  h+='</div>';
+  return h;
+}
+function lanes(){
+  var COLS=['立即','30% 設計前','基本設計','基本設計後','細部設計後'];
+  function bk(w){if(w.indexOf('立即')===0) return 0; if(w.indexOf('30%')===0) return 1; if(w.indexOf('基本設計後')===0) return 3; if(w.indexOf('基本設計')===0) return 2; return 4}
+  var LY=[['第一層','SPV 直接控制'],['第二層','核心性能與建造'],['第三層','營運與收入']];
+  var h='<div class="card vz"><h3>採購包介入時點</h3><div class="sub">15 個採購包依契約層與介入時點排列；滑過看範圍與建議方式</div><div class="lane"><span></span>'+COLS.map(function(c){return '<span class="hd">'+c+'</span>'}).join('');
+  LY.forEach(function(L){h+='<div class="ly">'+L[0]+'<small>'+L[1]+'</small></div>';
+    COLS.forEach(function(c,k){h+='<div class="cl'+(k===0?' c0':'')+'">'+O.pk.filter(function(p){return p.layer===L[0]&&bk(p.when)===k}).map(function(p){return '<div class="pkb"'+tip(esc(p.id),esc(p.scope)+'<br>'+esc(p.how)+'<br>介入：'+esc(p.when))+'><b>'+esc(p.id)+'</b><span>'+esc(p.scope)+'</span></div>'}).join('')+'</div>'})});
+  h+='</div></div>';
+  h+='<div class="card vz" style="margin-top:14px"><h3>採購關卡（Gate 0–7）</h3><div class="sub">前三關以 30 日為一期；其後依設計、施工、測試開業與營運推進</div><div class="gtl">'+O.gates.map(function(g,k){var a=g.g.split('｜');return '<div class="gs'+(k===0?' on':'')+'"><b>'+esc(a[0])+'</b><span class="t">'+esc(a[1]||'')+'</span><span class="w">'+esc(g.w)+'</span></div>'}).join('')+'</div></div>';
+  return h;
+}
 function rOrg(){
   var h='';
-  if(os.tab==='ind'){
+  if(os.tab==='viz'){ h=rViz(); }
+  else if(os.tab==='ind'){
     h+='<div class="tools">'+[['all','全部任務組']].concat(Object.keys(O.tg).map(function(k){return [k,k+' '+O.tg[k]]})).map(function(o){return '<button class="chip" data-tg="'+o[0]+'" aria-pressed="'+(os.tg===o[0])+'">'+esc(o[1])+'</button>'}).join('')+'</div>';
     h+='<div class="tools">'+[['all','全部發包歸屬']].concat(Object.keys(PC).filter(function(k){return nP[k]}).map(function(k){return [k,k+' '+nP[k]]})).map(function(o){return '<button class="chip" data-pr="'+o[0]+'" aria-pressed="'+(os.pr===o[0])+'">'+esc(o[1])+'</button>'}).join('')+'<span class="sp"></span><span class="muted">點選列可展開職責、主責、協作與審查</span></div>';
     var a=O.ind.filter(function(i){return (os.tg==='all'||i.tg===os.tg)&&(os.pr==='all'||i.proc===os.pr)});
@@ -634,17 +735,29 @@ function rOrg(){
     h+='</tbody></table></div><p class="muted" style="margin-top:8px">G0 前置規劃｜G1 甄審議約｜G2 簽約設立｜G3 許可審查｜G4 融資到位｜G5 設計定案｜G6 施工興建｜G7 整測驗收｜G8 試營運｜營運與移轉。本案目前位於 G0（複審中）。</p>';
   } else {
     var lay=['第一層','第二層','第三層'], LN={'第一層':'SPV 直接控制：治理、獨立判斷、許可、設計基準與融資可接受性','第二層':'核心性能與建造：設計、供應、建造、安裝、整合、性能、工期與保固','第三層':'營運與收入：營運、維修、救援、開業、收益、客戶與在地供應鏈'};
+    h+=lanes()+'<h3 class="gh">採購包明細</h3>';
     h+='<div class="card tbl"><table class="pkt"><thead><tr><th>包碼</th><th>範圍</th><th>建議方式</th><th>價格／付款基礎</th><th>介入時點</th><th>候選廠商</th><th>下一步</th></tr></thead><tbody>';
     lay.forEach(function(L){var ps=O.pk.filter(function(p){return p.layer===L}); if(!ps.length) return; h+='<tr class="grp-row"><td colspan="7">'+L+'｜'+LN[L]+'</td></tr>';
       ps.forEach(function(p){h+='<tr><td class="num"><b>'+esc(p.id)+'</b></td><td>'+esc(p.scope)+'</td><td class="muted">'+esc(p.how)+'</td><td class="muted">'+esc(p.price)+'</td><td>'+(p.when.indexOf('立即')===0?'<span class="st s-over">'+esc(p.when)+'</span>':esc(p.when))+'</td><td><span class="st s-todo">'+esc(p.cand)+'</span></td><td class="muted">'+esc(p.nextstep||'—')+'</td></tr>'})});
     h+='</tbody></table></div>';
-    h+='<h3 class="gh">採購關卡（Gate 0–7）</h3><ol class="gates">'+O.gates.map(function(g,k){return '<li class="card"><b>'+esc(g.g)+'</b><span>'+esc(g.w)+'</span><span class="muted">'+esc(g.p)+'</span></li>'}).join('')+'</ol>';
+    h+='<h3 class="gh">各關卡參與方</h3><ol class="gates">'+O.gates.map(function(g,k){return '<li class="card"><b>'+esc(g.g)+'</b><span class="muted">'+esc(g.p)+'</span></li>'}).join('')+'</ol>';
   }
   $('#orgbody').innerHTML=h;
 }
-$('#orgbody').addEventListener('click',function(e){var c=e.target.closest('.chip'); if(c){if(c.dataset.tg) os.tg=c.dataset.tg; if(c.dataset.pr) os.pr=c.dataset.pr; os.open=null; rOrg(); return}
+$('#orgbody').addEventListener('click',function(e){
+  var hl=e.target.closest('[data-hl]'); if(hl){os.hl=os.hl===hl.dataset.hl?null:hl.dataset.hl; rOrg(); var n=document.querySelector('#orgbody [data-hl="'+hl.dataset.hl+'"]'); if(n) n.focus(); return}
+  var gi=e.target.closest('[data-go]'); if(gi){hideTip(); os.tab='ind'; os.tg='all'; os.pr='all'; os.open=gi.dataset.go; [].forEach.call($('#orgseg').children,function(c){c.setAttribute('aria-pressed',c.dataset.t==='ind')}); rOrg(); var r=document.querySelector('tr.orow[data-id="'+gi.dataset.go+'"]'); if(r){r.scrollIntoView({block:'center'}); r.focus({preventScroll:true})} return}
+  var c=e.target.closest('.chip'); if(c){if(c.dataset.tg) os.tg=c.dataset.tg; if(c.dataset.pr) os.pr=c.dataset.pr; os.open=null; rOrg(); return}
   var r=e.target.closest('tr.orow'); if(r){os.open=os.open===r.dataset.id?null:r.dataset.id; rOrg()}});
 $('#orgbody').addEventListener('keydown',function(e){if(e.key!=='Enter') return; var r=e.target.closest('tr.orow'); if(r){os.open=os.open===r.dataset.id?null:r.dataset.id; rOrg(); var n=document.querySelector('tr.orow[data-id="'+r.dataset.id+'"]'); if(n) n.focus()}});
+var VT=$('#vtip');
+function showTip(el,x,y){VT.innerHTML=el.dataset.tip; VT.style.display='block'; var r=VT.getBoundingClientRect(); var L=Math.min(x+14,window.innerWidth-r.width-8), T=y+16; if(T+r.height>window.innerHeight-8) T=y-r.height-12; VT.style.left=Math.max(8,L)+'px'; VT.style.top=Math.max(8,T)+'px'}
+function hideTip(){VT.style.display='none'}
+$('#orgbody').addEventListener('mousemove',function(e){var t=e.target.closest('[data-tip]'); if(t) showTip(t,e.clientX,e.clientY); else hideTip()});
+$('#orgbody').addEventListener('mouseleave',hideTip);
+$('#orgbody').addEventListener('focusin',function(e){var t=e.target.closest('[data-tip]'); if(t){var r=t.getBoundingClientRect(); showTip(t,r.left,r.bottom)}});
+$('#orgbody').addEventListener('focusout',hideTip);
+window.addEventListener('scroll',hideTip,{passive:true});
 CSV.org=[['編號','產業／廠商類型','任務組','工程包','定位','參與階段','發包歸屬','關鍵','本案角色','主要交付','主責單位','協作','審查把關','發包方式'],function(i){return [i.id,i.n,i.tg+' '+O.tg[i.tg],i.wp,i.pos,i.stage,i.proc,i.tag,i.role,i.out,i.own,i.co,i.rev,i.how]}];
 CSV.pk=[['包碼','契約層','範圍','建議方式','價格／付款基礎','介入時點','候選廠商','下一步'],function(p){return [p.id,p.layer,p.scope,p.how,p.price,p.when,p.cand,p.nextstep]}];
 rOrg();
