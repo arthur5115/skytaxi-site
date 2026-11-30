@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>照片級效果圖庫｜虎頭埤纜車｜Skytaxi 雲天新能源科技</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1e2b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f6f8f9;--accent:#0e6e8c;--deep:#0b1720;--mist:#a9b8c3}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+header.top{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:"Barlow Condensed",sans-serif;font-size:26px;letter-spacing:.04em}
+.brand span{font-size:13px;color:var(--muted)}
+.back{font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:6px 15px;white-space:nowrap}
+.back:hover{background:var(--ink);color:#fff}
+.hero{position:relative;color:#fff;background:#0b1720 center/cover no-repeat;min-height:340px;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,23,32,.05) 20%,rgba(11,23,32,.82))}
+.hero .wrap{position:relative;padding-top:80px;padding-bottom:34px;width:100%}
+.kicker{color:#8fd3e8;font-family:"Barlow Condensed",sans-serif;letter-spacing:.2em;font-size:14px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.25;margin:4px 0 8px}
+.hero p{color:#dbe6ec;max-width:46em}
+.bar{position:sticky;top:60px;z-index:15;background:rgba(246,248,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px}
+.chip{all:unset;cursor:pointer;font-size:14px;font-weight:700;border:1.5px solid #c9d3da;border-radius:999px;padding:5px 14px;background:#fff;white-space:nowrap}
+.chip small{font-weight:500;color:var(--muted);margin-left:5px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed=true] small{color:#c7d3db}
+.chip:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.bar select{font:inherit;font-size:14px;border:1.5px solid #c9d3da;border-radius:999px;padding:5px 12px;background:#fff;margin-left:auto;max-width:100%}
+main{padding:10px 0 60px}
+.stn{margin-top:30px}
+.stn>h2{font-size:26px;font-weight:900;display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.stn>h2 small{font-size:14px;font-weight:500;color:var(--muted)}
+.grp{margin-top:20px;scroll-margin-top:120px}
+.grp h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.grp h3 small{font-size:13px;font-weight:500;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{all:unset;box-sizing:border-box;cursor:zoom-in;position:relative;display:block;border-radius:8px;overflow:hidden;background:#dfe5ea;aspect-ratio:16/9;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:8px;bottom:7px;font-size:12px;font-weight:700;color:#fff;background:rgba(11,23,32,.62);border-radius:4px;padding:1px 7px;letter-spacing:.03em}
+.tile:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.foot{color:var(--muted);font-size:13px;margin-top:40px}
+/* 燈箱 */
+.lb{position:fixed;inset:0;z-index:2147483100;background:#070d12;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:12px 64px 0}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5);user-select:none}
+.lb .cap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#dbe6ec;padding:12px 24px 16px;font-size:14.5px}
+.lb .cap b{color:#fff;font-size:16px}
+.lb .cap .sp{flex:1}
+.lb .cap a,.lb .cap button{all:unset;cursor:pointer;border:1.5px solid rgba(219,230,236,.5);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;color:#fff}
+.lb .cap a:hover,.lb .cap button:hover{background:rgba(255,255,255,.12)}
+.lb .nv{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;border-radius:8px;background:rgba(255,255,255,.06)}
+.lb .nv:hover{background:rgba(255,255,255,.16)}
+.lb .pv{left:8px}.lb .nx{right:8px}
+.lb .x{position:absolute;top:10px;right:12px;transform:none;font-size:28px;width:44px;height:44px}
+body.lbopen #sk-home{display:none}
+@media(max-width:640px){.bar .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar .wrap::-webkit-scrollbar{display:none}.bar select{flex:0 0 auto;width:auto}.lb .stage{padding:8px 4px 0}.lb .nv{width:38px;height:56px;font-size:26px;background:rgba(0,0,0,.35)}.bar select{margin-left:0}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="../"><b>SKYTAXI</b><span>雲天新能源科技</span></a>
+  <a class="back" href="../">← 回首頁</a>
+</div></header>
+<section class="hero" style="background-image:url('full/T1-R013.jpg')"><div class="wrap">
+  <div class="kicker">Photorealistic Renderings</div>
+  <h1>虎頭埤纜車　照片級效果圖庫</h1>
+  <p id="lead">T1 新化之門站、T2 湖濱旅館站、T3 湖濱山城站、T4 新化林場站與纜車系統的外觀、公共空間與服務場景。點選任一張可放大檢視、左右切換並下載原尺寸圖檔。</p>
+</div></section>
+<nav class="bar" aria-label="篩選"><div class="wrap" id="chips"></div></nav>
+<main class="wrap" id="list"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="效果圖檢視">
+  <div class="stage">
+    <button class="nv pv" id="pv" aria-label="上一張">‹</button>
+    <img id="lbimg" alt="">
+    <button class="nv nx" id="nx" aria-label="下一張">›</button>
+    <button class="nv x" id="lbx" aria-label="關閉">×</button>
+  </div>
+  <div class="cap"><b id="lbid"></b><span id="lbtx"></span><span class="sp"></span><span id="lbn"></span><a id="lbdl" download>下載原圖</a></div>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+var G=window.GALLERY, S=G.stations, items=G.items, cur='all', view=[], idx=0;
+var chips=document.getElementById('chips'), list=document.getElementById('list');
+function cnt(st){return items.filter(function(d){return st==='all'||d.st===st}).length}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var st=['all'].concat(G.order.filter(function(s){return cnt(s)}));
+chips.innerHTML=st.map(function(s){return '<button class="chip" data-s="'+s+'" aria-pressed="false">'+(s==='all'?'全部':esc(S[s]))+'<small>'+cnt(s)+'</small></button>'}).join('')+'<select id="jump" aria-label="跳到分組"></select>';
+document.getElementById('lead').insertAdjacentHTML('beforeend','共 '+items.length+' 張。');
+function render(){
+  view=items.filter(function(d){return cur==='all'||d.st===cur});
+  var h='', i=0, jump='<option value="">跳到分組…</option>';
+  G.order.forEach(function(s){
+    var a=view.filter(function(d){return d.st===s}); if(!a.length) return;
+    h+='<section class="stn"><h2>'+esc(S[s])+'<small>'+a.length+' 張</small></h2>';
+    var groups=[]; a.forEach(function(d){if(groups.indexOf(d.g)<0) groups.push(d.g)});
+    groups.forEach(function(g,k){
+      var b=a.filter(function(d){return d.g===g}), gid='g-'+s+'-'+k;
+      jump+='<option value="'+gid+'">'+esc(S[s]+'｜'+g)+'</option>';
+      h+='<div class="grp" id="'+gid+'"><h3>'+esc(g)+'<small>'+b.length+' 張</small></h3><div class="grid">';
+      b.forEach(function(d){d._i=i++; h+='<button class="tile" data-i="'+d._i+'" aria-label="'+esc(d.id+' '+g)+'"><img loading="lazy" decoding="async" src="th/'+d.id+'.jpg" alt="'+esc(S[s]+' '+g+' '+d.id)+'" width="640" height="360"><span>'+esc(d.id)+'</span></button>'});
+      h+='</div></div>';
+    });
+    h+='</section>';
+  });
+  view.sort(function(x,y){return x._i-y._i});
+  list.innerHTML=h+'<p class="foot">圖號末碼 V01／V02 為同一場景之不同時段或光線版本。</p>';
+  document.getElementById('jump').innerHTML=jump;
+  [].forEach.call(chips.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',c.dataset.s===cur)});
+}
+chips.addEventListener('click',function(e){var c=e.target.closest('.chip'); if(!c) return; cur=c.dataset.s; render(); window.scrollTo({top:document.querySelector('.bar').offsetTop-60})});
+chips.addEventListener('change',function(e){if(e.target.id!=='jump'||!e.target.value) return; document.getElementById(e.target.value).scrollIntoView({behavior:'smooth'}); e.target.value=''});
+list.addEventListener('click',function(e){var t=e.target.closest('.tile'); if(t) open(+t.dataset.i)});
+var lb=document.getElementById('lb'), im=document.getElementById('lbimg'), last=null;
+function show(){var d=view[idx]; im.src='full/'+d.id+'.jpg'; im.alt=S[d.st]+' '+d.g+' '+d.id;
+  document.getElementById('lbid').textContent=d.id; document.getElementById('lbtx').textContent=S[d.st]+'｜'+d.g+(d.var?'｜時段版本 V0'+d.var:'');
+  document.getElementById('lbn').textContent=(idx+1)+' / '+view.length; var a=document.getElementById('lbdl'); a.href='full/'+d.id+'.jpg'; a.setAttribute('download','虎頭埤纜車_'+d.id+'.jpg');
+  history.replaceState(null,'','#'+d.id);
+  [idx-1,idx+1].forEach(function(j){if(view[j]){var p=new Image(); p.src='full/'+view[j].id+'.jpg'}});
+}
+function open(i){last=document.activeElement; idx=i; lb.classList.add('on'); document.body.classList.add('lbopen'); document.body.style.overflow='hidden'; show(); document.getElementById('lbx').focus()}
+function close(){lb.classList.remove('on'); document.body.classList.remove('lbopen'); document.body.style.overflow=''; history.replaceState(null,'',location.pathname); if(last) last.focus()}
+function step(k){idx=(idx+k+view.length)%view.length; show()}
+document.getElementById('pv').onclick=function(){step(-1)}; document.getElementById('nx').onclick=function(){step(1)}; document.getElementById('lbx').onclick=close;
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('stage')) close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on')) return; if(e.key==='Escape') close(); else if(e.key==='ArrowLeft') step(-1); else if(e.key==='ArrowRight') step(1)});
+var tx=null; lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50) step(dx<0?1:-1); tx=null});
+render();
+var h=location.hash.slice(1); if(h){var j=view.findIndex(function(d){return d.id===h}); if(j>=0) open(j)}
+})();
+</script>
+<!--sk-home--><style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}#sk-home a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none}#sk-home a:first-child{background:#17302a;color:#fff}#sk-home a:hover{filter:brightness(1.12)}#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style><nav id="sk-home" aria-label="返回"><a href="/">← 首頁</a></nav><script>if(self!==top){var h=document.getElementById("sk-home");h&&h.remove()}</script><!--/sk-home-->
+</body>
+</html>
