@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宣傳影片｜虎頭埤纜車｜Skytaxi 雲天新能源科技</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1e2b;--muted:#5b6b78;--line:#dfe5ea;--bg:#f6f8f9;--accent:#0e6e8c;--accent2:#1f9e78;--white:#fff;--deep:#0b1720;--mist:#a9b8c3}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header.top{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:"Barlow Condensed",sans-serif;font-size:28px;letter-spacing:.04em}
+.brand span{font-size:13px;color:var(--muted)}
+.back{font-size:14px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:7px 16px;white-space:nowrap}
+.back:hover{background:var(--ink);color:#fff}
+.screen{background:var(--deep);color:#eef2f4;padding:clamp(36px,5vw,72px) 0 clamp(44px,6vw,88px)}
+.kicker{color:#6fc3dc;font-family:"Barlow Condensed",sans-serif;letter-spacing:.2em;font-size:14px;text-transform:uppercase;margin-bottom:8px}
+.screen h1{font-size:clamp(28px,4vw,46px);font-weight:900;line-height:1.25;margin-bottom:10px}
+.lead{color:var(--mist);max-width:40em;margin-bottom:clamp(26px,3.5vw,44px)}
+.film{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,2.5vw,32px);align-items:start}
+.player{border-radius:12px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.meta .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin-bottom:4px}
+.screen .meta .tag{color:#6fc3dc}
+.meta h2{font-size:24px;font-weight:900;line-height:1.35;margin-bottom:4px}
+.meta .info{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.screen .meta .info{color:var(--mist)}
+.ch{list-style:none;border-top:1px solid var(--line)}
+.screen .ch{border-top-color:rgba(169,184,195,.28)}
+.ch li{border-bottom:1px solid var(--line)}
+.screen .ch li{border-bottom-color:rgba(169,184,195,.28)}
+.ch button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;width:100%;min-height:42px;padding:8px 4px;cursor:pointer;font-size:14.5px;line-height:1.45}
+.ch button:focus-visible{outline:2px solid #6fc3dc;outline-offset:2px;border-radius:4px}
+.ch .t{font-variant-numeric:tabular-nums;color:var(--muted)}
+.screen .ch .t{color:var(--mist)}
+.ch button:hover .t,.ch button.on .t{color:var(--accent)}
+.screen .ch button:hover .t,.screen .ch button.on .t{color:#6fc3dc}
+.ch button.on{font-weight:700}
+.second{padding:clamp(44px,6vw,88px) 0;background:var(--bg)}
+footer{background:var(--ink);color:#c9d3da;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.film{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.brand span{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="../"><b>Skytaxi</b><span>雲天新能源科技</span></a>
+    <a class="back" href="../#showcase">← 回首頁</a>
+  </div>
+</header>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Films</div>
+    <h1>虎頭埤纜車 宣傳影片</h1>
+    <p class="lead">兩支影片分別面向遊客與投資夥伴。四站站體依 BIM 模型呈現，車輛全部採用原廠 Unicar-T 車型，配樂為原創曲。</p>
+    <div class="film">
+      <div class="player"><video id="va" src="filmA.mp4" poster="posterA.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="meta">
+        <span class="tag">遊客品牌形象片</span>
+        <h2>隨需而行・虎頭埤</h2>
+        <p class="info">1 分 45 秒　1080p</p>
+        <ol class="ch" data-v="va"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="second">
+  <div class="wrap film">
+    <div class="player"><video id="vb" src="filmB.mp4" poster="posterB.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="meta">
+      <span class="tag">BOT 投資計畫</span>
+      <h2>虎頭埤纜車 BOT 投資計畫</h2>
+      <p class="info">投資與技術簡介片　2 分 00 秒　1080p</p>
+      <ol class="ch" data-v="vb"></ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 雲天新能源科技股份有限公司　Skytaxi.com.tw</span>
+    <span>影片畫面為規劃示意，實際以核定設計為準。</span>
+  </div>
+</footer>
+<script>
+{
+const CH = {
+  va: [[0,'清晨虎頭埤'],[7,'T1 新化之門站'],[15,'出站即入街'],[28,'原廠車型 Unicar-T'],[33,'T2 湖濱旅館站'],[50,'T3 湖濱山城站'],[71,'T4 新化林場站'],[84,'黃昏・24 小時全天候隨需發車'],[97,'片尾']],
+  vb: [[0,'片頭'],[8,'路線配置 1,874.6 m'],[21,'T1 新化之門站'],[29,'T2 湖濱旅館站'],[38,'T3 湖濱山城站'],[46,'T4 新化林場站'],[55,'單車或串聯運行'],[63,'原廠車型 Unicar-T'],[71,'24 小時全天候隨需發車'],[78,'P1、P2 加寬門架'],[86,'A、B 兩線各自往返'],[92,'期程與資金'],[111,'片尾']]
+};
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+for (const ol of document.querySelectorAll('.ch')) {
+  const v = document.getElementById(ol.dataset.v), list = CH[ol.dataset.v];
+  for (const [s, label] of list) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    const t = document.createElement('span'); t.className = 't'; t.textContent = fmt(s);
+    const n = document.createElement('span'); n.textContent = label;
+    b.append(t, n); li.append(b); ol.append(li);
+    b.addEventListener('click', () => { v.currentTime = s; v.play().catch(() => {}); });
+  }
+  const btns = [...ol.querySelectorAll('button')];
+  v.addEventListener('timeupdate', () => {
+    let k = 0; list.forEach(([s], i) => { if (v.currentTime >= s) k = i; });
+    btns.forEach((b, i) => b.classList.toggle('on', i === k));
+  });
+}
+for (const v of document.querySelectorAll('video')) v.addEventListener('play', () => {
+  for (const o of document.querySelectorAll('video')) if (o !== v) o.pause();
+});
+}
+</script>
+</body>
+</html>
