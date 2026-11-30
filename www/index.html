@@ -80,6 +80,18 @@ section{padding:96px 0}
 .ops-now .go{margin-left:auto;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 18px}
 .ops-now:hover .go{background:#fff;color:var(--ink)}
 @media (max-width:640px){.ops-now .go{margin-left:0}}
+.prog{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:34px 0}
+.prog li{position:relative;border-top:2px solid var(--line);padding:16px 14px 0 0}
+.prog li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--accent);box-sizing:border-box}
+.prog li.fut::before{background:#fff;border:2px solid var(--accent)}
+.prog li.now::before{background:#c48a2c;box-shadow:0 0 0 5px rgba(196,138,44,.22)}
+.prog li.done{border-top-color:var(--accent)}
+.prog b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1.1}
+.prog li.now b{color:#a8711b}
+.prog span{display:block;font-size:14px;line-height:1.55;margin-top:4px}
+.prog small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+@media (max-width:1100px){.prog{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.prog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .company{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .company dl{display:grid;grid-template-columns:7.5em 1fr;row-gap:12px;font-size:15.5px}
 .company dt{color:var(--muted)}
@@ -96,6 +108,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <ul>
       <li><a href="#about">關於我們</a></li>
       <li><a href="#hutoupi">虎頭埤纜車</a></li>
+      <li><a href="#progress">案件進度</a></li>
       <li><a href="#showcase">互動展示</a></li>
       <li><a href="#company">公司資訊</a></li>
     </ul>
@@ -148,6 +161,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </ul>
       <a class="btn dark" href="hutoupi/">進入虎頭埤纜車網站</a>
     </div>
+  </div>
+</section>
+
+<section id="progress">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Progress</div><h2>案件進度</h2></div>
+      <p>依促參法第 46 條民間自行規劃申請辦理，以下為臺南市政府及觀光旅遊局歷次來函與會議（民國年）。</p>
+    </div>
+    <ol class="prog">
+        <li class="done"><b>113.02.21</b><span>第一次政策公告：核定為合格申請人</span><small>南市觀技字第 1130268375B 號</small></li>
+        <li class="done"><b>113.06.03</b><span>第一次政策公告初審會議（副市長主持）</span><small>府觀技字第 1130672419 號</small></li>
+        <li class="done"><b>113.09.03</b><span>第二次政策公告（四站約 2 公里），公告至 113.12.01</span></li>
+        <li class="done"><b>113.12.25</b><span>公告期滿，審查為本案合格申請人</span><small>南市觀技字第 1132588490B 號</small></li>
+        <li class="done"><b>114.05.22</b><span>初審會議評定為優勝申請人（平均 77.5 分）</span><small>府觀技字第 1140680363 號</small></li>
+        <li class="done"><b>114.08.29</b><span>公聽會（觀光旅遊局局長主持）</span></li>
+        <li class="done"><b>114.12.10</b><span>可行性評估報告核定審查會議</span><small>府觀技字第 1141632049 號</small></li>
+        <li class="done"><b>115.08.11</b><span>協商會議（政府承諾及配合事項）</span><small>南市觀技字第 1151169058 號</small></li>
+        <li class="done"><b>115.08.14</b><span>提送可行性評估報告 11508 修正版</span></li>
+        <li class="now"><b>115.10.01</b><span>第二次書面審查，已提送修正報告，審查中</span><small>南市觀技字第 1151417737 號</small></li>
+        <li class="fut"><b>核定・甄審</b><span>可行性評估核定、公告徵求、甄審</span></li>
+        <li class="fut"><b>116</b><span>簽約</span></li>
+        <li class="fut"><b>117–121</b><span>興建 5 年</span></li>
+        <li class="fut"><b>122.01</b><span>全線開業，營運至 166 年</span></li>
+    </ol>
   </div>
 </section>
 
