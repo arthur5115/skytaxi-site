@@ -338,6 +338,54 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
 .gates{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .gates li{padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
 .st.s-update{background:#f6e0db;color:var(--bad)}
+.fcs{display:grid;grid-template-columns:1.35fr 1fr;gap:0;margin-top:16px;overflow:hidden}
+.fcs .fl{padding:18px 20px;border-left:6px solid var(--bad);background:#fffaf7}
+.fcs .fr{padding:14px 16px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.eb{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--bad)}.fr .eb{color:var(--muted)}
+.fcs h3{font:700 22px/1.35 var(--serif);margin:6px 0 8px;color:var(--ink)}
+.fm{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px;color:var(--muted)}
+.fm .fd{font-weight:700;color:var(--ink)}.fm .fd.hot{color:var(--bad)}
+.fa,.fx{font-size:13.5px;color:#3b4844;margin-top:8px}
+.fb{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn.pri{background:var(--forest);color:#fff;border-color:var(--forest)}
+.fn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:start;padding:7px 8px;border-radius:6px;border:1px solid transparent;font-size:13.5px}
+.fn b{font-weight:600}.fn small{grid-column:2;color:var(--muted);font-size:12px}
+.fn:hover{background:#f4f8f5;border-color:var(--rule)}.fn:focus-visible{outline:3px solid var(--cabin)}
+.fn.more{display:block;color:var(--lake);font-weight:600;margin-top:auto}
+.lm{margin-top:14px;padding:14px 16px}
+.lmh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.lmh h3{font-size:16px}.lmh .muted{font-size:12.5px}
+.lgx{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink)}.lgx i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-left:8px}
+.lgx i.lv-act,.mt.lv-act .mc i{background:#c4352b}.lgx i.lv-watch,.mt.lv-watch .mc i{background:#d68a00}.lgx i.lv-ok,.mt.lv-ok .mc i{background:#2f8a4f}
+.lmw{position:relative;aspect-ratio:2000/1040;background:#f6f9f6;border-radius:10px;overflow:hidden}
+.lmsvg{position:absolute;inset:0;width:100%;height:100%}
+.lmsvg .rt{stroke:var(--lake)}.lmsvg .rt.on{stroke:#174a52}
+.lmsvg .ld{stroke:#9fb3ac;stroke-width:3;stroke-dasharray:8 8}.lmsvg .ld.on{stroke:var(--ink);stroke-dasharray:none}
+.lmsvg .sp{font:600 26px var(--sans);fill:var(--muted);text-anchor:middle}
+.lmsvg .nd{cursor:pointer}.lmsvg .nd circle{fill:var(--forest);stroke:#fff;stroke-width:6}.lmsvg .nd.gt rect{fill:#fff;stroke:var(--forest);stroke-width:6}
+.lmsvg .nd text{font:700 24px var(--sans);fill:#fff;text-anchor:middle}.lmsvg .nd.gt text{fill:var(--forest);font-size:19px}
+.lmsvg .nd:hover circle,.lmsvg .nd.on circle{fill:#0d1f1a;stroke:var(--cabin)}.lmsvg .nd.on rect,.lmsvg .nd:hover rect{stroke:var(--cabin)}
+.lmsvg .nd:focus-visible{outline:none}.lmsvg .nd:focus-visible circle,.lmsvg .nd:focus-visible rect{stroke:var(--cabin);stroke-width:10}
+.lmsvg .na path{fill:var(--ink)}.lmsvg .na text,.lmsvg .sc text{font:600 22px var(--sans);fill:var(--muted);text-anchor:middle}
+.lmsvg .sc rect{fill:var(--ink)}.lmsvg .sc rect.w{fill:#fff;stroke:var(--ink);stroke-width:2}
+.lmtags .mt{position:absolute;transform:translate(-50%,-50%);width:210px}
+.mt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--c,#2f8a4f);border-radius:8px;padding:7px 10px 8px;box-shadow:0 3px 12px rgba(23,48,42,.12);font-size:12.5px;line-height:1.35;text-align:left}
+.mt.lv-act{--c:#c4352b}.mt.lv-watch{--c:#d68a00}.mt.lv-ok{--c:#2f8a4f}
+.mt .mh{display:flex;align-items:center;gap:6px}.mt .mh b{font-size:13.5px;color:var(--ink)}
+.mt .bd{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--c);color:#fff;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.mt small{color:var(--muted);font-size:11.5px}
+.mt .mc{display:flex;align-items:center;gap:5px;color:var(--ink);font-size:12px}.mt .mc i{width:8px;height:8px;border-radius:50%;flex:none}
+.mt:hover{box-shadow:0 0 0 2px var(--c),0 4px 14px rgba(23,48,42,.16)}.mt[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}.mt:focus-visible{outline:3px solid var(--cabin);outline-offset:2px}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.zones .mt{padding:10px 12px 11px}
+.mdet{margin-top:12px;padding:14px 16px;border:2px solid var(--ink)}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 18px;margin-top:6px}
+.mcols h4{font-size:12.5px;color:var(--muted);margin:10px 0 4px;letter-spacing:.04em}
+.mrow{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;width:100%;padding:6px 6px;border-radius:6px;font-size:13.5px;line-height:1.45}
+.mrow small{display:block;color:var(--muted);font-size:12px}.mrow .lv{display:inline-block;min-width:26px;text-align:center;color:#fff;font-weight:700;border-radius:4px;font-size:12.5px;padding:1px 4px}
+.mrow:hover{background:#f4f8f5}.mrow:focus-visible{outline:3px solid var(--cabin)}
+@media (max-width:1100px){.lmtags .mt{width:180px}}
+@media (max-width:1000px){.fcs{grid-template-columns:1fr}.fcs .fr{border-left:0;border-top:1px solid var(--rule)}.lmw{aspect-ratio:auto}.lmsvg{position:static;display:block;height:auto;aspect-ratio:2000/1040}.lmsvg .ld{display:none}.lmtags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.lmtags .mt{position:static;transform:none;width:auto}.zones{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.lmtags,.zones{grid-template-columns:1fr}.fcs h3{font-size:19px}}
 @media (max-width:1000px){.wpg,.gates{grid-template-columns:1fr 1fr}}
 @media print{body.pr main>section:not(#report),body.pr .hero,body.pr nav.sec,body.pr footer,body.pr #rtools2{display:none!important}}
 @media (max-width:1000px){.mlist{grid-template-columns:1fr}.rgrid{grid-template-columns:1fr}}
@@ -360,7 +408,7 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
   <li><a href="#todos">待辦與追蹤</a></li><li><a href="#meetings">會議與來函</a></li><li><a href="#raci">責任分工</a></li><li><a href="#org">聯合廠商與發包</a></li><li><a href="#decisions">決策紀錄</a></li><li><a href="#risks">風險登錄</a></li><li><a href="#news">外部動態</a></li>
 </ul></div></nav>
 <main class="wrap">
-<section id="overview" aria-labelledby="h-ov"><h2 id="h-ov">總覽 <small id="today"></small></h2><div class="kpis" id="kpis"></div></section>
+<section id="overview" aria-labelledby="h-ov"><h2 id="h-ov">總覽 <small id="today"></small></h2><div id="focus"></div><div class="card lm" id="linemap"></div><div class="zones" id="zones"></div><div id="mdet"></div><div class="kpis" id="kpis"></div></section>
 
 <section id="process" aria-labelledby="h-pr"><h2 id="h-pr">案件辦理流程 <small>促參法第 46 條民間自行規劃申請　點選節點看說明與來源</small></h2>
   <div class="steps" id="steps" role="list"></div>
@@ -840,6 +888,96 @@ function go(a){var p=a.split(':');
   if(p[0]==='check'){ck.f=p[1]; setChips('#cktools',p[1]); rCheck(); jump('#check'); flash('#cktbl tbody tr[data-n]'); return}
 }
 $('#kpis').addEventListener('click',function(e){var b=e.target.closest('[data-go]'); if(b) go(b.dataset.go)});
+/* ---------- 總覽：本週主行動＋全線地圖＋狀態掛牌 ---------- */
+(function(){
+var M=D.map; if(!M) return;
+var TD={},RK={},DC={},MT={},DE={}; D.todos.forEach(function(t){TD[t.id]=t}); D.risks.forEach(function(r){RK[r.id]=r}); D.docs.forEach(function(d){DC[d.name]=d}); D.meetings.forEach(function(m){MT[m.id]=m}); D.decisions.forEach(function(d){DE[d.id]=d});
+var NODE={}; M.nodes.forEach(function(n){NODE[n.id]=n});
+var G={}; Object.keys(M.tags).forEach(function(k){var g=M.tags[k]; g.id=k; if(NODE[k]){g.n=NODE[k].n; g.s=NODE[k].s} else {g.n='纜車系統（全線）'; g.s='U4-431-01｜全長 1,874.6 m'} G[k]=g}); M.zones.forEach(function(z){G[z.id]=z});
+function where(id){for(var k in G){if(G[k].todos.indexOf(id)>=0) return G[k]} return null}
+function openTodos(g){return g.todos.map(function(i){return TD[i]}).filter(function(t){return t&&t.st!=='done'})}
+function rv(r){return r.p*r.i}
+function lvl(g){var t=openTodos(g); if(t.some(function(x){return x.pri==='高'||x.st==='block'||isOver(x)})) return 'act'; if(t.length||g.risks.some(function(i){return rv(RK[i])>=12})||g.docs.some(function(n){return DC[n]&&DC[n].st!=='final'})) return 'watch'; return 'ok'}
+function cnt(g){var t=openTodos(g).length, r=g.risks.length, d=g.docs.filter(function(n){return DC[n]&&DC[n].st!=='final'}).length, a=[];
+  if(t) a.push('待辦 '+t); if(r) a.push('風險 '+r); if(d) a.push('文件 '+d); return a.length?a.join('・'):'目前無待辦'}
+var LV={act:'需處理',watch:'追蹤中',ok:'正常'};
+var msel=null;
+/* 本週主行動 */
+var PR={'高':0,'中':1,'低':2};
+var rank=D.todos.filter(function(t){return t.st!=='done'}).sort(function(a,b){
+  if(M.focus){if(a.id===M.focus) return -1; if(b.id===M.focus) return 1}
+  var oa=isOver(a)?0:1, ob=isOver(b)?0:1; if(oa!==ob) return oa-ob;
+  if(PR[a.pri]!==PR[b.pri]) return PR[a.pri]-PR[b.pri];
+  var da=a.due?pd(a.due):null, db=b.due?pd(b.due):null; if(da&&db&&+da!==+db) return da-db; if(da&&!db) return -1; if(db&&!da) return 1;
+  return (a.st==='doing'?0:1)-(b.st==='doing'?0:1)});
+var mon=new Date(TODAY); mon.setDate(mon.getDate()-((mon.getDay()+6)%7)); var sun=new Date(mon); sun.setDate(sun.getDate()+6);
+var WK=['日','一','二','三','四','五','六'];
+function md(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'}
+function dueTxt(t){if(!t.due) return '未訂期限'; var n=days(t.due); return n<0?'逾期 '+(-n)+' 天':n===0?'今天到期':'剩 '+n+' 天'}
+function rFocus(){var f=rank[0]; if(!f){$('#focus').innerHTML=''; return}
+  var g=where(f.id), rr=g?g.risks.map(function(i){return RK[i]}).sort(function(a,b){return rv(b)-rv(a)})[0]:null;
+  var h='<div class="card fcs"><div class="fl"><span class="eb">本週主行動｜'+md(mon)+'–'+md(sun)+'</span><h3>'+esc(f.t)+'</h3>'
+   +'<div class="fm"><span class="st s-'+f.st+'">'+TS[f.st]+'</span><span class="fd'+(f.due&&days(f.due)<=0?' hot':'')+'">'+dueTxt(f)+(f.due?'｜'+esc(f.due):'')+'</span><span>負責：'+esc(f.own)+'</span><span>'+f.id+'</span></div>'
+   +(f.acc?'<p class="fa">完成條件：'+esc(f.acc)+'</p>':'')
+   +(g||rr?'<p class="fx">'+(g?'位置：<b>'+esc(g.n)+'</b>':'')+(rr?'　關聯風險：'+rr.id+' '+esc(rr.t)+'（'+rv(rr)+' 分）':'')+'</p>':'')
+   +'<div class="fb"><button class="btn pri" data-fgo="todo:'+f.id+'">到待辦處理</button>'+(g?'<button class="btn" data-fgo="loc:'+g.id+'">在地圖上看</button>':'')+'</div></div>';
+  h+='<div class="fr"><span class="eb">接著處理</span>'+rank.slice(1,4).map(function(t){var w=where(t.id);
+    return '<button class="fn" data-fgo="todo:'+t.id+'"><span class="st s-'+t.st+'">'+TS[t.st]+'</span><b>'+esc(t.t)+'</b><small>'+t.id+'｜'+esc(t.own)+'｜'+dueTxt(t)+(w?'｜'+esc(w.n):'')+'</small></button>'}).join('')+'<button class="fn more" data-fgo="todos">看全部 '+rank.length+' 項未結待辦 →</button></div></div>';
+  $('#focus').innerHTML=h}
+/* 全線地圖 */
+var la0=23.0293, lo0=120.3443, kx=Math.cos(la0*Math.PI/180)*111320, ky=110574;
+function xy(n){return [(n.lon-lo0)*kx, -(n.lat-la0)*ky]}
+var X0=-1000,Y0=-540,W=2000,H=1040;
+function pc(p){return [((p[0]-X0)/W*100).toFixed(2), ((p[1]-Y0)/H*100).toFixed(2)]}
+var TP={T1:[-790,400],P1:[-420,335],T2:[-45,250],T3:[165,-440],P2:[470,275],T4:[790,-250],LINE:[-480,-330]};
+function rMap(){
+  var P=M.nodes.map(xy), s='<svg class="lmsvg" viewBox="'+X0+' '+Y0+' '+W+' '+H+'" role="img" aria-label="纜車全線平面示意：T1 新化之門站至 T4 新化林場站，全長 1,874.6 公尺，門架 P1、P2">';
+  s+='<defs><pattern id="lmg" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#e3ebe6" stroke-width="2"/></pattern></defs><rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+H+'" fill="url(#lmg)"/>';
+  var mid=[(P[1][0]+P[2][0])/2,(P[1][1]+P[2][1])/2];
+  Object.keys(TP).forEach(function(k){var a=k==='LINE'?mid:P[M.nodes.indexOf(NODE[k])], b=TP[k]; s+='<line class="ld'+(msel===k?' on':'')+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'});
+  s+='<polyline points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>';
+  s+='<polyline class="rt'+(msel==='LINE'?' on':'')+'" points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke-width="10" stroke-linejoin="round"/>';
+  for(var i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],L=(M.spans?M.spans[i]:M.nodes[i+1].ch-M.nodes[i].ch).toFixed(1),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l,ang=Math.atan2(dy,dx)*180/Math.PI; if(ang>90) ang-=180; if(ang<-90) ang+=180;
+    var cx=(a[0]+b[0])/2+nx*-34, cy=(a[1]+b[1])/2+ny*-34; s+='<text class="sp" x="'+cx+'" y="'+cy+'" transform="rotate('+ang.toFixed(1)+' '+cx+' '+cy+')">'+L+' m</text>'}
+  M.nodes.forEach(function(n,k){var p=P[k];
+    s+=n.type==='st'?'<g class="nd'+(msel===n.id?' on':'')+'" data-m="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.n)+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="30"/><text x="'+p[0]+'" y="'+(p[1]+10)+'">'+n.id+'</text></g>'
+      :'<g class="nd gt'+(msel===n.id?' on':'')+'" data-m="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.n)+'"><rect x="'+(p[0]-18)+'" y="'+(p[1]-18)+'" width="36" height="36" rx="4"/><text x="'+p[0]+'" y="'+(p[1]+8)+'">'+n.id+'</text></g>'});
+  s+='<g class="na" transform="translate(930,-470)"><path d="M0 -38 L16 12 L0 2 L-16 12Z"/><text y="40">N</text></g>';
+  s+='<g class="sc" transform="translate(-960,-480)"><rect width="100" height="12"/><rect x="100" width="100" height="12" class="w"/><text y="40">0</text><text x="100" y="40">100</text><text x="200" y="40">200 m</text></g>';
+  s+='</svg>';
+  var t='<div class="lmtags">'+Object.keys(TP).map(function(k){var g=G[k],q=pc(TP[k]),v=lvl(g),o=openTodos(g).length;
+    return '<button class="mt lv-'+v+'" style="left:'+q[0]+'%;top:'+q[1]+'%" data-m="'+k+'" aria-pressed="'+(msel===k)+'"><span class="mh"><b>'+esc(g.n)+'</b><span class="bd">'+(o?o:'✓')+'</span></span><small>'+esc(g.s)+'</small><span class="mc"><i></i>'+LV[v]+'｜'+cnt(g)+'</span></button>'}).join('')+'</div>';
+  $('#linemap').innerHTML='<div class="lmh"><h3>全線地圖與狀態掛牌</h3><span class="muted">掛牌數字為未結待辦；點站、門架或掛牌看該處待辦、風險與連動文件</span><span class="sp"></span><span class="lgx"><i class="lv-act"></i>需處理<i class="lv-watch"></i>追蹤中<i class="lv-ok"></i>正常</span></div><div class="lmw">'+s+t+'</div>';
+  $('#zones').innerHTML=M.zones.map(function(z){var v=lvl(z),o=openTodos(z).length;
+    return '<button class="card mt zn lv-'+v+'" data-m="'+z.id+'" aria-pressed="'+(msel===z.id)+'"><span class="mh"><b>'+esc(z.n)+'</b><span class="bd">'+(o?o:'✓')+'</span></span><small>'+esc(z.s)+'</small><span class="mc"><i></i>'+LV[v]+'｜'+cnt(z)+'</span></button>'}).join('');
+  rDet()}
+function rDet(){var g=msel&&G[msel]; if(!g){$('#mdet').innerHTML=''; return}
+  var T=g.todos.map(function(i){return TD[i]}).filter(Boolean).sort(function(a,b){return (a.st==='done')-(b.st==='done')}), R=g.risks.map(function(i){return RK[i]}).sort(function(a,b){return rv(b)-rv(a)}), Dd=g.docs.map(function(n){return DC[n]}).filter(Boolean), Mt=g.meet.map(function(i){return MT[i]}).filter(Boolean), De=g.dec.map(function(i){return DE[i]}).filter(Boolean);
+  var h='<div class="card mdet"><div class="selh"><b>'+esc(g.n)+'</b><span class="muted">'+esc(g.s)+'</span><span class="sp"></span><button class="btn" data-m="'+g.id+'">收合</button></div>';
+  if(!T.length&&!R.length&&!Dd.length&&!Mt.length&&!De.length) h+='<p class="muted" style="margin-top:8px">此處目前沒有待辦、風險或連動中的文件。</p>';
+  h+='<div class="mcols">';
+  if(T.length) h+='<div><h4>待辦</h4>'+T.map(function(t){return '<button class="mrow" data-fgo="todo:'+t.id+'"><span class="st s-'+t.st+'">'+TS[t.st]+'</span><span><b>'+t.id+'</b> '+esc(t.t)+'<small>'+esc(t.own)+(t.due?'｜'+esc(t.due):'')+(t.st!=='done'?'｜'+dueTxt(t):'')+'</small></span></button>'}).join('')+'</div>';
+  if(R.length) h+='<div><h4>風險</h4>'+R.map(function(r){return '<button class="mrow" data-fgo="risk:'+r.id+'"><span class="lv" style="background:'+rc(rv(r))+'">'+rv(r)+'</span><span><b>'+r.id+'</b> '+esc(r.t)+'<small>'+esc(r.m)+'</small></span></button>'}).join('')+'</div>';
+  if(Dd.length||Mt.length||De.length){h+='<div>';
+    if(Dd.length) h+='<h4>文件</h4>'+Dd.map(function(d){return '<button class="mrow" data-fgo="doc:'+d.st+'"><span class="st s-'+d.st+'">'+(DS[d.st]||d.st)+'</span><span><b>'+esc(d.name)+'</b> '+esc(d.ver)+'<small>'+esc(d.note||'')+'</small></span></button>'}).join('');
+    if(Mt.length) h+='<h4>會議與來函</h4>'+Mt.map(function(m){return '<button class="mrow" data-fgo="meet:'+m.id+'"><span class="st s-'+(m.st==='held'?'done':'todo')+'">'+(m.st==='held'?'已辦':'預定')+'</span><span><b>'+esc(m.t)+'</b><small>'+esc(m.dt||m.d)+'｜'+esc(m.org)+'</small></span></button>'}).join('');
+    if(De.length) h+='<h4>決策</h4>'+De.map(function(d){return '<button class="mrow" data-fgo="dec"><span class="st s-done">已決</span><span><b>'+esc(d.t)+'</b><small>'+esc(d.id)+'｜'+esc(d.d)+'</small></span></button>'}).join('');
+    h+='</div>'}
+  h+='</div></div>'; $('#mdet').innerHTML=h}
+function sel(k,scroll){msel=msel===k?null:k; var y=window.scrollY; rMap(); if(!scroll) window.scrollTo(0,y); var n=document.querySelector('.lmtags [data-m="'+k+'"],#zones [data-m="'+k+'"]'); if(n) n.focus({preventScroll:!scroll}); if(scroll&&msel){var d=document.getElementById('mdet'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function fgo(a){var p=a.split(':');
+  if(p[0]==='todo') return showTodo(p[1]);
+  if(p[0]==='todos'){go('todos:open'); return}
+  if(p[0]==='risk'){rs.f='all'; setChips('#rtools','all'); rsel=p[1]; rRisk(); jump('#risks'); flash('#rtbl tr[data-r="'+p[1]+'"]'); return}
+  if(p[0]==='doc'){go('docs:'+p[1]); return}
+  if(p[0]==='meet') return showMeeting(p[1]);
+  if(p[0]==='dec'){jump('#decisions'); return}
+  if(p[0]==='loc'){msel=null; sel(p[1],false); document.getElementById('linemap').scrollIntoView({behavior:'smooth',block:'start'})}}
+$('#overview').addEventListener('click',function(e){var f=e.target.closest('[data-fgo]'); if(f){fgo(f.dataset.fgo); return} var m=e.target.closest('[data-m]'); if(m) sel(m.dataset.m,true)});
+$('#overview').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest('g[data-m]')){e.preventDefault(); sel(e.target.closest('g[data-m]').dataset.m,true)}});
+rFocus(); rMap();
+})();
+
 
 /* ---------- 區段導覽高亮 ---------- */
 var links=[].slice.call(document.querySelectorAll('nav.sec a'));
