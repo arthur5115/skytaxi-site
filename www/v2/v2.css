@@ -145,7 +145,7 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,32,27,.12
 .ride{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .ride>div{border-top:2px solid var(--forest);padding-top:14px}
 .ride .v{font-size:34px;font-weight:700}.ride .k{font-size:15px;color:var(--sub)}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:40px}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:40px}
 .tl li{padding:16px 14px 0 0;position:relative;border-top:2px solid rgba(255,255,255,.35)}
 .tl .no{display:block;font-size:12px;opacity:.6;margin-top:4px}
 .tl li:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;box-sizing:border-box}
