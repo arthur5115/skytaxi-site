@@ -1587,7 +1587,7 @@ function lifeView(){
   s+='</svg>';
   var det='';
   if(ps.l1){var r=S.L1.filter(function(z){return z.id===ps.l1})[0]; det='<div class="psdet"><b>'+esc(r.id)+'　'+esc(r.n)+'</b><span>'+esc(r.w)+'｜'+span(r.s,r.e)+'｜'+esc(r.d)+'｜主責 '+esc(r.own)+'｜關卡 '+esc(r.g)+'｜要徑 '+esc(r.c)+'</span></div>'}
-  var h='<div class="card vz">'+head('MASTER SCHEDULE','IMS 主時程與階段門',keys([['要徑',CO.act],['近要徑',CO.watch],['一般',CO.info],['里程碑','#d9a441']]),'D 日＝契約生效日（民國 117 年 1 月 1 日），D+60＝民國 122 年 1 月正式營運；點橫條看說明')+s+det+'</div>';
+  var h='<div class="card vz">'+head('MASTER SCHEDULE','IMS 主時程與階段門',keys([['要徑',CO.act],['近要徑',CO.watch],['一般',CO.info],['里程碑','#d9a441']]),'D 日＝契約生效日（民國 117 年 1 月 1 日），興建 5 年，D+60＝民國 122 年 1 月全線開業；點橫條看說明')+s+det+'</div>';
   // 管制包
   var GS=['治理','時程與 WBS','簽約至開工','施工與整合','驗收與移交','營運與返還'];
   h+='<div class="card vz" style="margin-top:14px">'+head('CONTROL PACKAGES','整合管制包地圖',keys(GS.map(function(g){return [g,GC[g]]})),'依生命週期分組；色條為管制時窗（D−15 至 D+60，營運期另計）。點卡片看檔案與下載')+'<div class="pkg">';
