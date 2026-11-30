@@ -416,6 +416,48 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
 .cwsi b{font-variant-numeric:tabular-nums;color:var(--lake)}.cwsi small{grid-column:2;color:var(--muted);font-size:12px}
 #cw .mdet{margin-top:12px}
 @media print{.cwb span{font-size:8pt}}
+/* 30 產業總覽與組織關係圖（互動版） */
+.pchart{padding:16px 18px 12px}
+.pchd{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-bottom:2px solid var(--forest);padding-bottom:8px}
+.pct{font:900 24px/1.2 var(--sans);color:var(--forest)}.pcs{font-size:13.5px;color:var(--ink);margin-top:2px}
+.pcr{text-align:right;font-size:12.5px;color:var(--muted)}.pcr b{display:block;font-size:14.5px;color:var(--forest)}
+.pclg{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 8px;font-size:12.5px}
+.pcthick{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}.pcthick::before{content:"";width:16px;height:12px;border:3px solid var(--ink);border-radius:3px}
+.pcl{position:relative;background:#f3f6f9;border:1px solid #dde4ea;border-radius:8px;padding:6px 10px 10px 16px;margin-top:8px}
+.pcl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--forest);border-radius:8px 0 0 8px}
+.pclh{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;border-radius:5px;padding:2px 4px;margin:0 -4px 6px}
+.pclh b{font-size:15px;color:var(--forest)}.pclh span{font-size:14px;font-weight:700;color:var(--forest);margin-left:14px}
+.pclh small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.pclh:hover,.pclh.on{background:#e6eef0}.pclh.on{box-shadow:var(--sel)}.pclh:focus-visible{outline:3px solid var(--cabin)}
+.pcg{display:grid;gap:8px}
+.pcsub{display:flex;gap:8px}.pcbox{background:#fff;border:1px solid #dde4ea;border-radius:7px;padding:5px 6px 6px;min-width:0}
+.pcbh{all:unset;cursor:pointer;display:block;font-size:12.5px;font-weight:700;color:var(--forest);padding:1px 4px;margin-bottom:4px;border-radius:4px}
+.pcbh:hover,.pcbh.on{background:#e6eef0}.pcbh.on{box-shadow:var(--sel)}
+.pc{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;min-height:62px;padding:7px 9px;border:1.5px solid var(--c);border-radius:7px;background:color-mix(in srgb,var(--c) 11%,#fff);transition:opacity .15s,box-shadow .15s}
+.pc.thick{border-width:3px;padding:5.5px 7.5px}
+.pc .pch{display:flex;align-items:baseline;gap:6px}.pc .pch b{font-size:14px;color:color-mix(in srgb,var(--c) 70%,#000)}
+.pc .pch small{margin-left:auto;font-size:11px;color:var(--muted);text-align:right}
+.pc .pcn{font-size:13.5px;line-height:1.35;color:var(--ink)}
+.pc:hover,.pc.hl{box-shadow:0 0 0 2px var(--c),0 3px 10px rgba(23,48,42,.15)}.pc.on{box-shadow:0 0 0 3px var(--ink)}.pc.dim{opacity:.25}
+.pc:focus-visible{outline:3px solid var(--cabin);outline-offset:2px}
+.pcwp{display:grid;grid-template-columns:70px repeat(8,minmax(0,1fr));gap:6px;align-items:stretch;background:var(--forest);border-radius:8px;padding:8px;margin-top:10px}
+.pcwp>b{color:#fff;font-size:14px;line-height:1.3;align-self:center;padding-left:6px}
+.pcw{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:5px 8px;color:#fff;font-size:12.5px;line-height:1.35}
+.pcw b{color:#9fc4ff;font-size:12.5px}.pcw small{color:#b9c8d4;font-size:11px}
+.pcw:hover,.pcw.hl{background:rgba(255,255,255,.2)}.pcw.on{box-shadow:0 0 0 2px var(--cabin)}.pcw:focus-visible{outline:3px solid var(--cabin)}
+.pcft{display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.pcdrw{position:fixed;right:18px;top:70px;width:400px;max-height:calc(100vh - 90px);overflow:auto;z-index:40;padding:16px 18px;box-shadow:0 12px 40px rgba(23,48,42,.25);border:1px solid var(--rule)}
+.pcdrw[hidden]{display:none}
+.drx{all:unset;cursor:pointer;position:absolute;right:10px;top:6px;font-size:24px;line-height:1;color:var(--muted);padding:4px 8px}.drx:hover{color:var(--ink)}
+.drh{border-left:5px solid var(--c,var(--forest));padding-left:10px;margin-bottom:10px}
+.drid{font-size:12.5px;font-weight:700;color:var(--muted)}.drh h3{font-size:17px;line-height:1.35;margin:2px 24px 6px 0}
+.drm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.drs{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin-bottom:6px}.drs .lab{color:var(--muted);white-space:nowrap}
+.drph{display:inline-flex;gap:2px;flex-wrap:wrap}.drph i{font-style:normal;font-size:10.5px;padding:0 4px;border-radius:3px;background:#eef2ef;color:#9aa7a2}.drph i.on{background:var(--lake);color:#fff}
+.pcdrw h4{font-size:12.5px;color:var(--muted);margin:10px 0 2px;letter-spacing:.04em}.pcdrw p{font-size:13.5px;line-height:1.6}
+.pcdrw .btn{margin-top:12px}.drl{display:grid;gap:2px}.drl .prc{margin-top:4px}
+@media (max-width:1000px){.pcdrw{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:60vh}.pcg{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pcsub{flex-direction:column}.pcwp{grid-template-columns:repeat(4,1fr)}.pcwp>b{grid-column:1/-1}}
+@media print{.pcdrw{display:none!important}.pc{min-height:0}}
 /* ================= 設計系統（大螢幕優先＋A3 列印）=================
    色彩：品牌（森林綠、湖色）／狀態（保留給狀態，一律附文字）／分類（僅發包歸屬 6 類，取自已驗證色盤）
    互動：膠囊鈕＝篩選；卡片、列、掛牌＝原地展開（選取＝外框加深）；「→」＝跳到其他區段 */
@@ -569,7 +611,7 @@ button.oc-n[aria-pressed=true]{background:#fdeef3}
 <section id="org" aria-labelledby="h-og"><h2 id="h-og">聯合廠商與發包 <small id="orgsum"></small></h2>
   <p class="lead">依 PMO 任務編組文件（2026-07～08）整理；路線長度、車型、地層與用語已依現行定案更新。</p>
   <div class="tools"><div class="seg" role="group" aria-label="檢視" id="orgseg"><button data-t="viz" aria-pressed="true">圖表總覽</button><button data-t="ind" aria-pressed="false">產業與任務編組</button><button data-t="phase" aria-pressed="false">參與階段</button><button data-t="pk" aria-pressed="false">採購包與關卡</button></div><span class="sp"></span><button class="btn" data-csv="org">匯出產業 CSV</button><button class="btn" data-csv="pk">匯出採購包 CSV</button></div>
-  <div id="orgbody"></div><div class="vtip" id="vtip" role="tooltip"></div>
+  <div id="orgbody"></div><aside class="pcdrw card" id="pcdrw" hidden aria-live="polite"></aside><div class="vtip" id="vtip" role="tooltip"></div>
 </section>
 
 <section id="cw" aria-labelledby="h-cw"><h2 id="h-cw">纜車興建管控 <small id="cwsum"></small></h2>
@@ -875,14 +917,60 @@ var PC={'獨立發包':'#257de0','納入 EPC':'#f47230','混合':'#00b894','專�
 var os={tab:'viz',tg:'all',pr:'all',open:null,sel:null,pks:null,gs:null};
 var nP={}; O.ind.forEach(function(i){nP[i.proc]=(nP[i.proc]||0)+1});
 $('#orgsum').textContent=O.ind.length+' 類產業｜'+Object.keys(O.tg).length+' 個任務組｜'+O.wp.length+' 個工程包（WP0–WP8）｜'+O.pk.length+' 個採購包';
-$('#orgseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; os.tab=b.dataset.t; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); rOrg()});
+$('#orgseg').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; drw=null; rDrawer(); os.tab=b.dataset.t; [].forEach.call(this.children,function(c){c.setAttribute('aria-pressed',c===b)}); rOrg()});
 function tgChip(id){return '<span class="tgc" style="--c:'+TGC[id]+'">'+id+'</span>'}
 function prChip(p){return '<span class="prc" style="--c:'+PC[p]+'">'+esc(p)+'</span>'}
 var TGK=Object.keys(O.tg), PK=Object.keys(PC);
+var CC={I07:'獨立發包',I10:'獨立發包',I08:'納入 EPC',I15:'納入 EPC'};
+function cc(i){return CC[i.id]||i.proc}
+var CK=['納入 EPC','獨立發包','專業分包','第三方獨立驗證','業主保留'];
+var CTAG={I05:'使用許可',I07:'岩盤地質',I09:'文資 1118HHB',I23:'使照關鍵',I24:'職安高風險',I27:'可用率 99.3%',I28:'旅客服務'};
+var CNAME={I12:'預力弦線纜車系統原廠／系統整合'};
+var THICK=['I05','I09','I12','I22','I25','I26','I30'];
+var LAY=[
+ {n:'第一層',t:'業主與治理層',tg:['TG01'],wp:'WP0 專案發起與治理',s:'特許公司 SPV 為對政府之單一權責窗口，投資、法務、財務、融資四項不進 EPC',ids:['I01','I02','I03','I04']},
+ {n:'第二層',t:'開發、土地與許可層',tg:['TG02'],wp:'WP7 景觀、水保與環境工程',s:'開工前置法定要件，設計端全數獨立發包；I05 依現行分區辦理使用許可',ids:['I05','I06','I07','I08','I09','I10','I11']},
+ {n:'第三層',t:'技術權責與設計層',tg:['TG03','TG04','TG05'],wp:'WP2／WP3／WP4／WP5／WP6',s:'纜車系統原廠為單一來源供應，設計端一律以介面控制文件(ICD)切分權責',sub:[['TG03',['I12','I13','I19']],['TG04',['I14','I15','I16']],['TG05',['I17','I18']]]},
+ {n:'第四層',t:'施工、製造與品質層',tg:['TG06'],wp:'WP1／WP2／WP3／WP5',s:'I20 為 EPC 主體，I21～I24 為其下專業分包；I25 檢測必須維持第三方獨立',ids:['I20','I21','I22','I23','I24','I25']},
+ {n:'第五層',t:'驗證、商轉與營運層',tg:['TG07','TG08'],wp:'WP0／WP8',s:'I26 獨立安全評估為商轉許可前提；TG08 之非票務營收達成率直接決定 Equity IRR',ids:['I26','I27','I28','I29','I30']}];
+var WPB=[['WP1','土建與基礎',['I07','I21','I24']],['WP2','鋼構與弦線',['I15','I22','I25']],['WP3','站體與裝修',['I14','I23']],['WP4','纜車系統',['I12','I13','I19']],['WP5','機電消防',['I16','I23']],['WP6','通訊控制資安',['I17','I18']],['WP7','水保與環境',['I05','I06','I07','I08','I09','I10','I11'],'I05–I11'],['WP8','營運與商業',['I27','I28','I29','I30'],'I27–I30']];
+var IND={}; O.ind.forEach(function(i){IND[i.id]=i});
+var TGSHORT={TG03:'系統工程組',TG04:'站體土建設計組',TG05:'數位控制整合組'};
+function card(id,ids){var i=IND[id], c=PC[cc(i)], tag=CTAG[id]!==undefined?CTAG[id]:i.tag;
+  return '<button class="pc'+(THICK.indexOf(id)>=0?' thick':'')+(ids&&ids.indexOf(id)<0?' dim':'')+(drw==='i:'+id?' on':'')+'" style="--c:'+c+'" data-dr="i:'+id+'" data-wpk="'+WPB.filter(function(w){return w[2].indexOf(id)>=0}).map(function(w){return w[0]}).join(' ')+'"><span class="pch"><b>'+id+'</b>'+(tag?'<small>'+esc(tag)+'</small>':'')+'</span><span class="pcn">'+esc(CNAME[id]||i.n)+'</span></button>'}
+function rChart(ids){
+  var h='<div class="card pchart" id="oc">';
+  h+='<div class="pchd"><div><div class="pct">虎頭埤空中纜車 BOT 案</div><div class="pcs">30 產業總覽與組織關係圖　｜　八大任務組 × 八大工程包 × 發包歸屬</div></div><div class="pcr"><b>雲天新能源科技股份有限公司</b><span>路線 1,874.6 m｜四站 T1–T4｜興建工程經費 NT$69.75 億｜許可期間 50 年</span></div></div>';
+  h+='<div class="pclg"><span class="muted">發包歸屬：</span>'+CK.map(function(k){var n=O.ind.filter(function(i){return cc(i)===k}).length; return '<button class="lg pclgb"'+sb('cc|'+k)+'><i style="--c:'+PC[k]+'"></i>'+esc(k)+' '+n+'</button>'}).join('')+'<span class="sp"></span><span class="pcthick">粗框＝時程要徑或高風險項目</span><span class="muted">點任一方塊看內容</span></div>';
+  LAY.forEach(function(L,li){
+    h+='<div class="pcl"><button class="pclh'+(drw==='l:'+li?' on':'')+'" data-dr="l:'+li+'"><b>'+L.n+'　'+L.t+'</b><span>'+L.tg.map(function(t){return t+' '+esc(L.sub?TGSHORT[t]:O.tg[t])}).join('　／　')+'</span><small>'+esc(L.wp)+'　｜　'+esc(L.s)+'</small></button>';
+    if(L.sub) h+='<div class="pcsub">'+L.sub.map(function(sb_){return '<div class="pcbox" style="flex:'+sb_[1].length+'"><button class="pcbh'+(drw==='t:'+sb_[0]?' on':'')+'" data-dr="t:'+sb_[0]+'">'+sb_[0]+' '+esc(O.tg[sb_[0]])+'</button><div class="pcg" style="grid-template-columns:repeat('+sb_[1].length+',minmax(0,1fr))">'+sb_[1].map(function(id){return card(id,ids)}).join('')+'</div></div>'}).join('')+'</div>';
+    else h+='<div class="pcg" style="grid-template-columns:repeat('+L.ids.length+',minmax(0,1fr))">'+L.ids.map(function(id){return card(id,ids)}).join('')+'</div>';
+    h+='</div>'});
+  h+='<div class="pcwp"><b>八大<br>工程包</b>'+WPB.map(function(w){return '<button class="pcw'+(drw==='w:'+w[0]?' on':'')+'" data-dr="w:'+w[0]+'" data-wp="'+w[0]+'"><b>'+w[0]+'</b><span>'+w[1]+'</span><small>'+(w[3]||w[2].join(' '))+'</small></button>'}).join('')+'</div>';
+  h+='<div class="pcft"><span>註：同一產業可橫跨兩個工程包（如 I15 涉 WP1／WP2、I23 涉 WP3／WP5），圖中以主歸屬標示。第三方獨立驗證（I25、I26）不得納入 EPC，須由業主直接發包並確認與設計、施工單位無利害關係。</span><span>版本 V1.2（16:9）　115.11</span></div>';
+  return h+'</div>'}
+var drw=null;
+function drItem(i){var k=cc(i), sg=O.stages;
+  return '<div class="drh" style="--c:'+PC[k]+'"><span class="drid">'+i.id+'</span><h3>'+esc(CNAME[i.id]||i.n)+'</h3><div class="drm"><span class="prc" style="--c:'+PC[k]+'">'+esc(k)+(i.proc!==k?'（'+esc(i.proc)+'）':'')+'</span>'+((CTAG[i.id]||i.tag)?'<span class="ktag">'+esc(CTAG[i.id]||i.tag)+'</span>':'')+(THICK.indexOf(i.id)>=0?'<span class="st s-over">時程要徑／高風險</span>':'')+'</div></div>'
+   +'<div class="drs"><span class="lab">任務組</span><span>'+i.tg+' '+esc(O.tg[i.tg])+'</span><span class="lab">工程包</span><span>'+esc(i.wp)+'</span><span class="lab">定位</span><span>'+esc(i.pos)+'｜'+esc(i.cls)+'</span><span class="lab">參與階段</span><span><span class="drph">'+i.ph.split('').map(function(v,k2){return '<i class="'+(v==='1'?'on':'')+'" title="'+sg[k2]+'">'+sg[k2].replace('營運','營')+'</i>'}).join('')+'</span></span></div>'
+   +[['本案角色',i.role],['核心任務',i.task],['主要交付',i.out],['主責單位',i.own],['協作',i.co],['審查把關',i.rev],['發包方式',i.how]].map(function(r){return '<h4>'+r[0]+'</h4><p>'+esc(r[1])+'</p>'}).join('')
+   +'<button class="btn" data-go="'+i.id+'">在明細表中查看 →</button>'}
+function drList(ids){return '<div class="drl">'+ids.map(function(id){var i=IND[id]; return '<button class="mrow" data-dr="i:'+id+'"><span class="prc" style="--c:'+PC[cc(i)]+'"></span><span><b>'+id+'</b> '+esc(CNAME[id]||i.n)+'<small>'+esc(cc(i))+((CTAG[id]||i.tag)?'｜'+esc(CTAG[id]||i.tag):'')+'</small></span></button>'}).join('')+'</div>'}
+function rDrawer(){var d=$('#pcdrw'); if(!drw){d.hidden=true; d.innerHTML=''; return}
+  var p=drw.split(':'), h='<button class="drx" data-drx="1" aria-label="關閉">×</button>';
+  if(p[0]==='i') h+=drItem(IND[p[1]]);
+  if(p[0]==='l'){var L=LAY[+p[1]], m=L.ids||[].concat.apply([],L.sub.map(function(x){return x[1]}));
+    h+='<div class="drh"><span class="drid">'+L.n+'</span><h3>'+esc(L.t)+'</h3></div><div class="drs"><span class="lab">任務組</span><span>'+L.tg.map(function(t){return t+' '+esc(O.tg[t])}).join('<br>')+'</span><span class="lab">工程包</span><span>'+esc(L.wp)+'</span></div><h4>說明</h4><p>'+esc(L.s)+'</p><h4>所屬產業（'+m.length+'）</h4>'+drList(m)}
+  if(p[0]==='t'){var m2=O.ind.filter(function(i){return i.tg===p[1]}).map(function(i){return i.id});
+    h+='<div class="drh"><span class="drid">'+p[1]+'</span><h3>'+esc(O.tg[p[1]])+'</h3></div><h4>所屬產業（'+m2.length+'）</h4>'+drList(m2)}
+  if(p[0]==='w'){var w=WPB.filter(function(x){return x[0]===p[1]})[0], wd=O.wp.filter(function(x){return x.id===p[1]})[0];
+    h+='<div class="drh"><span class="drid">'+w[0]+'</span><h3>'+esc(wd?wd.n:w[1])+'</h3></div><h4>發包策略</h4><p>'+esc(wd?wd.s:'')+'</p><h4>主歸屬產業（'+w[2].length+'）</h4>'+drList(w[2])}
+  d.innerHTML=h; d.hidden=false}
 function selIds(k){if(!k) return null; var a=k.split('|');
-  return O.ind.filter(function(i){return a[0]==='proc'?i.proc===a[1]:a[0]==='tg'?i.tg===a[1]:a[0]==='tgp'?(i.tg===a[1]&&i.proc===a[2]):a[0]==='stage'?i.ph.charAt(+a[1])==='1':a[0]==='wp'?i.wp.indexOf(a[1])===0:true}).map(function(i){return i.id})}
+  return O.ind.filter(function(i){return a[0]==='proc'?i.proc===a[1]:a[0]==='tg'?i.tg===a[1]:a[0]==='tgp'?(i.tg===a[1]&&i.proc===a[2]):a[0]==='stage'?i.ph.charAt(+a[1])==='1':a[0]==='wp'?i.wp.indexOf(a[1])===0:a[0]==='cc'?cc(i)===a[1]:true}).map(function(i){return i.id})}
 var SN=['前置規劃','甄審議約','簽約設立','許可審查','融資到位','設計定案','施工興建','整測驗收','試營運','營運與移轉'];
-function selLabel(k){var a=k.split('|'); return a[0]==='proc'?'發包歸屬：'+a[1]:a[0]==='tg'?a[1]+' '+O.tg[a[1]]:a[0]==='tgp'?a[1]+' '+O.tg[a[1]]+'｜'+a[2]:a[0]==='stage'?O.stages[+a[1]]+' '+SN[+a[1]]+' 階段投入':a[0]==='wp'?a[1]+' '+(O.wp.filter(function(w){return w.id===a[1]})[0]||{}).n:''}
+function selLabel(k){var a=k.split('|'); return a[0]==='proc'?'發包歸屬：'+a[1]:a[0]==='tg'?a[1]+' '+O.tg[a[1]]:a[0]==='tgp'?a[1]+' '+O.tg[a[1]]+'｜'+a[2]:a[0]==='stage'?O.stages[+a[1]]+' '+SN[+a[1]]+' 階段投入':a[0]==='wp'?a[1]+' '+(O.wp.filter(function(w){return w.id===a[1]})[0]||{}).n:a[0]==='cc'?'發包歸屬（圖面）：'+a[1]:''}
 function isOn(k){return !os.sel||os.sel===k}
 function sb(k){return ' data-sel="'+esc(k)+'" role="button" aria-pressed="'+(os.sel===k)+'"'}
 function rViz(){
@@ -893,14 +981,8 @@ function rViz(){
   if(os.sel){h+='<div class="selh"><b>'+esc(selLabel(os.sel))+'</b><span class="muted">共 '+ids.length+' 類產業，點選看職責</span><span class="sp"></span><button class="btn" data-clear="1">清除選取</button></div><div class="selc">'+O.ind.filter(function(i){return ids.indexOf(i.id)>=0}).map(function(i){return '<button class="oc-i" style="--c:'+PC[i.proc]+'" data-go="'+i.id+'"><b>'+i.id+'</b><span>'+esc(i.n)+'</span><span class="k">'+esc(i.proc)+'｜'+esc(i.tg)+'</span></button>'}).join('')+'</div>'}
   else h+='<span class="muted">點選下方任一圖例、長條、色段、欄位或任務編組，即可篩出相關產業；再點一次取消。</span>';
   h+='</div>';
-  /* 組織關係圖 */
-  h+='<div class="card vz" id="oc"><h3>聯合廠商組織關係圖</h3><div class="sub">SPV 為對政府單一權責窗口；PMO 統籌 8 個任務編組、30 類產業。色條為發包歸屬。</div>';
-  h+='<div class="lgd" role="group" aria-label="篩選發包歸屬">'+PK.map(function(k){return '<button class="lg"'+sb('proc|'+k)+'><i style="--c:'+PC[k]+'"></i>'+esc(k)+'　'+(nP[k]||0)+'</button>'}).join('')+'</div>';
-  h+='<div class="oc-top"><div class="oc-n oc-g"><b>臺南市政府</b>主辦機關｜觀光旅遊局</div><div class="oc-n oc-s"><b>特許公司 SPV（雲天新能源發起）</b>董事會｜投資、技術安全、稽核風險</div><div class="oc-n oc-g"><b>融資銀行團</b>保險人｜信託</div></div>';
-  h+='<div class="oc-line"></div><div class="oc-mid"><div class="oc-n oc-p"><b>業主工程師</b>基準、進度、介面、文件、關卡</div><div class="oc-n oc-s"><b>PMO 專案管理辦公室</b>SPV 執行長／專案總監　單一整體履約責任</div><button class="oc-n oc-v"'+sb('proc|第三方獨立驗證')+'><b>獨立驗證</b>監造、設計審查、ISA／IV&amp;V（I25、I26）</button></div><div class="oc-line"></div>';
-  h+='<div class="oc-tg">'+TGK.map(function(tg){var m=O.ind.filter(function(i){return i.tg===tg});
-    return '<div class="oc-col'+(os.sel==='tg|'+tg?' on':'')+'"><button class="oc-h"'+sb('tg|'+tg)+'>'+tgChip(tg)+'<span>'+esc(O.tg[tg].replace(/組$/,''))+'</span><span class="n">'+m.length+'</span></button>'+m.map(function(i){
-      return '<button class="oc-i'+(ids&&ids.indexOf(i.id)<0?' dim':'')+'" style="--c:'+PC[i.proc]+'" data-go="'+i.id+'" data-tip="'+esc('<b>'+i.id+'　'+esc(i.n)+'</b>'+esc(i.proc)+'｜'+esc(i.pos)+'｜'+esc(i.wp)+(i.tag?'<br>關鍵：'+esc(i.tag):'')+'<br><i>點選看職責</i>')+'"><b>'+i.id+'</b><span>'+esc(i.n)+'</span>'+(i.tag?'<span class="k">'+esc(i.tag)+'</span>':'')+'</button>'}).join('')+'</div>'}).join('')+'</div></div>';
+  /* 30 產業總覽與組織關係圖（互動版，依 16:9 V1.2 圖面） */
+  h+=rChart(ids);
   /* 發包歸屬分布 */
   var mx=Math.max.apply(null,PK.map(function(k){return nP[k]||0}));
   var srt=PK.slice().sort(function(a,b){return (nP[b]||0)-(nP[a]||0)});
@@ -970,6 +1052,7 @@ function rOrg(){
   $('#orgbody').innerHTML=h;
 }
 $('#orgbody').addEventListener('click',function(e){
+  var dr=e.target.closest('[data-dr]'); if(dr){hideTip(); drw=drw===dr.dataset.dr?null:dr.dataset.dr; [].forEach.call(document.querySelectorAll('#orgbody [data-dr]'),function(x){x.classList.toggle('on',x.dataset.dr===drw)}); rDrawer(); return}
   function keep(sel){var y=window.scrollY; rOrg(); window.scrollTo(0,y); var n=sel&&document.querySelector('#orgbody '+sel); if(n) n.focus({preventScroll:true})}
   var sl=e.target.closest('[data-sel]'); if(sl){hideTip(); var k=sl.dataset.sel; os.sel=os.sel===k?null:k; keep('[data-sel="'+k.replace(/"/g,'\\"')+'"]'); return}
   if(e.target.closest('[data-clear]')){os.sel=null; keep(); return}
@@ -983,6 +1066,14 @@ $('#orgbody').addEventListener('click',function(e){
   var c=e.target.closest('.chip'); if(c){if(c.dataset.tg) os.tg=c.dataset.tg; if(c.dataset.pr) os.pr=c.dataset.pr; os.open=null; rOrg(); return}
   var r=e.target.closest('tr.orow'); if(r){os.open=os.open===r.dataset.id?null:r.dataset.id; rOrg()}});
 $('#orgbody').addEventListener('keydown',function(e){if(e.key!=='Enter') return; var r=e.target.closest('tr.orow'); if(r){os.open=os.open===r.dataset.id?null:r.dataset.id; rOrg(); var n=document.querySelector('tr.orow[data-id="'+r.dataset.id+'"]'); if(n) n.focus()}});
+$('#pcdrw').addEventListener('click',function(e){if(e.target.closest('[data-drx]')){drw=null; [].forEach.call(document.querySelectorAll('#orgbody [data-dr].on'),function(x){x.classList.remove('on')}); rDrawer(); return}
+  var dr=e.target.closest('[data-dr]'); if(dr){drw=dr.dataset.dr; [].forEach.call(document.querySelectorAll('#orgbody [data-dr]'),function(x){x.classList.toggle('on',x.dataset.dr===drw)}); rDrawer(); var n=document.querySelector('#orgbody [data-dr="'+drw+'"]'); if(n) n.scrollIntoView({block:'nearest'}); return}
+  var g=e.target.closest('[data-go]'); if(g){drw=null; rDrawer(); os.tab='ind'; os.tg='all'; os.pr='all'; os.open=g.dataset.go; [].forEach.call($('#orgseg').children,function(c){c.setAttribute('aria-pressed',c.dataset.t==='ind')}); rOrg(); var r=document.querySelector('tr.orow[data-id="'+g.dataset.go+'"]'); if(r){r.scrollIntoView({block:'center'}); r.focus({preventScroll:true})}}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drw){drw=null; rDrawer(); [].forEach.call(document.querySelectorAll('#orgbody [data-dr].on'),function(x){x.classList.remove('on')})}});
+$('#orgbody').addEventListener('mouseover',function(e){var c=e.target.closest('.pc'), w=e.target.closest('.pcw');
+  [].forEach.call(document.querySelectorAll('#orgbody .hl'),function(x){x.classList.remove('hl')});
+  if(c){(c.dataset.wpk||'').split(' ').forEach(function(k){if(k){var n=document.querySelector('#orgbody .pcw[data-wp="'+k+'"]'); if(n) n.classList.add('hl')}})}
+  if(w){var ws=WPB.filter(function(x){return x[0]===w.dataset.wp})[0]; if(ws) ws[2].forEach(function(id){var n=document.querySelector('#orgbody .pc[data-dr="i:'+id+'"]'); if(n) n.classList.add('hl')})}});
 var VT=$('#vtip');
 function showTip(el,x,y){VT.innerHTML=el.dataset.tip; VT.style.display='block'; var r=VT.getBoundingClientRect(); var L=Math.min(x+14,window.innerWidth-r.width-8), T=y+16; if(T+r.height>window.innerHeight-8) T=y-r.height-12; VT.style.left=Math.max(8,L)+'px'; VT.style.top=Math.max(8,T)+'px'}
 function hideTip(){VT.style.display='none'}
