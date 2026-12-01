@@ -114,6 +114,24 @@ section.dusk { background: linear-gradient(170deg, #0B1426 0%, #1B2B52 55%, #6B4
 .fragment { opacity: 0; transform: translateY(32px); transition: opacity 600ms ease, transform 600ms ease; }
 .fragment.visible { opacity: 1; transform: none; }
 
+/* ===== photo layer (v2：項目介紹版) ===== */
+.bleed { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.scrim-l { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(6,12,25,.9) 0%, rgba(6,12,25,.55) 42%, rgba(6,12,25,0) 72%); }
+.scrim-b { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(6,12,25,.92) 0%, rgba(6,12,25,.35) 34%, rgba(6,12,25,0) 55%); }
+.scrim-t { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(180deg, rgba(6,12,25,.82) 0%, rgba(6,12,25,.25) 40%, rgba(6,12,25,0) 60%); }
+@keyframes kb { from { transform: scale(1.14); } }
+.kb { animation: kb 9s cubic-bezier(.2,.6,.2,1) both; }
+.ph { border-radius: 20px; overflow: hidden; background: #13203A; }
+.ph-img { width: 100%; object-fit: cover; display: block; }
+.cap-h { font-size: 32px; font-weight: 700; line-height: 1.35; margin: 16px 0 4px; }
+.cap { font-size: 24px; line-height: 1.45; color: #B9C6D8; margin: 0; }
+.row3 { display: flex; gap: 32px; margin-top: 40px; }
+.row3 > div { flex: 1; }
+.row5 { display: flex; gap: 24px; margin-top: 40px; }
+.row5 > div { flex: 1; }
+.time { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: #F2A93B; margin: 16px 0 0; }
+.facts { width: 1664px; font-size: 26px; color: #0B1426; margin-top: 40px; }
+
 
 html,body{margin:0;height:100%;background:#03060d;overflow:hidden;-webkit-font-smoothing:antialiased}
 body.idle,body.idle *{cursor:none!important}
@@ -124,6 +142,10 @@ p,h1,h2,h3{margin:0}
 #deck>section.on{display:flex}
 aside{display:none!important}
 x-shape,x-icon{display:block}
+#deck table{border-collapse:collapse}
+#deck th,#deck td{text-align:left;padding:.42em .7em;border-bottom:1px solid #D8D1C2;vertical-align:top}
+#deck th{font-weight:700;border-bottom:2px solid #0B1426}
+#deck td:first-child{font-weight:700;white-space:nowrap}
 x-shape[kind=ellipse]{border-radius:50%}
 x-shape[kind=diamond]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
@@ -159,70 +181,24 @@ body.idle #hud{opacity:0;transform:translateY(12px);pointer-events:none}
 <main id="stage" aria-label="虎頭埤纜車｜雲上的新化">
 <div id="deck">
 <section id="cover" data-transition="fade">
-<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="夜空下層疊的山稜與湖面，兩條預力弦線橫越天際，兩部車廂沿 A、B 兩線往復">
-<defs>
-<linearGradient id="cvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060C19"/><stop offset="0.55" stop-color="#0E1D3A"/><stop offset="1" stop-color="#2B2840"/></linearGradient>
-<radialGradient id="cvhalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2A93B" stop-opacity="0.45"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
-<linearGradient id="cvlake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2B52"/><stop offset="1" stop-color="#0A1428"/></linearGradient>
-</defs>
-<rect width="1920" height="1080" fill="url(#cvsky)"/>
-<g fill="#F3EFE6">
-<circle cx="120" cy="80" r="1.2" opacity="0.7"/><circle cx="260" cy="180" r="0.9" opacity="0.6"/><circle cx="700" cy="90" r="1.3" opacity="0.7"/><circle cx="840" cy="210" r="0.8" opacity="0.5"/><circle cx="1150" cy="160" r="1" opacity="0.6"/><circle cx="1420" cy="60" r="0.9" opacity="0.6"/><circle cx="1830" cy="170" r="1" opacity="0.6"/><circle cx="460" cy="260" r="1.1" opacity="0.6"/><circle cx="620" cy="330" r="0.9" opacity="0.5"/><circle cx="1080" cy="260" r="0.8" opacity="0.5"/><circle cx="1240" cy="330" r="1" opacity="0.6"/><circle cx="1790" cy="280" r="1.1" opacity="0.6"/><circle cx="60" cy="220" r="1" opacity="0.6"/><circle cx="980" cy="150" r="0.7" opacity="0.5"/><circle cx="1360" cy="240" r="0.8" opacity="0.5"/><circle cx="760" cy="40" r="1" opacity="0.6"/><circle cx="1880" cy="40" r="1.2" opacity="0.7"/><circle cx="330" cy="380" r="0.8" opacity="0.5"/><circle cx="1120" cy="420" r="0.7" opacity="0.4"/><circle cx="1640" cy="350" r="0.9" opacity="0.5"/><circle cx="560" cy="430" r="0.8" opacity="0.4"/><circle cx="1000" cy="360" r="1" opacity="0.5"/>
-<circle cx="380" cy="60" r="2.2" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle>
-<circle cx="1010" cy="70" r="2.4" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4s" begin="0.6s" repeatCount="indefinite"/></circle>
-<circle cx="1700" cy="90" r="2" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></circle>
-<circle cx="520" cy="140" r="1.8" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="5s" begin="0.3s" repeatCount="indefinite"/></circle>
-<circle cx="1290" cy="110" r="2" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4.4s" begin="1.6s" repeatCount="indefinite"/></circle>
-<circle cx="900" cy="300" r="1.8" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.8s" begin="0.9s" repeatCount="indefinite"/></circle>
-<circle cx="1560" cy="190" r="1.8" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4.8s" begin="2s" repeatCount="indefinite"/></circle>
-<circle cx="200" cy="300" r="1.6" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4.2s" begin="1.3s" repeatCount="indefinite"/></circle>
-</g>
-<g opacity="0"><line x1="1180" y1="70" x2="1260" y2="100" stroke="#F3EFE6" stroke-width="2" stroke-linecap="round"/><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="1.8s"/><animateTransform attributeName="transform" type="translate" from="0 0" to="380 150" dur="1.4s" begin="1.8s"/></g>
-<circle cx="1520" cy="300" r="260" fill="url(#cvhalo)"/>
-<circle cx="1520" cy="300" r="64" fill="#F6E7C8" opacity="0.92"/>
-<path d="M0 640 C200 580 340 600 480 560 C640 515 760 590 920 570 C1080 550 1200 470 1380 500 C1540 525 1700 560 1920 540 L1920 1080 L0 1080 Z" fill="#16264A"/>
-<path d="M0 760 C160 700 300 720 440 690 C600 655 720 720 900 700 C1060 682 1180 640 1340 660 C1520 682 1700 640 1920 680 L1920 1080 L0 1080 Z" fill="#0F1C38"/>
-<path d="M0 860 C300 840 700 850 1000 870 C1300 890 1600 860 1920 870 L1920 1080 L0 1080 Z" fill="url(#cvlake)"/>
-<g stroke="#F2A93B" stroke-linecap="round" opacity="0.5"><line x1="1440" y1="895" x2="1600" y2="895" stroke-width="3"/><line x1="1470" y1="920" x2="1570" y2="920" stroke-width="2"/><line x1="1490" y1="945" x2="1550" y2="945" stroke-width="2"/><line x1="1505" y1="968" x2="1535" y2="968" stroke-width="2"/></g>
-<path d="M0 990 C220 950 420 975 640 955 C860 935 1040 970 1260 960 C1480 950 1700 985 1920 965 L1920 1080 L0 1080 Z" fill="#060C19"/>
-<rect x="128" y="596" width="64" height="120" rx="6" fill="#1E2F55"/><rect x="140" y="612" width="40" height="10" rx="2" fill="#F2A93B" opacity="0.85"/><rect x="140" y="634" width="40" height="10" rx="2" fill="#F2A93B" opacity="0.6"/>
-<rect x="1726" y="514" width="68" height="150" rx="6" fill="#1E2F55"/><rect x="1738" y="530" width="44" height="10" rx="2" fill="#F2A93B" opacity="0.85"/><rect x="1738" y="552" width="44" height="10" rx="2" fill="#F2A93B" opacity="0.6"/>
-<line x1="960" y1="560" x2="960" y2="702" stroke="#B9C6D8" stroke-width="5"/><line x1="944" y1="702" x2="976" y2="702" stroke="#B9C6D8" stroke-width="5"/>
-<path d="M-40 585 L160 600 Q560 700 960 560 Q1360 420 1760 520 L1960 545" fill="none" stroke="#F2A93B" stroke-width="3" stroke-dasharray="2400" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2400" to="0" dur="2.6s" begin="0s"/></path>
-<path d="M-40 603 L160 618 Q560 718 960 578 Q1360 438 1760 538 L1960 563" fill="none" stroke="#4FC3D0" stroke-width="2" opacity="0.7" stroke-dasharray="2400" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2400" to="0" dur="2.6s" begin="0.3s"/></path>
-<g transform="translate(160 600)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#F2A93B"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q400 100 800 -40 Q1200 -180 1600 -80"/></g></g>
-<g transform="translate(1760 538)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#4FC3D0"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q-400 -100 -800 40 Q-1200 180 -1600 80"/></g></g>
-</svg>
-<p class="eyebrow rise" style="--i:1">Tainan · Hsinhua · BOT · 2026</p>
-<h1 class="hero blur" style="--i:2">虎頭埤纜車</h1>
-<p class="sub rise" style="--i:4;color:#B9C6D8;margin-top:24px">雲上的新化　一條 1,874.6 公尺的天際線</p>
+<img class="bleed kb" src="img/dawn.jpg" alt="晨光中的虎頭埤湖面與山稜">
+<div class="scrim-l"></div>
+<p class="eyebrow rise" style="--i:2">Tainan · Hsinhua · Hutoupi Cable Car</p>
+<h1 class="hero blur" style="--i:3">虎頭埤纜車</h1>
+<p class="sub rise" style="--i:5;color:#F3EFE6;margin-top:24px">雲上的新化</p>
+<p class="lede rise" style="--i:6;margin-top:16px;width:820px;color:#D5DEEA">從新化之門出發，跨過臺灣第一座水庫，走進新化林場。</p>
 <div style="flex:1"></div>
-<p class="small rise" style="--i:6;color:#F3EFE6">雲天新能源科技股份有限公司　SKYTAXI　｜　促參法第 46 條民間自行規劃申請案</p>
-<aside>開場。讓畫面先跑幾秒：弦線從左到右被畫出來，兩部車廂在 A、B 兩線上各自往復。這就是我們要做的事——在新化的天空畫一條線。</aside>
+<p class="small rise" style="--i:8;color:#F3EFE6">雲天新能源科技股份有限公司　SKYTAXI</p>
+<aside>開場。先讓畫面停幾秒：這是虎頭埤的清晨。今天要介紹的是一條讓人從空中看見新化的纜車。</aside>
 </section>
-<section id="prologue" class="amber" data-transition="push">
-<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="">
-<path d="M560 1120 Q1180 640 1980 700" fill="none" stroke="#0B1426" stroke-width="3" opacity="0.35" stroke-dasharray="1700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1700" to="0" dur="2.4s" begin="0.4s"/></path>
-<path d="M560 1140 Q1180 660 1980 720" fill="none" stroke="#0B1426" stroke-width="2" opacity="0.2" stroke-dasharray="1700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1700" to="0" dur="2.4s" begin="0.6s"/></path>
-<g transform="translate(1340 826)"><line x1="0" y1="0" x2="0" y2="14" stroke="#0B1426" stroke-width="3"/><rect x="-34" y="14" width="68" height="42" rx="13" fill="#0B1426"/><rect x="-24" y="22" width="48" height="16" rx="4" fill="#F2A93B"/></g>
-</svg>
-<p class="eyebrow rise" style="--i:0">Prologue · 序</p>
-<p class="statement rise" style="--i:1">臺灣第一座水庫，</p>
-<p class="statement rise" style="--i:3">近一百八十年的湖光，</p>
-<p class="statement rise" style="--i:5">等一條穿越天空的線。</p>
-<p class="lede rise" style="--i:7;margin-top:48px;width:1120px">虎頭埤纜車以弦線纜車系統，串起新化之門、湖濱、山城與林場四站——讓新化第一次，被人從空中看見。</p>
-<aside>停一下，讓三行字一行一行落下來。這條線不只用來移動，它是一個新的觀看角度。</aside>
-</section>
-<section id="numbers" data-transition="fade">
-<p class="eyebrow rise" style="--i:0">At a glance · 一頁看懂</p>
-<h2 class="title rise" style="--i:1">四站、一線、四十五年</h2>
-<div class="grid2" style="margin-top:48px">
-<div class="kpi rise" style="--i:2"><p class="kpi-n">1,874.6</p><p class="kpi-u">公尺｜全線長度</p><p class="small">五跨連接四站，全線只設 P1、P2 兩座門架</p></div>
-<div class="kpi rise" style="--i:3"><p class="kpi-n n">4</p><p class="kpi-u">座車站｜T1—T4</p><p class="small">新化之門・湖濱旅館・湖濱山城・新化林場</p></div>
-<div class="kpi rise" style="--i:4"><p class="kpi-n n">45</p><p class="kpi-u">年｜營運期（民國 122～166）</p><p class="small">許可期間 50 年，含 5 年興建；期滿移轉主辦機關</p></div>
-<div class="kpi rise" style="--i:5"><p class="kpi-n">69.75</p><p class="kpi-u">億元｜興建工程經費</p><p class="small">纜車系統與四站五個工程包合計（2026 年價、含稅）</p></div>
-</div>
-<aside>四個數字記住這個案子：1,874.6 公尺、4 站、45 年營運、69.75 億元。後面每一頁都是在展開這四個數字。</aside>
+<section id="aerial" data-transition="push">
+<img class="bleed kb" src="img/aerial.jpg" alt="虎頭埤鳥瞰，纜車從新化之門跨越湖面延伸至湖濱山城">
+<div class="scrim-l"></div>
+<p class="eyebrow rise" style="--i:1">Hutoupi · 虎頭埤</p>
+<p class="statement rise" style="--i:2">臺灣第一座水庫，</p>
+<p class="statement rise" style="--i:4">等一條穿越天空的線。</p>
+<p class="lede rise" style="--i:6;margin-top:40px;width:820px;color:#D5DEEA">從新化老街旁的新化之門出發，跨過虎頭埤，經湖濱旅館、湖濱山城，抵達新化林場。全長 1,874.6 公尺，四站一線。</p>
+<aside>這是全線鳥瞰。前景是起點新化之門，纜車跨過湖面一路往山裡去。虎頭埤是臺灣第一座水庫，這條線讓它第一次被人從空中看見。</aside>
 </section>
 <section id="route" data-transition="push">
 <p class="eyebrow rise" style="--i:0">Route profile · 縱斷面</p>
@@ -258,317 +234,245 @@ body.idle #hud{opacity:0;transform:translateY(12px);pointer-events:none}
 </div>
 <aside>五跨：446.0、350.0、299.2、329.4、450.0，加起來剛好 1,874.6 公尺。最長一跨 450 公尺，全線只有 P1、P2 兩座門架落地。黃線與青線是 A、B 兩線，各自獨立往復。T1 到 T3 段與 T3 到 T4 段全線同步興建。</aside>
 </section>
-<section id="t1" data-transition="magic">
-<p id="stn-code" class="stn-code zoom">T1</p>
+<section id="ride" data-transition="fade">
+<img class="bleed kb" src="img/ride-lake.jpg" alt="五節車廂串聯行駛於虎頭埤湖面上方">
+<div class="scrim-t"></div>
+<p class="eyebrow rise" style="--i:1">The ride · 搭乘</p>
+<h2 class="title rise" style="--i:2">滑過湖面</h2>
+<p class="lede rise" style="--i:3;margin-top:24px;width:980px;color:#E6EAF0">五跨最長 450 公尺，全線只落 P1、P2 兩座門架。車廂可以單車行駛，也能串聯成列，尖峰加車、離峰減車。</p>
+<aside>這是跨湖段。畫面裡五節車廂串聯行駛——車廂可以各自跑，也能連成一列，運能隨人潮伸縮。整條線只有兩座門架落地。</aside>
+</section>
+<section id="forest" data-transition="push">
+<img class="bleed kb" src="img/ride-forest.jpg" alt="纜車於丘陵樹冠上方行駛，兩條弦線橫越林地">
+<div class="scrim-b"></div>
+<div style="flex:1"></div>
+<p class="eyebrow rise" style="--i:1">Above the canopy · 樹梢之上</p>
+<h2 class="title rise" style="--i:2">走在樹梢之上</h2>
+<p class="lede rise" style="--i:3;margin-top:24px;width:1100px;color:#E6EAF0">車底與樹冠保持 2 公尺以上，以植生管理控制樹高；地面不開路、不砍林，森林照舊生長。</p>
+<aside>從這個角度看得最清楚：纜車在樹冠上面走，下面的林地維持原樣。這是弦線纜車和一般道路最大的不同。</aside>
+</section>
+<section id="cabin" data-transition="push">
+<div class="ph zoom" style="--i:1;position:absolute;left:0;top:0;width:900px;height:1080px;border-radius:0"><img class="ph-img" src="img/cabin-in.jpg" alt="原廠 Unicar 車廂內，旅客坐在車內向外揮手" style="height:1080px"></div>
+<div style="margin-left:820px">
+<p class="eyebrow rise" style="--i:2">On demand · 隨需發車</p>
+<h2 class="title rise" style="--i:3">不看時刻表，<br>到站就有車</h2>
+<p class="lede rise" style="--i:4;margin-top:24px">24 小時全天候隨需發車：按下叫車，車廂就來。一車 6 個座位，一家人可以包車同行。</p>
+<div class="grid2 rise" style="--i:5;margin-top:48px;gap:32px 48px">
+<div class="stat"><p class="stat-n">24 h</p><p class="stat-l">全天候隨需發車</p></div>
+<div class="stat"><p class="stat-n">≤ 342 s</p><p class="stat-l">兩線待命時候車上限</p></div>
+<div class="stat"><p class="stat-n">6 人</p><p class="stat-l">每車座位，可包車</p></div>
+<div class="stat"><p class="stat-n">480 元</p><p class="stat-l">全線來回牌價</p></div>
+</div>
+<p class="small rise" style="--i:6;margin-top:32px">Unicar-T U4-431-01 電動車廂，車載電池，進站自動充電。</p>
+</div>
+<aside>這是原廠車廂內部。重點是隨需發車：不用看時刻表，叫車就來，兩條線都待命時，最多等 342 秒。6 人一車，一家人可以包一台。全線來回 480 元。</aside>
+</section>
+<section id="t1" data-transition="push">
+<img class="bleed kb" src="img/t1-aerial.jpg" alt="新化之門站鳥瞰：光舟站體橫跨廣場，南北兩翼為階梯商店街">
+<div class="scrim-l"></div>
+<div class="scrim-b"></div>
 <div class="mini-line"></div>
 <div class="mini-dot" style="left:120px"></div>
 <div class="mini-dot" style="left:827px"></div>
 <div class="mini-dot" style="left:1092px"></div>
 <div class="mini-dot" style="left:1784px"></div>
 <div id="stn-ring" class="ring" style="left:104px"></div>
-<p class="mini-lab" style="left:128px;color:#F2A93B">T1 新化之門</p>
-<p class="mini-lab" style="left:735px;text-align:center">T2 湖濱旅館</p>
-<p class="mini-lab" style="left:1000px;text-align:center">T3 湖濱山城</p>
-<p class="mini-lab" style="left:1592px;text-align:right">T4 新化林場</p>
-<div class="stn-body">
-<p class="eyebrow rise" style="--i:1">Station 01 · CH 0+000.0 · EL.52.60</p>
-<h2 class="title rise" style="--i:2">新化之門站</h2>
-<p class="sub rise" style="--i:3;color:#F2A93B;margin-top:12px">光舟站體，出閘門即入街</p>
-<p class="lede rise" style="--i:4;margin-top:24px">全線起點，也是國際級的地標入口。光舟站體搭配南北階梯商店街，出閘門就在店面之間；起點站、行控中心與旅遊服務中心都設在這裡。</p>
-<div class="stats">
-<div class="stat rise" style="--i:5"><p class="stat-n">5,235 m²</p><p class="stat-l">階梯商店街<br>總樓地板</p></div>
-<div class="stat rise" style="--i:6"><p class="stat-n">84 格</p><p class="stat-l">商店格間</p></div>
-<div class="stat rise" style="--i:7"><p class="stat-n">36 戶</p><p class="stat-l">回遷戶<br>優先承租</p></div>
-</div>
-</div>
-<aside>T1 是門。光舟站體加上南北階梯商店街，旅客一出閘門就站在店面之間。原本住在這裡的 36 戶回遷優先承租——開發不是把人趕走，是把人留下。</aside>
+<p class="mini-lab" style="left:128px;text-align:left;color:#F2A93B">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#E6EAF0">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#E6EAF0">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#E6EAF0">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:1">Station 01 · CH 0+000</p>
+<h2 class="hero blur" style="--i:2;font-size:120px;letter-spacing:6px">新化之門站</h2>
+<p class="sub rise" style="--i:4;color:#F2A93B;margin-top:16px">國際級的地標入口</p>
+<p class="lede rise" style="--i:5;margin-top:24px;width:860px;color:#E6EAF0">光舟站體橫跨迎賓廣場，南北兩翼是階梯商店街。全線起點、行控中心與旅遊服務中心都在這裡。</p>
+<aside>T1 是全線的門面。白色的光舟站體跨在廣場上，兩側紅磚量體是階梯商店街，從新化市區走過來就看得到。</aside>
 </section>
-<section id="t2" data-transition="magic">
-<p id="stn-code" class="stn-code zoom">T2</p>
+<section id="t1g" data-transition="magic">
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:104px"></div>
+<p class="mini-lab" style="left:128px;text-align:left;color:#F2A93B">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#E6EAF0">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#E6EAF0">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#E6EAF0">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:0">Station 01 · 新化之門</p>
+<h2 class="title rise" style="--i:1">出閘門，就在店面之間</h2>
+<div class="row3">
+<div class="rise" style="--i:2"><div class="ph"><img class="ph-img" src="img/t1-plaza.jpg" alt="光舟站體下方的迎賓廣場與商店街入口" style="height:380px"></div><p class="cap-h">迎賓廣場</p><p class="cap">從新化街區直接走進光舟下的廣場。</p></div>
+<div class="rise" style="--i:3"><div class="ph"><img class="ph-img" src="img/t1-stairs.jpg" alt="階梯商店街沿階梯通往月台" style="height:380px"></div><p class="cap-h">階梯商店街</p><p class="cap">南北兩翼 84 格店面，邊逛邊走上月台。</p></div>
+<div class="rise" style="--i:4"><div class="ph"><img class="ph-img" src="img/t1-skywalk.jpg" alt="從空中俯看光舟站體與屋頂綠化" style="height:380px"></div><p class="cap-h">屋頂花園</p><p class="cap">商店街屋頂綠化，從車廂往下看是一片花園。</p></div>
+</div>
+<aside>新化之門的設計重點是「出站即入街」：一出閘門就站在店面之間。原本在這裡的 36 戶回遷優先承租。</aside>
+</section>
+<section id="t2" data-transition="push">
+<img class="bleed kb" src="img/t2-hero.jpg" alt="湖濱旅館站外觀：退台式旅館量體與到達庭的大樹">
+<div class="scrim-l"></div>
+<div class="scrim-b"></div>
 <div class="mini-line"></div>
 <div class="mini-dot" style="left:120px"></div>
 <div class="mini-dot" style="left:827px"></div>
 <div class="mini-dot" style="left:1092px"></div>
 <div class="mini-dot" style="left:1784px"></div>
 <div id="stn-ring" class="ring" style="left:811px"></div>
-<p class="mini-lab" style="left:128px">T1 新化之門</p>
+<p class="mini-lab" style="left:128px;text-align:left;color:#E6EAF0">T1 新化之門</p>
 <p class="mini-lab" style="left:735px;text-align:center;color:#F2A93B">T2 湖濱旅館</p>
-<p class="mini-lab" style="left:1000px;text-align:center">T3 湖濱山城</p>
-<p class="mini-lab" style="left:1592px;text-align:right">T4 新化林場</p>
-<div class="stn-body">
-<p class="eyebrow rise" style="--i:1">Station 02 · CH 0+796.0 · EL.68.60</p>
-<h2 class="title rise" style="--i:2">湖濱旅館站</h2>
-<p class="sub rise" style="--i:3;color:#F2A93B;margin-top:12px">疊岸露台，推開窗就是湖</p>
-<p class="lede rise" style="--i:4;margin-top:24px">車站與旅館大廳共構。湖岸退台露台層層疊落，全棟 19,480.80 m²，B1＋地上 6 層，月台設於 R5——下了纜車，就已經入住。</p>
-<div class="stats">
-<div class="stat rise" style="--i:5"><p class="stat-n">100 房</p><p class="stat-l">湖濱旅館客房</p></div>
-<div class="stat rise" style="--i:6"><p class="stat-n">B1＋6F</p><p class="stat-l">地上 6 層<br>＋R5 月台層</p></div>
-<div class="stat rise" style="--i:7"><p class="stat-n">796.0 m</p><p class="stat-l">距起點<br>（兩跨之後）</p></div>
-</div>
-</div>
-<aside>站旅共構是這個案子最一貫的主張：車站就是旅館的大廳。湖岸露台一層一層退下去，每一間房都面湖。</aside>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#E6EAF0">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#E6EAF0">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:1">Station 02 · CH 0+796</p>
+<h2 class="hero blur" style="--i:2;font-size:120px;letter-spacing:6px">湖濱旅館站</h2>
+<p class="sub rise" style="--i:4;color:#F2A93B;margin-top:16px">疊岸露台，推開窗就是湖</p>
+<p class="lede rise" style="--i:5;margin-top:24px;width:860px;color:#E6EAF0">車站與旅館大廳共構，100 間客房沿湖岸層層退台。下了纜車，就已經入住。</p>
+<aside>T2 是站旅共構最直接的例子：月台在頂層，下樓就是旅館大廳。前面那棵大樹是保留下來的到達庭大樹。</aside>
 </section>
-<section id="t3" data-transition="magic">
-<p id="stn-code" class="stn-code zoom">T3</p>
+<section id="t2g" data-transition="magic">
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:811px"></div>
+<p class="mini-lab" style="left:128px;text-align:left;color:#E6EAF0">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#F2A93B">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#E6EAF0">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#E6EAF0">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:0">Station 02 · 湖濱旅館</p>
+<h2 class="title rise" style="--i:1">車站，就是旅館大廳</h2>
+<div class="row3">
+<div class="rise" style="--i:2"><div class="ph"><img class="ph-img" src="img/t2-lobby.jpg" alt="湖濱旅館大廳，落地窗外是庭園大樹" style="height:380px"></div><p class="cap-h">迎賓大廳</p><p class="cap">從月台下樓，就到旅館大廳。</p></div>
+<div class="rise" style="--i:3"><div class="ph"><img class="ph-img" src="img/t2-dining.jpg" alt="湖景餐廳，長桌面向落地窗外的湖面" style="height:380px"></div><p class="cap-h">湖景餐廳</p><p class="cap">整面落地窗面向湖水，早餐從湖景開始。</p></div>
+<div class="rise" style="--i:4"><div class="ph"><img class="ph-img" src="img/t2-room.jpg" alt="湖景客房，旅客坐在露台看湖" style="height:380px"></div><p class="cap-h">湖景客房</p><p class="cap">100 間客房沿湖岸退台，露台面湖。</p></div>
+</div>
+<aside>大廳、餐廳、客房，三張圖都是湖。湖濱旅館賣的就是這片湖景。</aside>
+</section>
+<section id="t3" data-transition="push">
+<img class="bleed kb" src="img/t3-hero.jpg" alt="湖濱山城站鳥瞰：鋸齒屋頂的站廳館與四翼客房樓">
+<div class="scrim-l"></div>
+<div class="scrim-b"></div>
 <div class="mini-line"></div>
 <div class="mini-dot" style="left:120px"></div>
 <div class="mini-dot" style="left:827px"></div>
 <div class="mini-dot" style="left:1092px"></div>
 <div class="mini-dot" style="left:1784px"></div>
 <div id="stn-ring" class="ring" style="left:1076px"></div>
-<p class="mini-lab" style="left:128px">T1 新化之門</p>
-<p class="mini-lab" style="left:735px;text-align:center">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:128px;text-align:left;color:#E6EAF0">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#E6EAF0">T2 湖濱旅館</p>
 <p class="mini-lab" style="left:1000px;text-align:center;color:#F2A93B">T3 湖濱山城</p>
-<p class="mini-lab" style="left:1592px;text-align:right">T4 新化林場</p>
-<div class="stn-body">
-<p class="eyebrow rise" style="--i:1">Station 03 · CH 1+095.2 · EL.69.00</p>
-<h2 class="title rise" style="--i:2">湖濱山城站</h2>
-<p class="sub rise" style="--i:3;color:#F2A93B;margin-top:12px">宴會、會議與 XR 樂園的山城</p>
-<p class="lede rise" style="--i:4;margin-top:24px">旅館 300 房結合會展空間與室內 XR 沉浸式樂園。B2 為湖景宴會層、B1 為會議層，宴會廳以 47 m 樓層桁架撐出無柱大空間。</p>
-<div class="stats">
-<div class="stat rise" style="--i:5"><p class="stat-n">300 房</p><p class="stat-l">山城旅館客房</p></div>
-<div class="stat rise" style="--i:6"><p class="stat-n">33,362 m²</p><p class="stat-l">毛樓地板面積</p></div>
-<div class="stat rise" style="--i:7"><p class="stat-n">47 m</p><p class="stat-l">宴會廳<br>無柱跨距</p></div>
-</div>
-</div>
-<aside>T3 是全案量體最大的一站。宴會、會議、XR 樂園讓旅客有理由留下來過夜，下雨天也有地方去。</aside>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#E6EAF0">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:1">Station 03 · CH 1+095.2</p>
+<h2 class="hero blur" style="--i:2;font-size:120px;letter-spacing:6px">湖濱山城站</h2>
+<p class="sub rise" style="--i:4;color:#F2A93B;margin-top:16px">有宴會、會議和樂園的山城</p>
+<p class="lede rise" style="--i:5;margin-top:24px;width:860px;color:#E6EAF0">四翼客房樓 300 間客房圍著鋸齒屋頂的站廳館，宴會廳、會議層與室內 XR 沉浸式樂園都在同一站。</p>
+<aside>T3 是全案最大的一站。中間鋸齒屋頂的是站廳館，纜車從這裡進站，四周是 300 間客房。</aside>
 </section>
-<section id="t4" data-transition="fade">
-<p id="stn-code" class="stn-code zoom">T4</p>
+<section id="t3g" data-transition="magic">
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:1076px"></div>
+<p class="mini-lab" style="left:128px;text-align:left;color:#E6EAF0">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#E6EAF0">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#F2A93B">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#E6EAF0">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:0">Station 03 · 湖濱山城</p>
+<h2 class="title rise" style="--i:1">下雨天，也有理由上山</h2>
+<div class="row3">
+<div class="rise" style="--i:2"><div class="ph"><img class="ph-img" src="img/t3-banquet.jpg" alt="湖景宴會廳，圓桌與落地窗外的湖景" style="height:380px"></div><p class="cap-h">湖景宴會廳</p><p class="cap">47 m 無柱宴會廳，整面窗外是湖。</p></div>
+<div class="rise" style="--i:3"><div class="ph"><img class="ph-img" src="img/t3-pool.jpg" alt="湖濱山城泳池露台與躺椅" style="height:380px"></div><p class="cap-h">泳池露台</p><p class="cap">泳池與躺椅面向湖景與山稜。</p></div>
+<div class="rise" style="--i:4"><div class="ph"><img class="ph-img" src="img/t3-xr.jpg" alt="親子在室內 XR 沉浸式樂園體驗螢火蟲森林" style="height:380px"></div><p class="cap-h">XR 沉浸式樂園</p><p class="cap">室內沉浸式樂園，大人小孩一起玩。</p></div>
+</div>
+<aside>宴會、泳池、XR 樂園——T3 讓人有理由留下來過夜，下雨天也有地方去。</aside>
+</section>
+<section id="t4" data-transition="push">
+<img class="bleed kb" src="img/t4-hero.jpg" alt="新化林場站鳥瞰：站房以懸臂鋼桁架跨越南 173 線">
+<div class="scrim-l"></div>
+<div class="scrim-b"></div>
 <div class="mini-line"></div>
 <div class="mini-dot" style="left:120px"></div>
 <div class="mini-dot" style="left:827px"></div>
 <div class="mini-dot" style="left:1092px"></div>
 <div class="mini-dot" style="left:1784px"></div>
 <div id="stn-ring" class="ring" style="left:1768px"></div>
-<p class="mini-lab" style="left:128px">T1 新化之門</p>
-<p class="mini-lab" style="left:735px;text-align:center">T2 湖濱旅館</p>
-<p class="mini-lab" style="left:1000px;text-align:center">T3 湖濱山城</p>
+<p class="mini-lab" style="left:128px;text-align:left;color:#E6EAF0">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#E6EAF0">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#E6EAF0">T3 湖濱山城</p>
 <p class="mini-lab" style="left:1592px;text-align:right;color:#F2A93B">T4 新化林場</p>
-<div class="stn-body">
-<p class="eyebrow rise" style="--i:1">Station 04 · CH 1+874.6 · EL.66.00</p>
-<h2 class="title rise" style="--i:2">新化林場站</h2>
-<p class="sub rise" style="--i:3;color:#4FC3D0;margin-top:12px">懸臂跨過南 173 線，走進森林</p>
-<p class="lede rise" style="--i:4;margin-top:24px">林場驛站與林冠觀景平台。月台箱體以全高鋼桁架懸臂 24 m 跨越南 173 線，道路兩側不落柱，淨高約 15 m。</p>
-<div class="stats">
-<div class="stat rise" style="--i:5"><p class="stat-n">24 m</p><p class="stat-l">懸臂鋼桁架</p></div>
-<div class="stat rise" style="--i:6"><p class="stat-n">85 m</p><p class="stat-l">站房長度</p></div>
-<div class="stat rise" style="--i:7"><p class="stat-n">約 15 m</p><p class="stat-l">南 173 線<br>道路淨高</p></div>
-</div>
-</div>
-<aside>T4 是全線終點。站房用懸臂桁架跨過南 173 線，道路兩邊都不落柱，車照常通行，旅客從空中直接走進林場。</aside>
+<p class="eyebrow rise" style="--i:1">Station 04 · CH 1+874.6</p>
+<h2 class="hero blur" style="--i:2;font-size:120px;letter-spacing:6px">新化林場站</h2>
+<p class="sub rise" style="--i:4;color:#F2A93B;margin-top:16px">從空中，走進森林</p>
+<p class="lede rise" style="--i:5;margin-top:24px;width:860px;color:#E6EAF0">站房以懸臂鋼桁架跨過南 173 線，道路兩側不落柱；出站就是林場驛站與林冠觀景平台。</p>
+<aside>T4 是終點。紅色的是懸臂鋼桁架，直接跨過南 173 線，路的兩邊都不落柱，車照常通行。</aside>
 </section>
-<section id="system" data-transition="push">
-<svg width="760" height="440" viewBox="0 0 760 440" class="fade" style="--i:2;position:absolute;left:1032px;top:160px;width:760px;height:440px" aria-label="弦線纜車示意：兩端錨碇張拉兩條預力弦線，車廂於弦線下方往復，下方為山谷">
-<path d="M0 440 L20 420 L90 420 C250 480 500 480 670 420 L740 420 L760 440 Z" fill="#13203A"/>
-<rect x="20" y="110" width="70" height="310" rx="8" fill="#1E2F55"/>
-<rect x="670" y="110" width="70" height="310" rx="8" fill="#1E2F55"/>
-<path d="M30 146 L0 146 M12 136 L0 146 L12 156" stroke="#F2A93B" stroke-width="3" fill="none"/>
-<path d="M730 146 L760 146 M748 136 L760 146 L748 156" stroke="#F2A93B" stroke-width="3" fill="none"/>
-<path d="M90 140 Q380 172 670 140" fill="none" stroke="#F2A93B" stroke-width="5" stroke-dasharray="700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="700" to="0" dur="1.6s" begin="0.3s"/></path>
-<path d="M90 152 Q380 184 670 152" fill="none" stroke="#F2A93B" stroke-width="4" opacity="0.7" stroke-dasharray="700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="700" to="0" dur="1.6s" begin="0.5s"/></path>
-<g transform="translate(120 155)"><g><line x1="-16" y1="0" x2="-16" y2="12" stroke="#F3EFE6" stroke-width="3"/><line x1="16" y1="0" x2="16" y2="12" stroke="#F3EFE6" stroke-width="3"/><rect x="-42" y="12" width="84" height="58" rx="16" fill="#F2A93B"/><rect x="-32" y="22" width="64" height="22" rx="5" fill="#0B1426" opacity="0.8"/><animateMotion dur="10s" begin="0s" repeatCount="indefinite" path="M0 0 Q260 26 520 0 Q260 26 0 0"/></g></g>
-<g stroke="#B9C6D8" stroke-width="2" opacity="0.7"><line x1="90" y1="330" x2="670" y2="330"/><line x1="90" y1="318" x2="90" y2="342"/><line x1="670" y1="318" x2="670" y2="342"/></g>
-</svg>
-<p class="small" style="position:absolute;left:1122px;top:236px;width:580px;text-align:center;color:#F3EFE6">每線兩條預力弦線並排</p>
-<p class="small" style="position:absolute;left:1122px;top:400px;width:580px;text-align:center">Unicar-T U4-431-01 非吊掛式車廂</p>
-<p class="small mono" style="position:absolute;left:1122px;top:500px;width:580px;text-align:center;color:#F2A93B">最長單跨 450 m</p>
-<p class="eyebrow rise" style="--i:0">System · 弦線纜車系統</p>
-<h2 class="title rise" style="--i:1;width:860px">把弦線拉緊，<br>跨過湖與林</h2>
-<p class="lede rise" style="--i:2;width:860px;margin-top:32px">每線兩條預力弦線並排，A、B 兩線獨立往復。五跨最長 450 m，全線只設 P1、P2 兩座門架落地；電動車廂以車載電池運行，在站端自動充電。</p>
-<div class="stats" style="margin-top:auto">
-<div class="stat rise" style="--i:4"><p class="stat-n">22 輛</p><p class="stat-l">營運 20＋備用 2</p></div>
-<div class="stat rise" style="--i:5"><p class="stat-n">40 km/h</p><p class="stat-l">主線時速</p></div>
-<div class="stat rise" style="--i:6"><p class="stat-n">6 人</p><p class="stat-l">每車座位，可包車同行</p></div>
-<div class="stat rise" style="--i:7"><p class="stat-n">2 座</p><p class="stat-l">全線落地門架 P1、P2</p></div>
+<section id="t4g" data-transition="fade">
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:1768px"></div>
+<p class="mini-lab" style="left:128px;text-align:left;color:#E6EAF0">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#E6EAF0">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#E6EAF0">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#F2A93B">T4 新化林場</p>
+<p class="eyebrow rise" style="--i:0">Station 04 · 新化林場</p>
+<h2 class="title rise" style="--i:1">林冠之上，森林之中</h2>
+<div class="row3">
+<div class="rise" style="--i:2"><div class="ph"><img class="ph-img" src="img/t4-x02.jpg" alt="新化林場站側面，懸臂桁架伸出跨越道路" style="height:380px"></div><p class="cap-h">懸臂跨路</p><p class="cap">24 m 懸臂桁架跨越南 173 線，淨高約 15 m。</p></div>
+<div class="rise" style="--i:3"><div class="ph"><img class="ph-img" src="img/t4-hall.jpg" alt="林場驛站候車大廳，玻璃牆外是樹林" style="height:380px"></div><p class="cap-h">林場驛站</p><p class="cap">整面玻璃看進樹林，等車也像在散步。</p></div>
+<div class="rise" style="--i:4"><div class="ph"><img class="ph-img" src="img/t4-canopy.jpg" alt="林冠觀景平台上的輪椅旅客與同伴" style="height:380px"></div><p class="cap-h">林冠觀景平台</p><p class="cap">無障礙平台到林冠高度，輪椅也看得到森林。</p></div>
 </div>
-<aside>弦線纜車的關鍵是「少落地」：每線兩條預力弦線並排拉緊，五跨之間只有兩座門架落地，跨越水域不入水施工。車廂是 Unicar-T U4-431-01，車載電池，進站時自動對接充電。</aside>
+<aside>從桁架、驛站到觀景平台，T4 的主角是森林。</aside>
 </section>
-<section id="capacity" class="paper" data-transition="push">
-<p class="eyebrow rise" style="--i:0">Operation · 24 小時全天候隨需發車</p>
-<h2 class="title rise" style="--i:1">不看時刻表，到站就有車</h2>
-<div class="chain">
-<div class="link rise" style="--i:2"><p class="link-op">營運時間</p><p class="link-n">24 h</p><p class="small">全天候隨需發車</p></div>
-<div class="link rise" style="--i:3"><p class="link-op">候車上限</p><p class="link-n">≤ 342 s</p><p class="small">兩線待命時</p></div>
-<div class="link rise" style="--i:4"><p class="link-op">全線單程</p><p class="link-n">282.1 s</p><p class="small">含中途停站</p></div>
-<div class="link rise" style="--i:5"><p class="link-op">停站／折返</p><p class="link-n">30／60 s</p><p class="small">每站作業時間</p></div>
-<div class="link rise" style="--i:6"><p class="link-op">車隊</p><p class="link-n">22 輛</p><p class="small">營運 20＋備用 2</p></div>
+<section id="day" data-transition="push">
+<p class="eyebrow rise" style="--i:0">A day in Hsinhua · 一日遊程</p>
+<h2 class="title rise" style="--i:1">一天，五種風景</h2>
+<div class="row5">
+<div class="rise" style="--i:2"><div class="ph"><img class="ph-img" src="img/life-food.jpg" alt="新化老街的早餐小吃" style="height:300px"></div><p class="time">09:00</p><p class="cap-h" style="margin-top:4px">老街早點</p><p class="cap">從老街吃一碗早餐開始。</p></div>
+<div class="rise" style="--i:3"><div class="ph"><img class="ph-img" src="img/ride-lake.jpg" alt="纜車滑過湖面" style="height:300px"></div><p class="time">10:30</p><p class="cap-h" style="margin-top:4px">跨湖纜車</p><p class="cap">五車串聯，滑過虎頭埤。</p></div>
+<div class="rise" style="--i:4"><div class="ph"><img class="ph-img" src="img/t4-trail.jpg" alt="新化林場的林蔭步道" style="height:300px"></div><p class="time">13:00</p><p class="cap-h" style="margin-top:4px">林場散步</p><p class="cap">在林蔭步道走一圈。</p></div>
+<div class="rise" style="--i:5"><div class="ph"><img class="ph-img" src="img/life-street.jpg" alt="新化老街人潮與店家" style="height:300px"></div><p class="time">15:30</p><p class="cap-h" style="margin-top:4px">老街伴手禮</p><p class="cap">回到老街逛逛買伴手禮。</p></div>
+<div class="rise" style="--i:6"><div class="ph"><img class="ph-img" src="img/life-sunset.jpg" alt="湖濱露台上看夕陽" style="height:300px"></div><p class="time">18:00</p><p class="cap-h" style="margin-top:4px">湖畔夕陽</p><p class="cap">在湖濱露台看日落。</p></div>
 </div>
-<div class="fade" style="--i:7;position:relative;width:1664px;height:230px;margin-top:64px">
-<p class="label" style="position:absolute;left:0px;top:0px;width:900px">單方向運能（人／小時，兩線）</p>
-<div style="position:absolute;left:0px;top:64px;width:1664px;height:28px;border-radius:14px;background:#E2DCCF"></div>
-<div style="position:absolute;left:175px;top:64px;width:700px;height:28px;border-radius:14px;background:#1F6F7A"></div>
-<p class="label" style="position:absolute;left:175px;top:100px;width:700px;text-align:center;color:#1F6F7A">每線一列：63.1～315.7</p>
-<div style="position:absolute;left:0px;top:150px;width:1664px;height:28px;border-radius:14px;background:#E2DCCF"></div>
-<div style="position:absolute;left:892px;top:150px;width:595px;height:28px;border-radius:14px;background:#B5651D"></div>
-<p class="label" style="position:absolute;left:892px;top:186px;width:595px;text-align:center;color:#B5651D">每線兩列：321.6～536.0</p>
-<p class="small mono" style="position:absolute;left:0px;top:100px;width:160px">0</p>
-<p class="small mono" style="position:absolute;left:1504px;top:100px;width:160px;text-align:right">600</p>
-</div>
-<p class="lede rise" style="--i:8;margin-top:24px">以首年 75 萬人次、逐時分布推估派車；車廂依需求單車或串聯運行，尖峰加開、離峰減車。</p>
-<aside>隨需發車是這個系統最大的優勢：不設時刻表，24 小時叫車即發車，兩線待命時候車不超過 342 秒。車廂可以單車跑，也可以串聯成列，運能隨需求伸縮。</aside>
+<p class="lede rise" style="--i:8;margin-top:auto">老街、湖、森林、夕陽——不用開車換點，纜車把它們串成一條路線。</p>
+<aside>這是一個典型的一日行程：早上老街，上午跨湖，中午進林場，下午回老街，傍晚在湖邊看夕陽。整天不用開車。</aside>
 </section>
-<section id="demand" class="paper" data-transition="fade">
-<p class="eyebrow rise" style="--i:0">Demand · 旅次與票價</p>
-<h2 class="title rise" style="--i:1">首年 75 萬人次，逐年成長</h2>
-<div style="display:flex;gap:96px;margin-top:48px;align-items:flex-end">
-<div style="width:560px;display:flex;flex-direction:column;gap:28px">
-<p class="lede rise" style="--i:2">首年 <b>75 萬人次</b>，年增 0.5%，上限 85 萬人次。</p>
-<div class="rise" style="--i:3;display:flex;gap:40px">
-<div class="stat" style="border-top-color:#D8D1C2"><p class="stat-n">480</p><p class="stat-l">元｜全線來回牌價</p></div>
-<div class="stat" style="border-top-color:#D8D1C2"><p class="stat-n">1,000</p><p class="stat-l">席｜停車位</p></div>
+<section id="stay" data-transition="fade">
+<img class="bleed kb" src="img/wedding.jpg" alt="湖畔草坪婚禮，夕陽下新人交換誓言">
+<div class="scrim-l"></div>
+<p class="eyebrow rise" style="--i:1">Stay · 留下來</p>
+<h2 class="title rise" style="--i:2">在湖邊，<br>說我願意</h2>
+<p class="lede rise" style="--i:3;margin-top:24px;width:800px;color:#E6EAF0">湖濱旅館與湖濱山城兩座站旅共構，加上宴會、會議與婚禮場地，讓虎頭埤成為一日到兩日的目的地。</p>
+<div class="stats" style="width:800px">
+<div class="stat rise" style="--i:4"><p class="stat-n">400 間</p><p class="stat-l">客房（100＋300）</p></div>
+<div class="stat rise" style="--i:5"><p class="stat-n">2 座</p><p class="stat-l">站旅共構</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">47 m</p><p class="stat-l">無柱宴會廳</p></div>
 </div>
-<p class="small rise" style="--i:4">單位：萬人次／年（民國年）。民國 148 年起達上限 85 萬人次。</p>
-</div>
-<div style="display:flex;gap:14px;align-items:flex-end;height:560px">
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:2;color:#B5651D"><b>75.00</b></p><div class="bar rise" style="--i:2;height:353px;margin-top:8px;background:#B5651D"></div><p class="small mono" style="margin-top:12px;color:#0B1426"><b>122</b></p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:3">76.89</p><div class="bar rise" style="--i:3;height:362px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">127</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:3">78.84</p><div class="bar rise" style="--i:3;height:371px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">132</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:4">80.83</p><div class="bar rise" style="--i:4;height:380px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">137</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:4">82.87</p><div class="bar rise" style="--i:4;height:390px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">142</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:5">84.96</p><div class="bar rise" style="--i:5;height:400px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">147</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:5;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:5;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">152</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:6;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:6;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">157</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:6;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:6;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">162</p></div>
-<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:7;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:7;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">166</p></div>
-</div>
-</div>
-<aside>旅次只有一個口徑：首年 75 萬人次，每年成長 0.5%，到 85 萬封頂。全線來回牌價 480 元，停車 1,000 席。</aside>
+<aside>纜車把人帶上來，旅館讓人留下來。湖邊的婚禮、山城的宴會廳，讓虎頭埤從半日遊變成兩天一夜。</aside>
 </section>
-<section id="model" data-transition="push">
-<x-connector x1="648" y1="456" x2="833" y2="523" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
-<x-connector x1="1272" y1="456" x2="1087" y2="523" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
-<x-connector x1="648" y1="840" x2="833" y2="777" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
-<x-connector x1="1272" y1="840" x2="1087" y2="777" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
-<div class="zoom" style="--i:2;position:absolute;left:780px;top:470px;width:360px;height:360px">
-<x-shape kind="ellipse" style="position:absolute;left:0px;top:0px;width:360px;height:360px;background:#F2A93B;box-shadow:0 0 80px rgba(242,169,59,.45)"></x-shape>
-<p class="sub" style="position:absolute;left:0px;top:122px;width:360px;text-align:center;color:#0B1426">站旅共構</p>
-<p class="small" style="position:absolute;left:0px;top:190px;width:360px;text-align:center;color:#0B1426">車站，就是門廳</p>
-</div>
-<div class="card rise" style="--i:3;position:absolute;left:128px;top:352px;width:520px"><p class="card-tag">ENGINE 01</p><h3 class="card-h">纜車</h3><p class="small">首年 75 萬人次，24 小時全天候隨需發車；全線來回牌價 NT$480。</p></div>
-<div class="card rise" style="--i:4;position:absolute;left:1272px;top:352px;width:520px"><p class="card-tag">ENGINE 02</p><h3 class="card-h">雙站旅館 400 房</h3><p class="small">T2 湖濱旅館 100 房＋T3 湖濱山城 300 房，車站即旅館大廳。</p></div>
-<div class="card rise" style="--i:5;position:absolute;left:128px;top:736px;width:520px"><p class="card-tag">ENGINE 03</p><h3 class="card-h">T1 階梯商店街</h3><p class="small">總樓地板 5,235 m²、84 格，出閘門即在店面之間。</p></div>
-<div class="card rise" style="--i:6;position:absolute;left:1272px;top:736px;width:520px"><p class="card-tag">ENGINE 04</p><h3 class="card-h">會議宴會・XR 樂園</h3><p class="small">T3 湖景宴會層、會議層與室內 XR 沉浸式樂園，延長停留。</p></div>
-<p class="eyebrow rise" style="--i:0">Composite model · 複合經營</p>
-<h2 class="title rise" style="--i:1">四具引擎，一套共構</h2>
-<aside>纜車把人帶上來，旅館讓人留下來，商店街和會議宴會、XR 樂園讓人花得下去。四具引擎共用同一套站體——這就是站旅共構的財務意義。</aside>
-</section>
-<section id="budget" class="paper" data-transition="fade">
-<p class="eyebrow rise" style="--i:0">CAPEX · 興建工程經費 697,484 萬元</p>
-<h2 class="title rise" style="--i:1">69.75 億元，花在哪裡</h2>
-<div style="display:flex;width:1664px;height:120px;margin-top:56px;border-radius:16px;overflow:hidden">
-<div class="seg fade" style="--i:2;width:25.10%;background:#1F6F7A"><p class="seg-t">纜車系統 25.10%</p></div>
-<div class="seg fade" style="--i:3;width:15.18%;background:#8A6A2E"><p class="seg-t">T1 15.18%</p></div>
-<div class="seg fade" style="--i:4;width:18.64%;background:#13203A"><p class="seg-t">T2 18.64%</p></div>
-<div class="seg fade" style="--i:5;width:37.06%;background:#B5651D"><p class="seg-t">T3 湖濱山城站 37.06%</p></div>
-<div class="seg fade" style="--i:6;width:4.02%;background:#5E7A4A"></div>
-</div>
-<div class="grid2 rise" style="--i:7;margin-top:48px;gap:28px 64px">
-<div class="leg"><div class="chip" style="background:#1F6F7A"></div><div><p class="label">纜車系統　175,057 萬元｜25.10%</p><p class="small">弦線與門架結構、錨碇、車輛 22 輛、月台門與充電、供電與控制通訊</p></div></div>
-<div class="leg"><div class="chip" style="background:#8A6A2E"></div><div><p class="label">T1 新化之門站　105,892 萬元｜15.18%</p><p class="small">光舟站體、南北階梯商店街、廣場與景觀、拆除</p></div></div>
-<div class="leg"><div class="chip" style="background:#13203A"></div><div><p class="label">T2 湖濱旅館站　130,000 萬元｜18.64%</p><p class="small">站旅共構，旅館 100 房，B1＋地上 6 層＋R5 月台層</p></div></div>
-<div class="leg"><div class="chip" style="background:#B5651D"></div><div><p class="label">T3 湖濱山城站　258,475 萬元｜37.06%</p><p class="small">站廳館與客房四翼，旅館 300 房，會議宴會層</p></div></div>
-<div class="leg"><div class="chip" style="background:#5E7A4A"></div><div><p class="label">T4 新化林場站　28,060 萬元｜4.02%</p><p class="small">85 m 站房、跨南 173 線懸臂鋼桁架、林場驛站</p></div></div>
-<div class="leg"><div class="chip" style="background:#0B1426"></div><div><p class="label">合計　697,484 萬元｜100%</p><p class="small">2026 年價、含稅</p></div></div>
-</div>
-<aside>五個工程包加總 697,484 萬元，也就是 69.75 億元。T3 最大，占 37%，因為它是全案量體最大的複合站體；纜車系統占四分之一，包含 22 輛車與兩座門架。</aside>
-</section>
-<section id="capital" data-transition="push">
-<svg width="400" height="400" viewBox="0 0 400 400" class="zoom" style="--i:4;position:absolute;left:1352px;top:340px;width:400px;height:400px" aria-label="總資金需求環圈圖：優先債務 62.67 億元、民間自有資金 28.90 億元">
-<circle cx="200" cy="200" r="160" fill="none" stroke="#1C2B48" stroke-width="56"/>
-<circle cx="200" cy="200" r="160" fill="none" stroke="#4FC3D0" stroke-width="56" stroke-dasharray="688 1005.3" stroke-dashoffset="-317.3" transform="rotate(-90 200 200)"/>
-<circle cx="200" cy="200" r="160" fill="none" stroke="#F2A93B" stroke-width="56" stroke-dasharray="317.3 1005.3" stroke-dashoffset="0" transform="rotate(-90 200 200)"/>
-</svg>
-<p class="small" style="position:absolute;left:1352px;top:470px;width:400px;text-align:center">總資金需求</p>
-<p class="stat-n" style="position:absolute;left:1352px;top:506px;width:400px;text-align:center">91.58 億</p>
-<p class="label" style="position:absolute;left:1272px;top:772px;width:560px;text-align:center"><span style="color:#F2A93B">民間自有 28.90 億</span>　｜　<span style="color:#4FC3D0">優先債務 62.67 億</span></p>
-<p class="eyebrow rise" style="--i:0">Capital · 資金需求與結構</p>
-<h2 class="title rise" style="--i:1">三個口徑，一套資金</h2>
-<div style="width:1040px;display:flex;flex-direction:column;gap:40px;margin-top:56px">
-<div class="slidein" style="--i:2"><div style="display:flex;justify-content:space-between"><p class="label" style="font-size:32px">興建工程經費</p><p class="label mono" style="font-size:32px">69.75 億元</p></div><div class="bar" style="width:792px;height:40px;margin-top:12px;background:#3A4D73"></div><p class="small" style="margin-top:12px">纜車系統與四站五個工程包合計（2026 年價、含稅）</p></div>
-<div class="slidein" style="--i:3"><div style="display:flex;justify-content:space-between"><p class="label" style="font-size:32px;color:#F2A93B">建設及資本化成本</p><p class="label mono" style="font-size:32px;color:#F2A93B">89.53 億元</p></div><div class="bar" style="width:1017px;height:40px;margin-top:12px;background:#F2A93B"></div><p class="small" style="margin-top:12px">優先債務以此為基礎，貸款比例 70%</p></div>
-<div class="slidein" style="--i:4"><div style="display:flex;justify-content:space-between"><p class="label" style="font-size:32px">總資金需求</p><p class="label mono" style="font-size:32px">91.58 億元</p></div><div class="bar" style="width:1040px;height:40px;margin-top:12px;background:#4FC3D0"></div><p class="small" style="margin-top:12px">含融資安排、償債準備金與初始營運資金</p></div>
-</div>
-<aside>三個數字各有用途：69.75 億是工程經費；89.53 億是建設及資本化成本，銀行聯貸以它的 70% 計，也就是 62.67 億；91.58 億是總資金需求，其餘 28.90 億由民間自有資金支應。</aside>
-</section>
-<section id="returns" data-transition="fade">
-<p class="eyebrow rise" style="--i:0">Returns · 財務指標</p>
-<h2 class="title rise" style="--i:1">報酬，穩穩跨過門檻</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:40px">
-<div class="rise" style="--i:2"><p class="kpi-u" style="margin:0 0 4px">Project IRR</p><p class="kpi-n">5.60%</p></div>
-<div class="rise" style="--i:3"><p class="kpi-u" style="margin:0 0 4px">Equity IRR</p><p class="kpi-n">7.00%</p></div>
-<div class="rise" style="--i:4"><p class="kpi-u" style="margin:0 0 4px;color:#4FC3D0">淨現值 NPV</p><p class="kpi-n">20.37</p></div>
-</div>
-<div class="fragment" style="position:relative;width:1664px;height:250px;margin-top:56px">
-<div style="position:absolute;left:1066px;top:36px;width:0px;height:214px;border-left:2px dashed #B9C6D8"></div>
-<p class="small mono" style="position:absolute;left:1078px;top:0px;width:300px">門檻 1.00</p>
-<p class="label" style="position:absolute;left:0px;top:56px;width:300px">最低 DSCR</p>
-<div class="bar" style="position:absolute;left:320px;top:48px;width:1105px;height:48px;background:#F2A93B"></div>
-<p class="label mono" style="position:absolute;left:1265px;top:54px;width:140px;text-align:right;color:#0B1426">1.48</p>
-<p class="label" style="position:absolute;left:0px;top:128px;width:300px">模型自償率</p>
-<div class="bar" style="position:absolute;left:320px;top:120px;width:1090px;height:48px;background:#4FC3D0"></div>
-<p class="label mono" style="position:absolute;left:1250px;top:126px;width:140px;text-align:right;color:#0B1426">1.46</p>
-<p class="label" style="position:absolute;left:0px;top:200px;width:300px">法定自償能力</p>
-<div class="bar" style="position:absolute;left:320px;top:192px;width:799px;height:48px;background:#4FC3D0"></div>
-<p class="label mono" style="position:absolute;left:959px;top:198px;width:140px;text-align:right;color:#0B1426">1.07</p>
-</div>
-<p class="small rise" style="--i:5;margin-top:24px">淨現值單位為億元，折現率 4.30%；法定自償能力依促參法施行細則計算，大於 1。</p>
-<aside>先講三個數字：Project IRR 5.60%、Equity IRR 7.00%、淨現值 20.37 億元。再按一下叫出償債與自償：最低 DSCR 1.48、模型自償率 1.46、法定自償能力 1.07。虛線是 1.00——三條都在線的右邊。</aside>
-</section>
-<section id="phases" class="paper" data-transition="push">
-<p class="eyebrow rise" style="--i:0">Timeline · 許可期間 50 年</p>
-<h2 class="title rise" style="--i:1">一次興建，全線開通</h2>
-<div class="fade" style="--i:2;position:relative;width:1664px;height:300px;margin-top:56px">
-<p class="label" style="position:absolute;left:0px;top:0px;width:700px">民國 116 年簽約 → 117 年 1 月 1 日契約生效</p>
-<p class="label" style="position:absolute;left:0px;top:84px;width:180px;color:#B5651D">興建 60 個月</p>
-<p class="label" style="position:absolute;left:190px;top:84px;width:400px">122 年 1 月全線開業</p>
-<p class="label" style="position:absolute;left:1264px;top:84px;width:400px;text-align:right">166 年底期滿移轉</p>
-<div style="position:absolute;left:0px;top:136px;width:166px;height:72px;border-radius:12px;background:#B5651D"></div>
-<div style="position:absolute;left:170px;top:136px;width:1494px;height:72px;border-radius:12px;background:#1F6F7A"></div>
-<p class="label" style="position:absolute;left:202px;top:155px;width:1000px;color:#F3EFE6">營運 45 年（民國 122～166）・24 小時全天候隨需發車</p>
-<x-shape kind="diamond" style="position:absolute;left:154px;top:122px;width:28px;height:28px;background:#F2A93B"></x-shape>
-<p class="small mono" style="position:absolute;left:0px;top:228px;width:120px">117</p>
-<p class="small mono" style="position:absolute;left:106px;top:228px;width:120px;text-align:center">122</p>
-<p class="small mono" style="position:absolute;left:439px;top:228px;width:120px;text-align:center">132</p>
-<p class="small mono" style="position:absolute;left:772px;top:228px;width:120px;text-align:center">142</p>
-<p class="small mono" style="position:absolute;left:1105px;top:228px;width:120px;text-align:center">152</p>
-<p class="small mono" style="position:absolute;left:1438px;top:228px;width:120px;text-align:center">162</p>
-<p class="small mono" style="position:absolute;left:1544px;top:264px;width:120px;text-align:right">166</p>
-</div>
+<section id="green" data-transition="fade">
+<img class="bleed kb" src="img/t3-span.jpg" alt="湖濱山城站與穿過林地的兩條弦線">
+<div class="scrim-b"></div>
+<div class="scrim-b" style="opacity:.7"></div>
+<div style="flex:1"></div>
+<p class="eyebrow rise" style="--i:1">Light on the land · 低擾動</p>
+<h2 class="title rise" style="--i:2">把地面，留給森林</h2>
 <div class="stats" style="margin-top:40px">
-<div class="stat rise" style="--i:4;border-top-color:#D8D1C2"><p class="stat-n">60 個月</p><p class="stat-l">興建期（民國 117～121）</p></div>
-<div class="stat rise" style="--i:5;border-top-color:#D8D1C2"><p class="stat-n">45 年</p><p class="stat-l">營運期（民國 122～166）</p></div>
-<div class="stat rise" style="--i:6;border-top-color:#D8D1C2"><p class="stat-n">50 年</p><p class="stat-l">許可期間</p></div>
+<div class="stat rise" style="--i:3"><p class="stat-n">2 座</p><p class="stat-l">全線落地門架</p></div>
+<div class="stat rise" style="--i:4"><p class="stat-n">600 kWp</p><p class="stat-l">T1、T3 屋頂太陽光電</p></div>
+<div class="stat rise" style="--i:5"><p class="stat-n">2 m+</p><p class="stat-l">車底與樹冠間距</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">全電動</p><p class="stat-l">車載電池，站端充電</p></div>
 </div>
-<aside>T1 到 T3 段與 T3 到 T4 段全線同步興建，117 年開工、五年後 122 年 1 月全線開業，一次開通，不分期。營運 45 年到 166 年底，期滿移轉主辦機關。圖上的長度是按年份比例畫的：五年興建，換四十五年營運。</aside>
+<aside>四站之間只落兩座門架，跨越水域不入水施工。T1、T3 屋頂太陽光電 600 kWp，一年自發自用約 0.75 GWh。車廂全電動。</aside>
 </section>
-<section id="path" data-transition="fade">
-<div class="fade" style="--i:2;position:absolute;left:128px;top:483px;width:1664px;height:2px;background:rgba(243,239,230,.28)"></div>
-<p class="eyebrow rise" style="--i:0">Process · 促參程序</p>
-<h2 class="title rise" style="--i:1">從提案到移轉的八步</h2>
-<div class="steps">
-<div class="rise" style="--i:2;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">01</p><div class="dot-done"></div><p class="label" style="margin-top:20px">合格申請人</p><p class="small">113.12.25<br>促參法第 46 條</p></div>
-<div class="rise" style="--i:3;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">02</p><div class="dot-done"></div><p class="label" style="margin-top:20px">優勝申請人</p><p class="small">114.05.22<br>初審平均 77.5 分</p></div>
-<div class="rise" style="--i:4;display:flex;flex-direction:column"><div class="slot" style="display:flex"><p class="pill">我們在這裡</p></div><p class="step-n" style="color:#F2A93B">03</p><div class="dot-now"></div><p class="label" style="margin-top:20px;color:#F2A93B">可行性評估審查</p><p class="small">第二次書面審查<br>修正報告已提送</p></div>
-<div class="rise" style="--i:5;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">04</p><div class="dot-next"></div><p class="label" style="margin-top:20px">核定・甄審</p><p class="small">可行性評估核定<br>後辦理甄審</p></div>
-<div class="rise" style="--i:6;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">05</p><div class="dot-next"></div><p class="label" style="margin-top:20px">簽約</p><p class="small">民國 116 年</p></div>
-<div class="rise" style="--i:6;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">06</p><div class="dot-next"></div><p class="label" style="margin-top:20px">興建</p><p class="small">民國 117～121<br>60 個月</p></div>
-<div class="rise" style="--i:7;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">07</p><div class="dot-next"></div><p class="label" style="margin-top:20px">營運</p><p class="small">民國 122～166<br>45 年</p></div>
-<div class="rise" style="--i:7;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">08</p><div class="dot-next"></div><p class="label" style="margin-top:20px">移轉</p><p class="small">期滿移轉<br>主辦機關</p></div>
-</div>
-<p class="sub rise" style="--i:8;margin-top:auto">民間自行規劃申請，已評定為本案優勝申請人。</p>
-<aside>我們走的是促參法第 46 條民間自行規劃申請：113 年底審定為合格申請人，114 年 5 月初審評定為優勝申請人，平均 77.5 分。現在是可行性評估報告第二次書面審查，修正報告已經提送。核定之後辦理甄審，116 年簽約。</aside>
-</section>
-<section id="benefits" class="paper" data-transition="fade">
-<p class="eyebrow rise" style="--i:0">Public value · 公共效益</p>
-<h2 class="title rise" style="--i:1">留在新化的，不只是風景</h2>
-<div class="grid2" style="margin-top:48px;gap:32px 32px">
-<div class="pcard rise" style="--i:2"><p class="card-tag">在地共榮</p><p class="stat-n" style="margin-top:12px">36 戶</p><p class="small" style="margin-top:12px">既有建物拆除後，36 戶回遷優先承租 T1 階梯商店街，熟悉的店家留在原地。</p></div>
-<div class="pcard rise" style="--i:3"><p class="card-tag">在地就業</p><p class="stat-n" style="margin-top:12px">472 人</p><p class="small" style="margin-top:12px">纜車、旅館、商店街與會展的長期營運人力。</p></div>
-<div class="pcard rise" style="--i:4"><p class="card-tag">少落地</p><p class="stat-n" style="margin-top:12px">2 座門架</p><p class="small" style="margin-top:12px">四站之間只落兩座門架，跨越水域不入水施工；車底與樹冠保持 2 公尺以上。</p></div>
-<div class="pcard rise" style="--i:5"><p class="card-tag">綠能</p><p class="stat-n" style="margin-top:12px">600 kWp</p><p class="small" style="margin-top:12px">T1、T3 屋頂太陽光電，年自發自用約 0.75 GWh；車廂全電動、站端充電。</p></div>
-</div>
-<aside>四件事：店家留下來、在地有工作、地面少擾動、屋頂自己發電。期滿之後，整套設施移轉給城市。</aside>
+<section id="facts" class="paper" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Project facts · 項目一覽</p>
+<h2 class="title rise" style="--i:1">項目一覽</h2>
+<table class="facts rise" style="--i:2"><tr><th style="width:22%">項目</th><th>內容</th></tr><tr><td>案件</td><td>臺南市新化區虎頭埤地區纜車興建營運移轉案</td></tr><tr><td>辦理方式</td><td>促參法第 46 條民間自行規劃申請（BOT）</td></tr><tr><td>主辦機關</td><td>臺南市政府觀光旅遊局</td></tr><tr><td>民間機構</td><td>雲天新能源科技股份有限公司（SKYTAXI）</td></tr><tr><td>路線</td><td>1,874.6 m・4 站 5 跨・門架 P1、P2</td></tr><tr><td>車廂</td><td>Unicar-T U4-431-01・22 輛（營運 20＋備用 2）</td></tr><tr><td>期程</td><td>116 年簽約・117～121 年興建・122 年 1 月全線開業</td></tr><tr><td>許可期間</td><td>50 年（營運至民國 166 年底）</td></tr><tr><td>興建工程經費</td><td>69.75 億元（2026 年價、含稅）</td></tr><tr><td>目前進度</td><td>已評定為優勝申請人；可行性評估報告第二次書面審查中</td></tr></table>
+<aside>一頁把案子的基本資料講完：促參 BOT、1,874.6 公尺、22 輛車、116 年簽約、122 年 1 月全線開業。</aside>
 </section>
 <section id="horizon" class="dusk" data-transition="fade">
 <svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="從新化的弦線旁升起三道虛線航跡，光點沿航跡往天空延伸">
@@ -593,29 +497,14 @@ body.idle #hud{opacity:0;transform:translateY(12px);pointer-events:none}
 <aside>這一頁是願景，不在本案的可行性評估範圍內：垂直起降場是獨立計畫，取得纜車合約後另行立項。今天要先做好的，是第一條線。</aside>
 </section>
 <section id="closing" data-transition="fade">
-<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="黎明前的群山與湖面，弦線橫越天際，兩部車廂往復">
-<defs>
-<linearGradient id="clsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060C19"/><stop offset="0.6" stop-color="#16244A"/><stop offset="1" stop-color="#5A4048"/></linearGradient>
-<radialGradient id="clhalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2A93B" stop-opacity="0.6"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1920" height="1080" fill="url(#clsky)"/>
-<g fill="#F3EFE6"><circle cx="1180" cy="90" r="1.4" opacity="0.6"/><circle cx="1420" cy="160" r="1" opacity="0.5"/><circle cx="1700" cy="70" r="1.6" opacity="0.6"/><circle cx="1840" cy="220" r="1" opacity="0.5"/><circle cx="1010" cy="70" r="2" opacity="0.7"><animate attributeName="opacity" values="0.25;1;0.25" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="1560" cy="260" r="1.8" opacity="0.7"><animate attributeName="opacity" values="0.25;1;0.25" dur="5s" begin="1s" repeatCount="indefinite"/></circle></g>
-<circle cx="1360" cy="700" r="420" fill="url(#clhalo)"/>
-<path d="M0 640 C200 580 340 600 480 560 C640 515 760 590 920 570 C1080 550 1200 470 1380 500 C1540 525 1700 560 1920 540 L1920 1080 L0 1080 Z" fill="#1C2A50"/>
-<path d="M0 760 C160 700 300 720 440 690 C600 655 720 720 900 700 C1060 682 1180 640 1340 660 C1520 682 1700 640 1920 680 L1920 1080 L0 1080 Z" fill="#111E3C"/>
-<path d="M0 990 C220 950 420 975 640 955 C860 935 1040 970 1260 960 C1480 950 1700 985 1920 965 L1920 1080 L0 1080 Z" fill="#070F1E"/>
-<line x1="960" y1="560" x2="960" y2="702" stroke="#B9C6D8" stroke-width="5"/>
-<path d="M-40 585 L160 600 Q560 700 960 560 Q1360 420 1760 520 L1960 545" fill="none" stroke="#F2A93B" stroke-width="3"/>
-<path d="M-40 603 L160 618 Q560 718 960 578 Q1360 438 1760 538 L1960 563" fill="none" stroke="#4FC3D0" stroke-width="2" opacity="0.7"/>
-<g transform="translate(160 600)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#F2A93B"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q400 100 800 -40 Q1200 -180 1600 -80"/></g></g>
-<g transform="translate(1760 538)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#4FC3D0"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q-400 -100 -800 40 Q-1200 180 -1600 80"/></g></g>
-</svg>
+<img class="bleed kb" src="img/night.jpg" alt="月光下的虎頭埤湖面">
+<div class="scrim-l"></div>
 <p class="eyebrow rise" style="--i:0">Thank you · 謝謝</p>
 <h2 class="hero blur" style="--i:1;letter-spacing:4px">把天空，<br>接回新化。</h2>
 <div style="flex:1"></div>
 <p class="label rise" style="--i:4;font-size:32px">雲天新能源科技股份有限公司　SKYTAXI</p>
 <p class="small mono rise" style="--i:5;margin-top:8px">Skytaxi.com.tw</p>
-<aside>收尾。讓車廂繼續跑，留一點安靜。謝謝大家。</aside>
+<aside>收尾。月光下的虎頭埤。謝謝大家。</aside>
 </section>
 </div>
 </main>

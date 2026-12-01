@@ -3,7 +3,7 @@
 #   預設：tools/deck/hutoupi-showcase → www/deck/index.html
 # 來源資料夾結構：deck.json（order、title、faces）、deck.css、slides/<id>.html
 # 修改投影片後重新執行本程式，再執行 python3 tools/add_home.py，提交推送即上線。
-import json, pathlib, sys, html
+import json, pathlib, sys, html, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 src = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'tools/deck/hutoupi-showcase'
@@ -12,6 +12,13 @@ out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'www/deck/index
 deck = json.loads((src / 'deck.json').read_text(encoding='utf-8'))
 css = (src / 'deck.css').read_text(encoding='utf-8')
 slides = '\n'.join((src / 'slides' / f'{i}.html').read_text(encoding='utf-8').strip() for i in deck['order'])
+# 雲端簡報的圖址（/_blob/…）對應到網站本地圖檔（images.json），並把用到的圖複製到輸出資料夾
+imap = json.loads((src / 'images.json').read_text(encoding='utf-8')) if (src / 'images.json').exists() else {}
+used = []
+for blob, rel in imap.items():
+    if blob in slides:
+        slides = slides.replace(f'"{blob}"', f'"{rel}"'); used.append(rel)
+assert '/_blob/' not in slides, '有圖址未在 images.json 登錄'
 fonts = '\n'.join(f'<link rel="stylesheet" href="{html.escape(f["href"])}">' for f in deck.get('faces', {}).values() if f.get('href'))
 title = html.escape(deck.get('title', '簡報'))
 
@@ -25,6 +32,10 @@ p,h1,h2,h3{margin:0}
 #deck>section.on{display:flex}
 aside{display:none!important}
 x-shape,x-icon{display:block}
+#deck table{border-collapse:collapse}
+#deck th,#deck td{text-align:left;padding:.42em .7em;border-bottom:1px solid #D8D1C2;vertical-align:top}
+#deck th{font-weight:700;border-bottom:2px solid #0B1426}
+#deck td:first-child{font-weight:700;white-space:nowrap}
 x-shape[kind=ellipse]{border-radius:50%}
 x-shape[kind=diamond]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
@@ -238,4 +249,7 @@ page = f'''<!doctype html>
 '''
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding='utf-8')
-print('wrote', out.relative_to(ROOT) if out.is_relative_to(ROOT) else out, f'{len(page.encode()):,} bytes', len(deck['order']), 'slides')
+for rel in used:
+    (out.parent / rel).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src / rel, out.parent / rel)
+print('wrote', out.relative_to(ROOT) if out.is_relative_to(ROOT) else out, f'{len(page.encode()):,} bytes', len(deck['order']), 'slides', len(used), 'images')

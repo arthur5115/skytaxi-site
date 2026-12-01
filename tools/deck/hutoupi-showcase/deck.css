@@ -101,3 +101,21 @@ section.dusk { background: linear-gradient(170deg, #0B1426 0%, #1B2B52 55%, #6B4
 
 .fragment { opacity: 0; transform: translateY(32px); transition: opacity 600ms ease, transform 600ms ease; }
 .fragment.visible { opacity: 1; transform: none; }
+
+/* ===== photo layer (v2：項目介紹版) ===== */
+.bleed { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.scrim-l { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(6,12,25,.9) 0%, rgba(6,12,25,.55) 42%, rgba(6,12,25,0) 72%); }
+.scrim-b { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(6,12,25,.92) 0%, rgba(6,12,25,.35) 34%, rgba(6,12,25,0) 55%); }
+.scrim-t { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(180deg, rgba(6,12,25,.82) 0%, rgba(6,12,25,.25) 40%, rgba(6,12,25,0) 60%); }
+@keyframes kb { from { transform: scale(1.14); } }
+.kb { animation: kb 9s cubic-bezier(.2,.6,.2,1) both; }
+.ph { border-radius: 20px; overflow: hidden; background: #13203A; }
+.ph-img { width: 100%; object-fit: cover; display: block; }
+.cap-h { font-size: 32px; font-weight: 700; line-height: 1.35; margin: 16px 0 4px; }
+.cap { font-size: 24px; line-height: 1.45; color: #B9C6D8; margin: 0; }
+.row3 { display: flex; gap: 32px; margin-top: 40px; }
+.row3 > div { flex: 1; }
+.row5 { display: flex; gap: 24px; margin-top: 40px; }
+.row5 > div { flex: 1; }
+.time { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: #F2A93B; margin: 16px 0 0; }
+.facts { width: 1664px; font-size: 26px; color: #0B1426; margin-top: 40px; }
