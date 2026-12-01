@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>虎頭埤纜車｜雲上的新化｜簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap">
+<style>
+:root {
+  --ink: #0B1426;
+  --ink2: #13203A;
+  --paper: #F3EFE6;
+  --amber: #F2A93B;
+  --teal: #4FC3D0;
+  --mist: #B9C6D8;
+  --slate: #4B5566;
+  --rust: #B5651D;
+  --dteal: #1F6F7A;
+}
+
+body { font-family: 'Noto Sans TC', Arial, sans-serif; color: #F3EFE6; }
+
+section { padding: 128px; background: #0B1426; color: #F3EFE6; display: flex; flex-direction: column; box-sizing: border-box; }
+section.paper { background: #F3EFE6; color: #0B1426; }
+section.amber { background: #F2A93B; color: #0B1426; }
+section.dusk { background: linear-gradient(170deg, #0B1426 0%, #1B2B52 55%, #6B4A4A 100%); }
+
+/* type scale: 168 / 88 / 64 / 48 / 32 / 24 */
+.eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #F2A93B; margin: 0 0 24px; }
+.paper .eyebrow { color: #B5651D; }
+.amber .eyebrow { color: #0B1426; }
+.title { font-family: 'Noto Serif TC', Georgia, serif; font-size: 88px; font-weight: 700; line-height: 1.12; letter-spacing: -1px; margin: 0; }
+.hero { font-family: 'Noto Serif TC', Georgia, serif; font-size: 168px; font-weight: 900; line-height: 1.05; letter-spacing: 12px; margin: 0; }
+.sub { font-family: 'Noto Serif TC', Georgia, serif; font-size: 48px; font-weight: 600; line-height: 1.25; margin: 0; }
+.statement { font-family: 'Noto Serif TC', Georgia, serif; font-size: 88px; font-weight: 900; line-height: 1.15; margin: 0; }
+.lede { font-size: 32px; line-height: 1.5; color: #B9C6D8; margin: 0; }
+.paper .lede { color: #4B5566; }
+.amber .lede { color: #3A2A10; }
+.small { font-size: 24px; line-height: 1.45; color: #B9C6D8; margin: 0; }
+.paper .small { color: #4B5566; }
+.label { font-size: 24px; font-weight: 700; line-height: 1.4; margin: 0; }
+.mono { font-family: 'Space Grotesk', Arial, sans-serif; }
+
+/* big numbers */
+.kpi-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 168px; font-weight: 700; line-height: 1; letter-spacing: -4px; margin: 0; color: #F3EFE6; }
+.kpi-u { font-size: 32px; font-weight: 700; line-height: 1.4; margin: 12px 0 4px; color: #F2A93B; }
+.stat-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1.05; letter-spacing: -1px; margin: 0; }
+.stat-l { font-size: 24px; line-height: 1.4; color: #B9C6D8; margin: 8px 0 0; }
+.paper .stat-l { color: #4B5566; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+.kpi { border-top: 2px solid rgba(243,239,230,.2); padding-top: 24px; }
+.stats { display: flex; gap: 48px; margin-top: 48px; }
+.stat { flex: 1; border-top: 2px solid rgba(243,239,230,.2); padding-top: 20px; }
+
+/* stations */
+.stn-code { position: absolute; left: 112px; top: 96px; width: 560px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 360px; font-weight: 700; line-height: 1; letter-spacing: -16px; color: #F2A93B; margin: 0; }
+.stn-body { margin-left: 520px; }
+.mini-line { position: absolute; left: 128px; top: 880px; width: 1664px; height: 2px; background: rgba(243,239,230,.28); }
+.mini-dot { position: absolute; top: 873px; width: 16px; height: 16px; border-radius: 50%; background: #F3EFE6; }
+.ring { position: absolute; top: 857px; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid #F2A93B; border-radius: 50%; box-shadow: 0 0 32px rgba(242,169,59,.55); }
+.mini-lab { position: absolute; top: 904px; width: 200px; font-size: 24px; line-height: 1.3; color: #B9C6D8; margin: 0; }
+
+/* cards */
+.card { background: #13203A; border: 1px solid rgba(243,239,230,.12); border-radius: 20px; padding: 28px 32px; box-sizing: border-box; }
+.pcard { background: #FBF8F2; border: 1px solid #E0D9CB; border-radius: 24px; padding: 36px 40px; box-sizing: border-box; box-shadow: 0 4px 24px rgba(11,20,38,.06); }
+.card-h { font-size: 32px; font-weight: 700; line-height: 1.35; margin: 4px 0 8px; }
+.card-tag { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #4FC3D0; margin: 0; }
+.paper .card-tag { color: #B5651D; }
+
+/* chain */
+.chain { display: flex; align-items: center; gap: 16px; margin-top: 56px; }
+.link { flex: 1; background: #FBF8F2; border: 1px solid #E0D9CB; border-radius: 20px; padding: 24px 20px; box-sizing: border-box; }
+.link-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; margin: 0; color: #0B1426; }
+.link-op { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600; color: #B5651D; margin: 0; }
+.arrow { width: 36px; height: 18px; background: #B5651D; }
+
+/* bars */
+.bar { border-radius: 12px; }
+.seg { display: flex; align-items: center; padding: 0 16px; box-sizing: border-box; overflow: hidden; }
+.seg-t { font-size: 24px; font-weight: 700; color: #F3EFE6; margin: 0; white-space: nowrap; }
+.chip { width: 24px; height: 24px; border-radius: 6px; flex: none; margin-top: 6px; }
+.leg { display: flex; gap: 16px; }
+
+/* path */
+.steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; margin-top: 64px; }
+.slot { height: 48px; }
+.pill { font-size: 24px; font-weight: 700; color: #0B1426; background: #F2A93B; border-radius: 24px; padding: 6px 16px; margin: 0; align-self: flex-start; }
+.step-n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 48px; font-weight: 700; line-height: 1.1; color: #4FC3D0; margin: 16px 0 16px; }
+.dot-done { width: 24px; height: 24px; border-radius: 50%; background: #F2A93B; }
+.dot-now { width: 24px; height: 24px; border-radius: 50%; background: #F2A93B; box-shadow: 0 0 0 8px rgba(242,169,59,.25), 0 0 40px rgba(242,169,59,.7); }
+.dot-next { width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #0B1426; border: 3px solid #B9C6D8; }
+
+/* motion — plain rule is the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(48px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes blurin { from { opacity: 0; filter: blur(18px); } }
+@keyframes zoomin { from { opacity: 0; transform: scale(1.15); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(-80px); } }
+.rise { animation: rise 900ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+.fade { animation: fadein 1100ms ease-out both; animation-delay: calc(var(--i, 0) * 130ms); }
+.blur { animation: blurin 1300ms ease-out both; animation-delay: calc(var(--i, 0) * 130ms); }
+.zoom { animation: zoomin 1300ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+.slidein { animation: slidein 900ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 1.6s ease-out both }
+
+.fragment { opacity: 0; transform: translateY(32px); transition: opacity 600ms ease, transform 600ms ease; }
+.fragment.visible { opacity: 1; transform: none; }
+
+
+html,body{margin:0;height:100%;background:#03060d;overflow:hidden;-webkit-font-smoothing:antialiased}
+body.idle,body.idle *{cursor:none!important}
+p,h1,h2,h3{margin:0}
+#stage{position:fixed;inset:0;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px}
+#deck>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none;will-change:transform,opacity}
+#deck>section.on{display:flex}
+aside{display:none!important}
+x-shape,x-icon{display:block}
+x-shape[kind=ellipse]{border-radius:50%}
+x-shape[kind=diamond]{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#F2A93B;box-shadow:0 0 12px rgba(242,169,59,.8);transition:width .6s cubic-bezier(.2,.7,.2,1);z-index:20}
+#hud{position:fixed;right:18px;bottom:16px;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(11,20,38,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(243,239,230,.14);font:600 14px/1 "Space Grotesk","Noto Sans TC",system-ui,sans-serif;color:#F3EFE6;z-index:30;transition:opacity .4s,transform .4s}
+body.idle #hud{opacity:0;transform:translateY(12px);pointer-events:none}
+#hud button{all:unset;cursor:pointer;min-width:38px;height:38px;padding:0 12px;box-sizing:border-box;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;color:#F3EFE6;font:inherit}
+#hud button:hover{background:rgba(243,239,230,.12)}
+#hud button:focus-visible{outline:2px solid #F2A93B}
+#hud button.act{background:#F2A93B;color:#0B1426}
+#cnt{min-width:74px;text-align:center;letter-spacing:1px;font-variant-numeric:tabular-nums}
+#notes{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:min(900px,86vw);max-height:34vh;overflow:auto;padding:20px 26px;border-radius:16px;background:rgba(11,20,38,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(243,239,230,.16);color:#E6EAF0;font:400 18px/1.7 "Noto Sans TC",system-ui,sans-serif;z-index:25;display:none}
+#notes.on{display:block}
+#notes b{display:block;color:#F2A93B;font:600 13px/1 "Space Grotesk",sans-serif;letter-spacing:3px;margin-bottom:10px}
+#ov{position:fixed;inset:0;z-index:40;background:rgba(3,6,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto;display:none;padding:56px 40px 90px;box-sizing:border-box}
+#ov.on{display:block}
+#ov h2{font:700 22px/1 "Noto Sans TC",system-ui,sans-serif;color:#F3EFE6;margin:0 auto 26px;max-width:1700px;letter-spacing:2px}
+#ov .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw),1fr));gap:22px;max-width:1700px;margin:0 auto}
+#ov .tile{all:unset;cursor:pointer;display:block;position:relative;border-radius:10px;overflow:hidden;outline:1px solid rgba(243,239,230,.14);aspect-ratio:16/9;transition:transform .25s,outline-color .25s}
+#ov .tile:hover,#ov .tile:focus-visible{transform:translateY(-4px);outline:2px solid #F2A93B}
+#ov .tile.cur{outline:3px solid #F2A93B}
+#ov .tile .shrink{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none}
+#ov .tile .shrink section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:flex}
+#ov .tile .shrink *{animation:none!important;transition:none!important}
+#ov .tile .shrink .fragment{opacity:1!important;transform:none!important}
+#ov .tile i{position:absolute;left:8px;top:8px;font:700 13px/1 "Space Grotesk",sans-serif;font-style:normal;color:#0B1426;background:#F2A93B;border-radius:6px;padding:5px 7px}
+#hint{position:fixed;left:50%;top:24px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:rgba(11,20,38,.8);color:#B9C6D8;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;z-index:30;transition:opacity 1s;pointer-events:none}
+#hint.gone{opacity:0}
+
+</style>
+</head>
+<body>
+<main id="stage" aria-label="虎頭埤纜車｜雲上的新化">
+<div id="deck">
+<section id="cover" data-transition="fade">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="夜空下層疊的山稜與湖面，兩條預力弦線橫越天際，兩部車廂沿 A、B 兩線往復">
+<defs>
+<linearGradient id="cvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060C19"/><stop offset="0.55" stop-color="#0E1D3A"/><stop offset="1" stop-color="#2B2840"/></linearGradient>
+<radialGradient id="cvhalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2A93B" stop-opacity="0.45"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+<linearGradient id="cvlake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2B52"/><stop offset="1" stop-color="#0A1428"/></linearGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#cvsky)"/>
+<g fill="#F3EFE6">
+<circle cx="120" cy="80" r="1.2" opacity="0.7"/><circle cx="260" cy="180" r="0.9" opacity="0.6"/><circle cx="700" cy="90" r="1.3" opacity="0.7"/><circle cx="840" cy="210" r="0.8" opacity="0.5"/><circle cx="1150" cy="160" r="1" opacity="0.6"/><circle cx="1420" cy="60" r="0.9" opacity="0.6"/><circle cx="1830" cy="170" r="1" opacity="0.6"/><circle cx="460" cy="260" r="1.1" opacity="0.6"/><circle cx="620" cy="330" r="0.9" opacity="0.5"/><circle cx="1080" cy="260" r="0.8" opacity="0.5"/><circle cx="1240" cy="330" r="1" opacity="0.6"/><circle cx="1790" cy="280" r="1.1" opacity="0.6"/><circle cx="60" cy="220" r="1" opacity="0.6"/><circle cx="980" cy="150" r="0.7" opacity="0.5"/><circle cx="1360" cy="240" r="0.8" opacity="0.5"/><circle cx="760" cy="40" r="1" opacity="0.6"/><circle cx="1880" cy="40" r="1.2" opacity="0.7"/><circle cx="330" cy="380" r="0.8" opacity="0.5"/><circle cx="1120" cy="420" r="0.7" opacity="0.4"/><circle cx="1640" cy="350" r="0.9" opacity="0.5"/><circle cx="560" cy="430" r="0.8" opacity="0.4"/><circle cx="1000" cy="360" r="1" opacity="0.5"/>
+<circle cx="380" cy="60" r="2.2" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" begin="0s" repeatCount="indefinite"/></circle>
+<circle cx="1010" cy="70" r="2.4" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4s" begin="0.6s" repeatCount="indefinite"/></circle>
+<circle cx="1700" cy="90" r="2" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.6s" begin="1.1s" repeatCount="indefinite"/></circle>
+<circle cx="520" cy="140" r="1.8" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="5s" begin="0.3s" repeatCount="indefinite"/></circle>
+<circle cx="1290" cy="110" r="2" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4.4s" begin="1.6s" repeatCount="indefinite"/></circle>
+<circle cx="900" cy="300" r="1.8" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.8s" begin="0.9s" repeatCount="indefinite"/></circle>
+<circle cx="1560" cy="190" r="1.8" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4.8s" begin="2s" repeatCount="indefinite"/></circle>
+<circle cx="200" cy="300" r="1.6" opacity="0.8"><animate attributeName="opacity" values="0.25;1;0.25" dur="4.2s" begin="1.3s" repeatCount="indefinite"/></circle>
+</g>
+<g opacity="0"><line x1="1180" y1="70" x2="1260" y2="100" stroke="#F3EFE6" stroke-width="2" stroke-linecap="round"/><animate attributeName="opacity" values="0;1;0" dur="1.4s" begin="1.8s"/><animateTransform attributeName="transform" type="translate" from="0 0" to="380 150" dur="1.4s" begin="1.8s"/></g>
+<circle cx="1520" cy="300" r="260" fill="url(#cvhalo)"/>
+<circle cx="1520" cy="300" r="64" fill="#F6E7C8" opacity="0.92"/>
+<path d="M0 640 C200 580 340 600 480 560 C640 515 760 590 920 570 C1080 550 1200 470 1380 500 C1540 525 1700 560 1920 540 L1920 1080 L0 1080 Z" fill="#16264A"/>
+<path d="M0 760 C160 700 300 720 440 690 C600 655 720 720 900 700 C1060 682 1180 640 1340 660 C1520 682 1700 640 1920 680 L1920 1080 L0 1080 Z" fill="#0F1C38"/>
+<path d="M0 860 C300 840 700 850 1000 870 C1300 890 1600 860 1920 870 L1920 1080 L0 1080 Z" fill="url(#cvlake)"/>
+<g stroke="#F2A93B" stroke-linecap="round" opacity="0.5"><line x1="1440" y1="895" x2="1600" y2="895" stroke-width="3"/><line x1="1470" y1="920" x2="1570" y2="920" stroke-width="2"/><line x1="1490" y1="945" x2="1550" y2="945" stroke-width="2"/><line x1="1505" y1="968" x2="1535" y2="968" stroke-width="2"/></g>
+<path d="M0 990 C220 950 420 975 640 955 C860 935 1040 970 1260 960 C1480 950 1700 985 1920 965 L1920 1080 L0 1080 Z" fill="#060C19"/>
+<rect x="128" y="596" width="64" height="120" rx="6" fill="#1E2F55"/><rect x="140" y="612" width="40" height="10" rx="2" fill="#F2A93B" opacity="0.85"/><rect x="140" y="634" width="40" height="10" rx="2" fill="#F2A93B" opacity="0.6"/>
+<rect x="1726" y="514" width="68" height="150" rx="6" fill="#1E2F55"/><rect x="1738" y="530" width="44" height="10" rx="2" fill="#F2A93B" opacity="0.85"/><rect x="1738" y="552" width="44" height="10" rx="2" fill="#F2A93B" opacity="0.6"/>
+<line x1="960" y1="560" x2="960" y2="702" stroke="#B9C6D8" stroke-width="5"/><line x1="944" y1="702" x2="976" y2="702" stroke="#B9C6D8" stroke-width="5"/>
+<path d="M-40 585 L160 600 Q560 700 960 560 Q1360 420 1760 520 L1960 545" fill="none" stroke="#F2A93B" stroke-width="3" stroke-dasharray="2400" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2400" to="0" dur="2.6s" begin="0s"/></path>
+<path d="M-40 603 L160 618 Q560 718 960 578 Q1360 438 1760 538 L1960 563" fill="none" stroke="#4FC3D0" stroke-width="2" opacity="0.7" stroke-dasharray="2400" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2400" to="0" dur="2.6s" begin="0.3s"/></path>
+<g transform="translate(160 600)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#F2A93B"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q400 100 800 -40 Q1200 -180 1600 -80"/></g></g>
+<g transform="translate(1760 538)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#4FC3D0"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q-400 -100 -800 40 Q-1200 180 -1600 80"/></g></g>
+</svg>
+<p class="eyebrow rise" style="--i:1">Tainan · Hsinhua · BOT · 2026</p>
+<h1 class="hero blur" style="--i:2">虎頭埤纜車</h1>
+<p class="sub rise" style="--i:4;color:#B9C6D8;margin-top:24px">雲上的新化　一條 1,874.6 公尺的天際線</p>
+<div style="flex:1"></div>
+<p class="small rise" style="--i:6;color:#F3EFE6">雲天新能源科技股份有限公司　SKYTAXI　｜　促參法第 46 條民間自行規劃申請案</p>
+<aside>開場。讓畫面先跑幾秒：弦線從左到右被畫出來，兩部車廂在 A、B 兩線上各自往復。這就是我們要做的事——在新化的天空畫一條線。</aside>
+</section>
+<section id="prologue" class="amber" data-transition="push">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="">
+<path d="M560 1120 Q1180 640 1980 700" fill="none" stroke="#0B1426" stroke-width="3" opacity="0.35" stroke-dasharray="1700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1700" to="0" dur="2.4s" begin="0.4s"/></path>
+<path d="M560 1140 Q1180 660 1980 720" fill="none" stroke="#0B1426" stroke-width="2" opacity="0.2" stroke-dasharray="1700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1700" to="0" dur="2.4s" begin="0.6s"/></path>
+<g transform="translate(1340 826)"><line x1="0" y1="0" x2="0" y2="14" stroke="#0B1426" stroke-width="3"/><rect x="-34" y="14" width="68" height="42" rx="13" fill="#0B1426"/><rect x="-24" y="22" width="48" height="16" rx="4" fill="#F2A93B"/></g>
+</svg>
+<p class="eyebrow rise" style="--i:0">Prologue · 序</p>
+<p class="statement rise" style="--i:1">臺灣第一座水庫，</p>
+<p class="statement rise" style="--i:3">近一百八十年的湖光，</p>
+<p class="statement rise" style="--i:5">等一條穿越天空的線。</p>
+<p class="lede rise" style="--i:7;margin-top:48px;width:1120px">虎頭埤纜車以弦線纜車系統，串起新化之門、湖濱、山城與林場四站——讓新化第一次，被人從空中看見。</p>
+<aside>停一下，讓三行字一行一行落下來。這條線不只用來移動，它是一個新的觀看角度。</aside>
+</section>
+<section id="numbers" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">At a glance · 一頁看懂</p>
+<h2 class="title rise" style="--i:1">四站、一線、四十五年</h2>
+<div class="grid2" style="margin-top:48px">
+<div class="kpi rise" style="--i:2"><p class="kpi-n">1,874.6</p><p class="kpi-u">公尺｜全線長度</p><p class="small">五跨連接四站，全線只設 P1、P2 兩座門架</p></div>
+<div class="kpi rise" style="--i:3"><p class="kpi-n n">4</p><p class="kpi-u">座車站｜T1—T4</p><p class="small">新化之門・湖濱旅館・湖濱山城・新化林場</p></div>
+<div class="kpi rise" style="--i:4"><p class="kpi-n n">45</p><p class="kpi-u">年｜營運期（民國 122～166）</p><p class="small">許可期間 50 年，含 5 年興建；期滿移轉主辦機關</p></div>
+<div class="kpi rise" style="--i:5"><p class="kpi-n">69.75</p><p class="kpi-u">億元｜興建工程經費</p><p class="small">纜車系統與四站五個工程包合計（2026 年價、含稅）</p></div>
+</div>
+<aside>四個數字記住這個案子：1,874.6 公尺、4 站、45 年營運、69.75 億元。後面每一頁都是在展開這四個數字。</aside>
+</section>
+<section id="route" data-transition="push">
+<p class="eyebrow rise" style="--i:0">Route profile · 縱斷面</p>
+<h2 class="title rise" style="--i:1">1,874.6 公尺，五跨四站</h2>
+<div class="fade" style="--i:2;position:relative;width:1664px;height:560px;margin-top:48px">
+<svg width="1664" height="520" viewBox="0 0 1664 520" style="position:absolute;left:0;top:0;width:1664px;height:520px" aria-label="全線縱斷面示意：T1 至 T4 五跨，P1 與 P2 兩座門架，兩部車廂沿 A、B 兩線各自往復">
+<defs><linearGradient id="rtground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2E56"/><stop offset="1" stop-color="#0B1426"/></linearGradient></defs>
+<line x1="32" y1="18" x2="964" y2="18" stroke="#F2A93B" stroke-width="3"/><line x1="32" y1="10" x2="32" y2="26" stroke="#F2A93B" stroke-width="3"/><line x1="964" y1="10" x2="964" y2="26" stroke="#F2A93B" stroke-width="3"/>
+<line x1="970" y1="18" x2="1632" y2="18" stroke="#4FC3D0" stroke-width="3"/><line x1="970" y1="10" x2="970" y2="26" stroke="#4FC3D0" stroke-width="3"/><line x1="1632" y1="10" x2="1632" y2="26" stroke="#4FC3D0" stroke-width="3"/>
+<path d="M32 312 C120 300 200 340 330 318 C390 306 440 300 490 316 C580 340 640 300 711 290 C780 280 880 300 967 292 C1060 284 1150 215 1248 190 C1360 168 1520 230 1632 268 L1632 440 L32 440 Z" fill="url(#rtground)"/>
+<g stroke="#B9C6D8" stroke-width="2" stroke-dasharray="4 8" opacity="0.5"><line x1="32" y1="270" x2="32" y2="440"/><line x1="711" y1="176" x2="711" y2="440"/><line x1="967" y1="174" x2="967" y2="440"/><line x1="1632" y1="190" x2="1632" y2="440"/></g>
+<line x1="413" y1="201" x2="413" y2="306" stroke="#B9C6D8" stroke-width="5"/><line x1="401" y1="306" x2="425" y2="306" stroke="#B9C6D8" stroke-width="5"/>
+<line x1="1248" y1="70" x2="1248" y2="192" stroke="#B9C6D8" stroke-width="5"/><line x1="1236" y1="192" x2="1260" y2="192" stroke="#B9C6D8" stroke-width="5"/>
+<path d="M32 264 Q222 280 413 201 Q562 226 711 168 Q839 204 967 166 Q1107 166 1248 70 Q1440 178 1632 184" fill="none" stroke="#F2A93B" stroke-width="3" stroke-dasharray="2000" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2000" to="0" dur="2.2s" begin="0.2s"/></path>
+<path d="M32 272 Q222 288 413 209 Q562 234 711 176 Q839 212 967 174 Q1107 174 1248 78 Q1440 186 1632 192" fill="none" stroke="#4FC3D0" stroke-width="2" opacity="0.75" stroke-dasharray="2000" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2000" to="0" dur="2.2s" begin="0.5s"/></path>
+<g fill="#F3EFE6" stroke="#F2A93B" stroke-width="3"><circle cx="32" cy="264" r="9"/><circle cx="711" cy="168" r="9"/><circle cx="967" cy="166" r="9"/><circle cx="1632" cy="184" r="9"/></g>
+<g transform="translate(32 264)"><g><rect x="-12" y="6" width="24" height="15" rx="5" fill="#F2A93B"/><animateMotion dur="20s" begin="0s" repeatCount="indefinite" path="M0 0 Q190 16 381 -63 Q530 -38 679 -96 Q807 -60 935 -98 Q1075 -98 1216 -194 Q1408 -86 1600 -80"/></g></g>
+<g transform="translate(1632 192)"><g><rect x="-12" y="6" width="24" height="15" rx="5" fill="#4FC3D0"/><animateMotion dur="20s" begin="0s" repeatCount="indefinite" path="M0 0 Q-192 -6 -384 -114 Q-525 -18 -665 -18 Q-793 20 -921 -16 Q-1070 42 -1219 17 Q-1410 96 -1600 80"/></g></g>
+</svg>
+<p class="label" style="position:absolute;left:32px;top:30px;width:600px;color:#F2A93B">T1—T3 段　1,095.2 m</p>
+<p class="label" style="position:absolute;left:982px;top:30px;width:640px;color:#4FC3D0">T3—T4 段　779.4 m　｜　全線同步興建</p>
+<p class="small mono" style="position:absolute;left:142px;top:206px;width:160px;text-align:center">446.0 m</p>
+<p class="small mono" style="position:absolute;left:482px;top:155px;width:160px;text-align:center">350.0 m</p>
+<p class="small mono" style="position:absolute;left:759px;top:136px;width:160px;text-align:center">299.2 m</p>
+<p class="small mono" style="position:absolute;left:1027px;top:92px;width:160px;text-align:center">329.4 m</p>
+<p class="small mono" style="position:absolute;left:1360px;top:103px;width:160px;text-align:center">450.0 m</p>
+<p class="small" style="position:absolute;left:425px;top:240px;width:220px;color:#F3EFE6">P1 門架</p>
+<p class="small" style="position:absolute;left:1028px;top:150px;width:210px;text-align:right;color:#F3EFE6">P2 門架</p>
+<p class="small" style="position:absolute;left:0px;top:452px;width:260px;color:#F3EFE6"><b>T1 新化之門站</b><br>CH 0+000.0<br>EL.52.60</p>
+<p class="small" style="position:absolute;left:591px;top:452px;width:240px;text-align:center;color:#F3EFE6"><b>T2 湖濱旅館站</b><br>CH 0+796.0<br>EL.68.60</p>
+<p class="small" style="position:absolute;left:847px;top:452px;width:240px;text-align:center;color:#F3EFE6"><b>T3 湖濱山城站</b><br>CH 1+095.2<br>EL.69.00</p>
+<p class="small" style="position:absolute;left:1392px;top:452px;width:240px;text-align:right;color:#F3EFE6"><b>T4 新化林場站</b><br>CH 1+874.6<br>EL.66.00</p>
+</div>
+<aside>五跨：446.0、350.0、299.2、329.4、450.0，加起來剛好 1,874.6 公尺。最長一跨 450 公尺，全線只有 P1、P2 兩座門架落地。黃線與青線是 A、B 兩線，各自獨立往復。T1 到 T3 段與 T3 到 T4 段全線同步興建。</aside>
+</section>
+<section id="t1" data-transition="magic">
+<p id="stn-code" class="stn-code zoom">T1</p>
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:104px"></div>
+<p class="mini-lab" style="left:128px;color:#F2A93B">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right">T4 新化林場</p>
+<div class="stn-body">
+<p class="eyebrow rise" style="--i:1">Station 01 · CH 0+000.0 · EL.52.60</p>
+<h2 class="title rise" style="--i:2">新化之門站</h2>
+<p class="sub rise" style="--i:3;color:#F2A93B;margin-top:12px">光舟站體，出閘門即入街</p>
+<p class="lede rise" style="--i:4;margin-top:24px">全線起點，也是國際級的地標入口。光舟站體搭配南北階梯商店街，出閘門就在店面之間；起點站、行控中心與旅遊服務中心都設在這裡。</p>
+<div class="stats">
+<div class="stat rise" style="--i:5"><p class="stat-n">5,235 m²</p><p class="stat-l">階梯商店街<br>總樓地板</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">84 格</p><p class="stat-l">商店格間</p></div>
+<div class="stat rise" style="--i:7"><p class="stat-n">36 戶</p><p class="stat-l">回遷戶<br>優先承租</p></div>
+</div>
+</div>
+<aside>T1 是門。光舟站體加上南北階梯商店街，旅客一出閘門就站在店面之間。原本住在這裡的 36 戶回遷優先承租——開發不是把人趕走，是把人留下。</aside>
+</section>
+<section id="t2" data-transition="magic">
+<p id="stn-code" class="stn-code zoom">T2</p>
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:811px"></div>
+<p class="mini-lab" style="left:128px">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center;color:#F2A93B">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right">T4 新化林場</p>
+<div class="stn-body">
+<p class="eyebrow rise" style="--i:1">Station 02 · CH 0+796.0 · EL.68.60</p>
+<h2 class="title rise" style="--i:2">湖濱旅館站</h2>
+<p class="sub rise" style="--i:3;color:#F2A93B;margin-top:12px">疊岸露台，推開窗就是湖</p>
+<p class="lede rise" style="--i:4;margin-top:24px">車站與旅館大廳共構。湖岸退台露台層層疊落，全棟 19,480.80 m²，B1＋地上 6 層，月台設於 R5——下了纜車，就已經入住。</p>
+<div class="stats">
+<div class="stat rise" style="--i:5"><p class="stat-n">100 房</p><p class="stat-l">湖濱旅館客房</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">B1＋6F</p><p class="stat-l">地上 6 層<br>＋R5 月台層</p></div>
+<div class="stat rise" style="--i:7"><p class="stat-n">796.0 m</p><p class="stat-l">距起點<br>（兩跨之後）</p></div>
+</div>
+</div>
+<aside>站旅共構是這個案子最一貫的主張：車站就是旅館的大廳。湖岸露台一層一層退下去，每一間房都面湖。</aside>
+</section>
+<section id="t3" data-transition="magic">
+<p id="stn-code" class="stn-code zoom">T3</p>
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:1076px"></div>
+<p class="mini-lab" style="left:128px">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center;color:#F2A93B">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right">T4 新化林場</p>
+<div class="stn-body">
+<p class="eyebrow rise" style="--i:1">Station 03 · CH 1+095.2 · EL.69.00</p>
+<h2 class="title rise" style="--i:2">湖濱山城站</h2>
+<p class="sub rise" style="--i:3;color:#F2A93B;margin-top:12px">宴會、會議與 XR 樂園的山城</p>
+<p class="lede rise" style="--i:4;margin-top:24px">旅館 300 房結合會展空間與室內 XR 沉浸式樂園。B2 為湖景宴會層、B1 為會議層，宴會廳以 47 m 樓層桁架撐出無柱大空間。</p>
+<div class="stats">
+<div class="stat rise" style="--i:5"><p class="stat-n">300 房</p><p class="stat-l">山城旅館客房</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">33,362 m²</p><p class="stat-l">毛樓地板面積</p></div>
+<div class="stat rise" style="--i:7"><p class="stat-n">47 m</p><p class="stat-l">宴會廳<br>無柱跨距</p></div>
+</div>
+</div>
+<aside>T3 是全案量體最大的一站。宴會、會議、XR 樂園讓旅客有理由留下來過夜，下雨天也有地方去。</aside>
+</section>
+<section id="t4" data-transition="fade">
+<p id="stn-code" class="stn-code zoom">T4</p>
+<div class="mini-line"></div>
+<div class="mini-dot" style="left:120px"></div>
+<div class="mini-dot" style="left:827px"></div>
+<div class="mini-dot" style="left:1092px"></div>
+<div class="mini-dot" style="left:1784px"></div>
+<div id="stn-ring" class="ring" style="left:1768px"></div>
+<p class="mini-lab" style="left:128px">T1 新化之門</p>
+<p class="mini-lab" style="left:735px;text-align:center">T2 湖濱旅館</p>
+<p class="mini-lab" style="left:1000px;text-align:center">T3 湖濱山城</p>
+<p class="mini-lab" style="left:1592px;text-align:right;color:#F2A93B">T4 新化林場</p>
+<div class="stn-body">
+<p class="eyebrow rise" style="--i:1">Station 04 · CH 1+874.6 · EL.66.00</p>
+<h2 class="title rise" style="--i:2">新化林場站</h2>
+<p class="sub rise" style="--i:3;color:#4FC3D0;margin-top:12px">懸臂跨過南 173 線，走進森林</p>
+<p class="lede rise" style="--i:4;margin-top:24px">林場驛站與林冠觀景平台。月台箱體以全高鋼桁架懸臂 24 m 跨越南 173 線，道路兩側不落柱，淨高約 15 m。</p>
+<div class="stats">
+<div class="stat rise" style="--i:5"><p class="stat-n">24 m</p><p class="stat-l">懸臂鋼桁架</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">85 m</p><p class="stat-l">站房長度</p></div>
+<div class="stat rise" style="--i:7"><p class="stat-n">約 15 m</p><p class="stat-l">南 173 線<br>道路淨高</p></div>
+</div>
+</div>
+<aside>T4 是全線終點。站房用懸臂桁架跨過南 173 線，道路兩邊都不落柱，車照常通行，旅客從空中直接走進林場。</aside>
+</section>
+<section id="system" data-transition="push">
+<svg width="760" height="440" viewBox="0 0 760 440" class="fade" style="--i:2;position:absolute;left:1032px;top:160px;width:760px;height:440px" aria-label="弦線纜車示意：兩端錨碇張拉兩條預力弦線，車廂於弦線下方往復，下方為山谷">
+<path d="M0 440 L20 420 L90 420 C250 480 500 480 670 420 L740 420 L760 440 Z" fill="#13203A"/>
+<rect x="20" y="110" width="70" height="310" rx="8" fill="#1E2F55"/>
+<rect x="670" y="110" width="70" height="310" rx="8" fill="#1E2F55"/>
+<path d="M30 146 L0 146 M12 136 L0 146 L12 156" stroke="#F2A93B" stroke-width="3" fill="none"/>
+<path d="M730 146 L760 146 M748 136 L760 146 L748 156" stroke="#F2A93B" stroke-width="3" fill="none"/>
+<path d="M90 140 Q380 172 670 140" fill="none" stroke="#F2A93B" stroke-width="5" stroke-dasharray="700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="700" to="0" dur="1.6s" begin="0.3s"/></path>
+<path d="M90 152 Q380 184 670 152" fill="none" stroke="#F2A93B" stroke-width="4" opacity="0.7" stroke-dasharray="700" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="700" to="0" dur="1.6s" begin="0.5s"/></path>
+<g transform="translate(120 155)"><g><line x1="-16" y1="0" x2="-16" y2="12" stroke="#F3EFE6" stroke-width="3"/><line x1="16" y1="0" x2="16" y2="12" stroke="#F3EFE6" stroke-width="3"/><rect x="-42" y="12" width="84" height="58" rx="16" fill="#F2A93B"/><rect x="-32" y="22" width="64" height="22" rx="5" fill="#0B1426" opacity="0.8"/><animateMotion dur="10s" begin="0s" repeatCount="indefinite" path="M0 0 Q260 26 520 0 Q260 26 0 0"/></g></g>
+<g stroke="#B9C6D8" stroke-width="2" opacity="0.7"><line x1="90" y1="330" x2="670" y2="330"/><line x1="90" y1="318" x2="90" y2="342"/><line x1="670" y1="318" x2="670" y2="342"/></g>
+</svg>
+<p class="small" style="position:absolute;left:1122px;top:236px;width:580px;text-align:center;color:#F3EFE6">每線兩條預力弦線並排</p>
+<p class="small" style="position:absolute;left:1122px;top:400px;width:580px;text-align:center">Unicar-T U4-431-01 非吊掛式車廂</p>
+<p class="small mono" style="position:absolute;left:1122px;top:500px;width:580px;text-align:center;color:#F2A93B">最長單跨 450 m</p>
+<p class="eyebrow rise" style="--i:0">System · 弦線纜車系統</p>
+<h2 class="title rise" style="--i:1;width:860px">把弦線拉緊，<br>跨過湖與林</h2>
+<p class="lede rise" style="--i:2;width:860px;margin-top:32px">每線兩條預力弦線並排，A、B 兩線獨立往復。五跨最長 450 m，全線只設 P1、P2 兩座門架落地；電動車廂以車載電池運行，在站端自動充電。</p>
+<div class="stats" style="margin-top:auto">
+<div class="stat rise" style="--i:4"><p class="stat-n">22 輛</p><p class="stat-l">營運 20＋備用 2</p></div>
+<div class="stat rise" style="--i:5"><p class="stat-n">40 km/h</p><p class="stat-l">主線時速</p></div>
+<div class="stat rise" style="--i:6"><p class="stat-n">6 人</p><p class="stat-l">每車座位，可包車同行</p></div>
+<div class="stat rise" style="--i:7"><p class="stat-n">2 座</p><p class="stat-l">全線落地門架 P1、P2</p></div>
+</div>
+<aside>弦線纜車的關鍵是「少落地」：每線兩條預力弦線並排拉緊，五跨之間只有兩座門架落地，跨越水域不入水施工。車廂是 Unicar-T U4-431-01，車載電池，進站時自動對接充電。</aside>
+</section>
+<section id="capacity" class="paper" data-transition="push">
+<p class="eyebrow rise" style="--i:0">Operation · 24 小時全天候隨需發車</p>
+<h2 class="title rise" style="--i:1">不看時刻表，到站就有車</h2>
+<div class="chain">
+<div class="link rise" style="--i:2"><p class="link-op">營運時間</p><p class="link-n">24 h</p><p class="small">全天候隨需發車</p></div>
+<div class="link rise" style="--i:3"><p class="link-op">候車上限</p><p class="link-n">≤ 342 s</p><p class="small">兩線待命時</p></div>
+<div class="link rise" style="--i:4"><p class="link-op">全線單程</p><p class="link-n">282.1 s</p><p class="small">含中途停站</p></div>
+<div class="link rise" style="--i:5"><p class="link-op">停站／折返</p><p class="link-n">30／60 s</p><p class="small">每站作業時間</p></div>
+<div class="link rise" style="--i:6"><p class="link-op">車隊</p><p class="link-n">22 輛</p><p class="small">營運 20＋備用 2</p></div>
+</div>
+<div class="fade" style="--i:7;position:relative;width:1664px;height:230px;margin-top:64px">
+<p class="label" style="position:absolute;left:0px;top:0px;width:900px">單方向運能（人／小時，兩線）</p>
+<div style="position:absolute;left:0px;top:64px;width:1664px;height:28px;border-radius:14px;background:#E2DCCF"></div>
+<div style="position:absolute;left:175px;top:64px;width:700px;height:28px;border-radius:14px;background:#1F6F7A"></div>
+<p class="label" style="position:absolute;left:175px;top:100px;width:700px;text-align:center;color:#1F6F7A">每線一列：63.1～315.7</p>
+<div style="position:absolute;left:0px;top:150px;width:1664px;height:28px;border-radius:14px;background:#E2DCCF"></div>
+<div style="position:absolute;left:892px;top:150px;width:595px;height:28px;border-radius:14px;background:#B5651D"></div>
+<p class="label" style="position:absolute;left:892px;top:186px;width:595px;text-align:center;color:#B5651D">每線兩列：321.6～536.0</p>
+<p class="small mono" style="position:absolute;left:0px;top:100px;width:160px">0</p>
+<p class="small mono" style="position:absolute;left:1504px;top:100px;width:160px;text-align:right">600</p>
+</div>
+<p class="lede rise" style="--i:8;margin-top:24px">以首年 75 萬人次、逐時分布推估派車；車廂依需求單車或串聯運行，尖峰加開、離峰減車。</p>
+<aside>隨需發車是這個系統最大的優勢：不設時刻表，24 小時叫車即發車，兩線待命時候車不超過 342 秒。車廂可以單車跑，也可以串聯成列，運能隨需求伸縮。</aside>
+</section>
+<section id="demand" class="paper" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Demand · 旅次與票價</p>
+<h2 class="title rise" style="--i:1">首年 75 萬人次，逐年成長</h2>
+<div style="display:flex;gap:96px;margin-top:48px;align-items:flex-end">
+<div style="width:560px;display:flex;flex-direction:column;gap:28px">
+<p class="lede rise" style="--i:2">首年 <b>75 萬人次</b>，年增 0.5%，上限 85 萬人次。</p>
+<div class="rise" style="--i:3;display:flex;gap:40px">
+<div class="stat" style="border-top-color:#D8D1C2"><p class="stat-n">480</p><p class="stat-l">元｜全線來回牌價</p></div>
+<div class="stat" style="border-top-color:#D8D1C2"><p class="stat-n">1,000</p><p class="stat-l">席｜停車位</p></div>
+</div>
+<p class="small rise" style="--i:4">單位：萬人次／年（民國年）。民國 148 年起達上限 85 萬人次。</p>
+</div>
+<div style="display:flex;gap:14px;align-items:flex-end;height:560px">
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:2;color:#B5651D"><b>75.00</b></p><div class="bar rise" style="--i:2;height:353px;margin-top:8px;background:#B5651D"></div><p class="small mono" style="margin-top:12px;color:#0B1426"><b>122</b></p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:3">76.89</p><div class="bar rise" style="--i:3;height:362px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">127</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:3">78.84</p><div class="bar rise" style="--i:3;height:371px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">132</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:4">80.83</p><div class="bar rise" style="--i:4;height:380px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">137</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:4">82.87</p><div class="bar rise" style="--i:4;height:390px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">142</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:5">84.96</p><div class="bar rise" style="--i:5;height:400px;margin-top:8px;background:#8A93A3"></div><p class="small mono" style="margin-top:12px">147</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:5;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:5;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">152</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:6;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:6;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">157</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:6;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:6;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">162</p></div>
+<div style="width:88px;display:flex;flex-direction:column"><p class="small mono rise" style="--i:7;color:#0B1426"><b>85.00</b></p><div class="bar rise" style="--i:7;height:400px;margin-top:8px;background:#13203A"></div><p class="small mono" style="margin-top:12px">166</p></div>
+</div>
+</div>
+<aside>旅次只有一個口徑：首年 75 萬人次，每年成長 0.5%，到 85 萬封頂。全線來回牌價 480 元，停車 1,000 席。</aside>
+</section>
+<section id="model" data-transition="push">
+<x-connector x1="648" y1="456" x2="833" y2="523" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
+<x-connector x1="1272" y1="456" x2="1087" y2="523" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
+<x-connector x1="648" y1="840" x2="833" y2="777" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
+<x-connector x1="1272" y1="840" x2="1087" y2="777" head="none" style="color:#F2A93B;border-width:2px;border-style:dashed"></x-connector>
+<div class="zoom" style="--i:2;position:absolute;left:780px;top:470px;width:360px;height:360px">
+<x-shape kind="ellipse" style="position:absolute;left:0px;top:0px;width:360px;height:360px;background:#F2A93B;box-shadow:0 0 80px rgba(242,169,59,.45)"></x-shape>
+<p class="sub" style="position:absolute;left:0px;top:122px;width:360px;text-align:center;color:#0B1426">站旅共構</p>
+<p class="small" style="position:absolute;left:0px;top:190px;width:360px;text-align:center;color:#0B1426">車站，就是門廳</p>
+</div>
+<div class="card rise" style="--i:3;position:absolute;left:128px;top:352px;width:520px"><p class="card-tag">ENGINE 01</p><h3 class="card-h">纜車</h3><p class="small">首年 75 萬人次，24 小時全天候隨需發車；全線來回牌價 NT$480。</p></div>
+<div class="card rise" style="--i:4;position:absolute;left:1272px;top:352px;width:520px"><p class="card-tag">ENGINE 02</p><h3 class="card-h">雙站旅館 400 房</h3><p class="small">T2 湖濱旅館 100 房＋T3 湖濱山城 300 房，車站即旅館大廳。</p></div>
+<div class="card rise" style="--i:5;position:absolute;left:128px;top:736px;width:520px"><p class="card-tag">ENGINE 03</p><h3 class="card-h">T1 階梯商店街</h3><p class="small">總樓地板 5,235 m²、84 格，出閘門即在店面之間。</p></div>
+<div class="card rise" style="--i:6;position:absolute;left:1272px;top:736px;width:520px"><p class="card-tag">ENGINE 04</p><h3 class="card-h">會議宴會・XR 樂園</h3><p class="small">T3 湖景宴會層、會議層與室內 XR 沉浸式樂園，延長停留。</p></div>
+<p class="eyebrow rise" style="--i:0">Composite model · 複合經營</p>
+<h2 class="title rise" style="--i:1">四具引擎，一套共構</h2>
+<aside>纜車把人帶上來，旅館讓人留下來，商店街和會議宴會、XR 樂園讓人花得下去。四具引擎共用同一套站體——這就是站旅共構的財務意義。</aside>
+</section>
+<section id="budget" class="paper" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">CAPEX · 興建工程經費 697,484 萬元</p>
+<h2 class="title rise" style="--i:1">69.75 億元，花在哪裡</h2>
+<div style="display:flex;width:1664px;height:120px;margin-top:56px;border-radius:16px;overflow:hidden">
+<div class="seg fade" style="--i:2;width:25.10%;background:#1F6F7A"><p class="seg-t">纜車系統 25.10%</p></div>
+<div class="seg fade" style="--i:3;width:15.18%;background:#8A6A2E"><p class="seg-t">T1 15.18%</p></div>
+<div class="seg fade" style="--i:4;width:18.64%;background:#13203A"><p class="seg-t">T2 18.64%</p></div>
+<div class="seg fade" style="--i:5;width:37.06%;background:#B5651D"><p class="seg-t">T3 湖濱山城站 37.06%</p></div>
+<div class="seg fade" style="--i:6;width:4.02%;background:#5E7A4A"></div>
+</div>
+<div class="grid2 rise" style="--i:7;margin-top:48px;gap:28px 64px">
+<div class="leg"><div class="chip" style="background:#1F6F7A"></div><div><p class="label">纜車系統　175,057 萬元｜25.10%</p><p class="small">弦線與門架結構、錨碇、車輛 22 輛、月台門與充電、供電與控制通訊</p></div></div>
+<div class="leg"><div class="chip" style="background:#8A6A2E"></div><div><p class="label">T1 新化之門站　105,892 萬元｜15.18%</p><p class="small">光舟站體、南北階梯商店街、廣場與景觀、拆除</p></div></div>
+<div class="leg"><div class="chip" style="background:#13203A"></div><div><p class="label">T2 湖濱旅館站　130,000 萬元｜18.64%</p><p class="small">站旅共構，旅館 100 房，B1＋地上 6 層＋R5 月台層</p></div></div>
+<div class="leg"><div class="chip" style="background:#B5651D"></div><div><p class="label">T3 湖濱山城站　258,475 萬元｜37.06%</p><p class="small">站廳館與客房四翼，旅館 300 房，會議宴會層</p></div></div>
+<div class="leg"><div class="chip" style="background:#5E7A4A"></div><div><p class="label">T4 新化林場站　28,060 萬元｜4.02%</p><p class="small">85 m 站房、跨南 173 線懸臂鋼桁架、林場驛站</p></div></div>
+<div class="leg"><div class="chip" style="background:#0B1426"></div><div><p class="label">合計　697,484 萬元｜100%</p><p class="small">2026 年價、含稅</p></div></div>
+</div>
+<aside>五個工程包加總 697,484 萬元，也就是 69.75 億元。T3 最大，占 37%，因為它是全案量體最大的複合站體；纜車系統占四分之一，包含 22 輛車與兩座門架。</aside>
+</section>
+<section id="capital" data-transition="push">
+<svg width="400" height="400" viewBox="0 0 400 400" class="zoom" style="--i:4;position:absolute;left:1352px;top:340px;width:400px;height:400px" aria-label="總資金需求環圈圖：優先債務 62.67 億元、民間自有資金 28.90 億元">
+<circle cx="200" cy="200" r="160" fill="none" stroke="#1C2B48" stroke-width="56"/>
+<circle cx="200" cy="200" r="160" fill="none" stroke="#4FC3D0" stroke-width="56" stroke-dasharray="688 1005.3" stroke-dashoffset="-317.3" transform="rotate(-90 200 200)"/>
+<circle cx="200" cy="200" r="160" fill="none" stroke="#F2A93B" stroke-width="56" stroke-dasharray="317.3 1005.3" stroke-dashoffset="0" transform="rotate(-90 200 200)"/>
+</svg>
+<p class="small" style="position:absolute;left:1352px;top:470px;width:400px;text-align:center">總資金需求</p>
+<p class="stat-n" style="position:absolute;left:1352px;top:506px;width:400px;text-align:center">91.58 億</p>
+<p class="label" style="position:absolute;left:1272px;top:772px;width:560px;text-align:center"><span style="color:#F2A93B">民間自有 28.90 億</span>　｜　<span style="color:#4FC3D0">優先債務 62.67 億</span></p>
+<p class="eyebrow rise" style="--i:0">Capital · 資金需求與結構</p>
+<h2 class="title rise" style="--i:1">三個口徑，一套資金</h2>
+<div style="width:1040px;display:flex;flex-direction:column;gap:40px;margin-top:56px">
+<div class="slidein" style="--i:2"><div style="display:flex;justify-content:space-between"><p class="label" style="font-size:32px">興建工程經費</p><p class="label mono" style="font-size:32px">69.75 億元</p></div><div class="bar" style="width:792px;height:40px;margin-top:12px;background:#3A4D73"></div><p class="small" style="margin-top:12px">纜車系統與四站五個工程包合計（2026 年價、含稅）</p></div>
+<div class="slidein" style="--i:3"><div style="display:flex;justify-content:space-between"><p class="label" style="font-size:32px;color:#F2A93B">建設及資本化成本</p><p class="label mono" style="font-size:32px;color:#F2A93B">89.53 億元</p></div><div class="bar" style="width:1017px;height:40px;margin-top:12px;background:#F2A93B"></div><p class="small" style="margin-top:12px">優先債務以此為基礎，貸款比例 70%</p></div>
+<div class="slidein" style="--i:4"><div style="display:flex;justify-content:space-between"><p class="label" style="font-size:32px">總資金需求</p><p class="label mono" style="font-size:32px">91.58 億元</p></div><div class="bar" style="width:1040px;height:40px;margin-top:12px;background:#4FC3D0"></div><p class="small" style="margin-top:12px">含融資安排、償債準備金與初始營運資金</p></div>
+</div>
+<aside>三個數字各有用途：69.75 億是工程經費；89.53 億是建設及資本化成本，銀行聯貸以它的 70% 計，也就是 62.67 億；91.58 億是總資金需求，其餘 28.90 億由民間自有資金支應。</aside>
+</section>
+<section id="returns" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Returns · 財務指標</p>
+<h2 class="title rise" style="--i:1">報酬，穩穩跨過門檻</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:40px">
+<div class="rise" style="--i:2"><p class="kpi-u" style="margin:0 0 4px">Project IRR</p><p class="kpi-n">5.60%</p></div>
+<div class="rise" style="--i:3"><p class="kpi-u" style="margin:0 0 4px">Equity IRR</p><p class="kpi-n">7.00%</p></div>
+<div class="rise" style="--i:4"><p class="kpi-u" style="margin:0 0 4px;color:#4FC3D0">淨現值 NPV</p><p class="kpi-n">20.37</p></div>
+</div>
+<div class="fragment" style="position:relative;width:1664px;height:250px;margin-top:56px">
+<div style="position:absolute;left:1066px;top:36px;width:0px;height:214px;border-left:2px dashed #B9C6D8"></div>
+<p class="small mono" style="position:absolute;left:1078px;top:0px;width:300px">門檻 1.00</p>
+<p class="label" style="position:absolute;left:0px;top:56px;width:300px">最低 DSCR</p>
+<div class="bar" style="position:absolute;left:320px;top:48px;width:1105px;height:48px;background:#F2A93B"></div>
+<p class="label mono" style="position:absolute;left:1265px;top:54px;width:140px;text-align:right;color:#0B1426">1.48</p>
+<p class="label" style="position:absolute;left:0px;top:128px;width:300px">模型自償率</p>
+<div class="bar" style="position:absolute;left:320px;top:120px;width:1090px;height:48px;background:#4FC3D0"></div>
+<p class="label mono" style="position:absolute;left:1250px;top:126px;width:140px;text-align:right;color:#0B1426">1.46</p>
+<p class="label" style="position:absolute;left:0px;top:200px;width:300px">法定自償能力</p>
+<div class="bar" style="position:absolute;left:320px;top:192px;width:799px;height:48px;background:#4FC3D0"></div>
+<p class="label mono" style="position:absolute;left:959px;top:198px;width:140px;text-align:right;color:#0B1426">1.07</p>
+</div>
+<p class="small rise" style="--i:5;margin-top:24px">淨現值單位為億元，折現率 4.30%；法定自償能力依促參法施行細則計算，大於 1。</p>
+<aside>先講三個數字：Project IRR 5.60%、Equity IRR 7.00%、淨現值 20.37 億元。再按一下叫出償債與自償：最低 DSCR 1.48、模型自償率 1.46、法定自償能力 1.07。虛線是 1.00——三條都在線的右邊。</aside>
+</section>
+<section id="phases" class="paper" data-transition="push">
+<p class="eyebrow rise" style="--i:0">Timeline · 許可期間 50 年</p>
+<h2 class="title rise" style="--i:1">一次興建，全線開通</h2>
+<div class="fade" style="--i:2;position:relative;width:1664px;height:300px;margin-top:56px">
+<p class="label" style="position:absolute;left:0px;top:0px;width:700px">民國 116 年簽約 → 117 年 1 月 1 日契約生效</p>
+<p class="label" style="position:absolute;left:0px;top:84px;width:180px;color:#B5651D">興建 60 個月</p>
+<p class="label" style="position:absolute;left:190px;top:84px;width:400px">122 年 1 月全線開業</p>
+<p class="label" style="position:absolute;left:1264px;top:84px;width:400px;text-align:right">166 年底期滿移轉</p>
+<div style="position:absolute;left:0px;top:136px;width:166px;height:72px;border-radius:12px;background:#B5651D"></div>
+<div style="position:absolute;left:170px;top:136px;width:1494px;height:72px;border-radius:12px;background:#1F6F7A"></div>
+<p class="label" style="position:absolute;left:202px;top:155px;width:1000px;color:#F3EFE6">營運 45 年（民國 122～166）・24 小時全天候隨需發車</p>
+<x-shape kind="diamond" style="position:absolute;left:154px;top:122px;width:28px;height:28px;background:#F2A93B"></x-shape>
+<p class="small mono" style="position:absolute;left:0px;top:228px;width:120px">117</p>
+<p class="small mono" style="position:absolute;left:106px;top:228px;width:120px;text-align:center">122</p>
+<p class="small mono" style="position:absolute;left:439px;top:228px;width:120px;text-align:center">132</p>
+<p class="small mono" style="position:absolute;left:772px;top:228px;width:120px;text-align:center">142</p>
+<p class="small mono" style="position:absolute;left:1105px;top:228px;width:120px;text-align:center">152</p>
+<p class="small mono" style="position:absolute;left:1438px;top:228px;width:120px;text-align:center">162</p>
+<p class="small mono" style="position:absolute;left:1544px;top:264px;width:120px;text-align:right">166</p>
+</div>
+<div class="stats" style="margin-top:40px">
+<div class="stat rise" style="--i:4;border-top-color:#D8D1C2"><p class="stat-n">60 個月</p><p class="stat-l">興建期（民國 117～121）</p></div>
+<div class="stat rise" style="--i:5;border-top-color:#D8D1C2"><p class="stat-n">45 年</p><p class="stat-l">營運期（民國 122～166）</p></div>
+<div class="stat rise" style="--i:6;border-top-color:#D8D1C2"><p class="stat-n">50 年</p><p class="stat-l">許可期間</p></div>
+</div>
+<aside>T1 到 T3 段與 T3 到 T4 段全線同步興建，117 年開工、五年後 122 年 1 月全線開業，一次開通，不分期。營運 45 年到 166 年底，期滿移轉主辦機關。圖上的長度是按年份比例畫的：五年興建，換四十五年營運。</aside>
+</section>
+<section id="path" data-transition="fade">
+<div class="fade" style="--i:2;position:absolute;left:128px;top:483px;width:1664px;height:2px;background:rgba(243,239,230,.28)"></div>
+<p class="eyebrow rise" style="--i:0">Process · 促參程序</p>
+<h2 class="title rise" style="--i:1">從提案到移轉的八步</h2>
+<div class="steps">
+<div class="rise" style="--i:2;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">01</p><div class="dot-done"></div><p class="label" style="margin-top:20px">合格申請人</p><p class="small">113.12.25<br>促參法第 46 條</p></div>
+<div class="rise" style="--i:3;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">02</p><div class="dot-done"></div><p class="label" style="margin-top:20px">優勝申請人</p><p class="small">114.05.22<br>初審平均 77.5 分</p></div>
+<div class="rise" style="--i:4;display:flex;flex-direction:column"><div class="slot" style="display:flex"><p class="pill">我們在這裡</p></div><p class="step-n" style="color:#F2A93B">03</p><div class="dot-now"></div><p class="label" style="margin-top:20px;color:#F2A93B">可行性評估審查</p><p class="small">第二次書面審查<br>修正報告已提送</p></div>
+<div class="rise" style="--i:5;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">04</p><div class="dot-next"></div><p class="label" style="margin-top:20px">核定・甄審</p><p class="small">可行性評估核定<br>後辦理甄審</p></div>
+<div class="rise" style="--i:6;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">05</p><div class="dot-next"></div><p class="label" style="margin-top:20px">簽約</p><p class="small">民國 116 年</p></div>
+<div class="rise" style="--i:6;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">06</p><div class="dot-next"></div><p class="label" style="margin-top:20px">興建</p><p class="small">民國 117～121<br>60 個月</p></div>
+<div class="rise" style="--i:7;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">07</p><div class="dot-next"></div><p class="label" style="margin-top:20px">營運</p><p class="small">民國 122～166<br>45 年</p></div>
+<div class="rise" style="--i:7;display:flex;flex-direction:column"><div class="slot"></div><p class="step-n">08</p><div class="dot-next"></div><p class="label" style="margin-top:20px">移轉</p><p class="small">期滿移轉<br>主辦機關</p></div>
+</div>
+<p class="sub rise" style="--i:8;margin-top:auto">民間自行規劃申請，已評定為本案優勝申請人。</p>
+<aside>我們走的是促參法第 46 條民間自行規劃申請：113 年底審定為合格申請人，114 年 5 月初審評定為優勝申請人，平均 77.5 分。現在是可行性評估報告第二次書面審查，修正報告已經提送。核定之後辦理甄審，116 年簽約。</aside>
+</section>
+<section id="benefits" class="paper" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Public value · 公共效益</p>
+<h2 class="title rise" style="--i:1">留在新化的，不只是風景</h2>
+<div class="grid2" style="margin-top:48px;gap:32px 32px">
+<div class="pcard rise" style="--i:2"><p class="card-tag">在地共榮</p><p class="stat-n" style="margin-top:12px">36 戶</p><p class="small" style="margin-top:12px">既有建物拆除後，36 戶回遷優先承租 T1 階梯商店街，熟悉的店家留在原地。</p></div>
+<div class="pcard rise" style="--i:3"><p class="card-tag">在地就業</p><p class="stat-n" style="margin-top:12px">472 人</p><p class="small" style="margin-top:12px">纜車、旅館、商店街與會展的長期營運人力。</p></div>
+<div class="pcard rise" style="--i:4"><p class="card-tag">少落地</p><p class="stat-n" style="margin-top:12px">2 座門架</p><p class="small" style="margin-top:12px">四站之間只落兩座門架，跨越水域不入水施工；車底與樹冠保持 2 公尺以上。</p></div>
+<div class="pcard rise" style="--i:5"><p class="card-tag">綠能</p><p class="stat-n" style="margin-top:12px">600 kWp</p><p class="small" style="margin-top:12px">T1、T3 屋頂太陽光電，年自發自用約 0.75 GWh；車廂全電動、站端充電。</p></div>
+</div>
+<aside>四件事：店家留下來、在地有工作、地面少擾動、屋頂自己發電。期滿之後，整套設施移轉給城市。</aside>
+</section>
+<section id="horizon" class="dusk" data-transition="fade">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="從新化的弦線旁升起三道虛線航跡，光點沿航跡往天空延伸">
+<g fill="#F3EFE6"><circle cx="1180" cy="90" r="1.4" opacity="0.6"/><circle cx="1420" cy="160" r="1" opacity="0.5"/><circle cx="1700" cy="70" r="1.6" opacity="0.6"/><circle cx="1840" cy="220" r="1" opacity="0.5"/><circle cx="1300" cy="300" r="1" opacity="0.4"/><circle cx="1620" cy="330" r="1.2" opacity="0.4"/></g>
+<path d="M0 930 Q960 1000 1920 900" fill="none" stroke="#F2A93B" stroke-width="3" opacity="0.7"/>
+<path d="M0 946 Q960 1016 1920 916" fill="none" stroke="#4FC3D0" stroke-width="2" opacity="0.5"/>
+<g transform="translate(700 958)"><line x1="0" y1="0" x2="0" y2="10" stroke="#F3EFE6" stroke-width="2"/><rect x="-24" y="10" width="48" height="30" rx="9" fill="#F2A93B"/></g>
+<g fill="none" stroke="#F3EFE6" stroke-width="2" stroke-dasharray="4 12" opacity="0.55">
+<path d="M1460 850 Q1600 500 1960 300"/>
+<path d="M1460 850 Q1400 400 1700 120"/>
+<path d="M1460 850 Q1250 600 1100 250"/>
+</g>
+<ellipse cx="1460" cy="856" rx="90" ry="22" fill="none" stroke="#F2A93B" stroke-width="3"/>
+<ellipse cx="1460" cy="856" rx="56" ry="12" fill="#F2A93B" opacity="0.35"/>
+<circle cx="1460" cy="850" r="7" fill="#F2A93B"><animateMotion dur="6s" begin="0s" repeatCount="indefinite" path="M0 0 Q140 -350 500 -550"/></circle>
+<circle cx="1460" cy="850" r="6" fill="#4FC3D0"><animateMotion dur="7.5s" begin="1s" repeatCount="indefinite" path="M0 0 Q-60 -450 240 -730"/></circle>
+<circle cx="1460" cy="850" r="6" fill="#F3EFE6"><animateMotion dur="9s" begin="2s" repeatCount="indefinite" path="M0 0 Q-210 -250 -360 -600"/></circle>
+</svg>
+<p class="eyebrow rise" style="--i:0">Horizon · 下一層天空</p>
+<h2 class="hero blur" style="--i:1;letter-spacing:4px">纜車，<br>是第一條線。</h2>
+<p class="lede rise" style="--i:4;width:1000px;margin-top:40px">取得纜車合約之後，雲天新能源將另行立項，發展低空經濟的垂直起降場。新化的天空，會從一條線，長成一張網。</p>
+<aside>這一頁是願景，不在本案的可行性評估範圍內：垂直起降場是獨立計畫，取得纜車合約後另行立項。今天要先做好的，是第一條線。</aside>
+</section>
+<section id="closing" data-transition="fade">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px" aria-label="黎明前的群山與湖面，弦線橫越天際，兩部車廂往復">
+<defs>
+<linearGradient id="clsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060C19"/><stop offset="0.6" stop-color="#16244A"/><stop offset="1" stop-color="#5A4048"/></linearGradient>
+<radialGradient id="clhalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2A93B" stop-opacity="0.6"/><stop offset="1" stop-color="#F2A93B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#clsky)"/>
+<g fill="#F3EFE6"><circle cx="1180" cy="90" r="1.4" opacity="0.6"/><circle cx="1420" cy="160" r="1" opacity="0.5"/><circle cx="1700" cy="70" r="1.6" opacity="0.6"/><circle cx="1840" cy="220" r="1" opacity="0.5"/><circle cx="1010" cy="70" r="2" opacity="0.7"><animate attributeName="opacity" values="0.25;1;0.25" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="1560" cy="260" r="1.8" opacity="0.7"><animate attributeName="opacity" values="0.25;1;0.25" dur="5s" begin="1s" repeatCount="indefinite"/></circle></g>
+<circle cx="1360" cy="700" r="420" fill="url(#clhalo)"/>
+<path d="M0 640 C200 580 340 600 480 560 C640 515 760 590 920 570 C1080 550 1200 470 1380 500 C1540 525 1700 560 1920 540 L1920 1080 L0 1080 Z" fill="#1C2A50"/>
+<path d="M0 760 C160 700 300 720 440 690 C600 655 720 720 900 700 C1060 682 1180 640 1340 660 C1520 682 1700 640 1920 680 L1920 1080 L0 1080 Z" fill="#111E3C"/>
+<path d="M0 990 C220 950 420 975 640 955 C860 935 1040 970 1260 960 C1480 950 1700 985 1920 965 L1920 1080 L0 1080 Z" fill="#070F1E"/>
+<line x1="960" y1="560" x2="960" y2="702" stroke="#B9C6D8" stroke-width="5"/>
+<path d="M-40 585 L160 600 Q560 700 960 560 Q1360 420 1760 520 L1960 545" fill="none" stroke="#F2A93B" stroke-width="3"/>
+<path d="M-40 603 L160 618 Q560 718 960 578 Q1360 438 1760 538 L1960 563" fill="none" stroke="#4FC3D0" stroke-width="2" opacity="0.7"/>
+<g transform="translate(160 600)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#F2A93B"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q400 100 800 -40 Q1200 -180 1600 -80"/></g></g>
+<g transform="translate(1760 538)"><g><line x1="0" y1="0" x2="0" y2="12" stroke="#F3EFE6" stroke-width="2"/><rect x="-26" y="12" width="52" height="32" rx="10" fill="#4FC3D0"/><rect x="-18" y="18" width="36" height="12" rx="3" fill="#0B1426" opacity="0.75"/><animateMotion dur="18s" begin="0s" repeatCount="indefinite" path="M0 0 Q-400 -100 -800 40 Q-1200 180 -1600 80"/></g></g>
+</svg>
+<p class="eyebrow rise" style="--i:0">Thank you · 謝謝</p>
+<h2 class="hero blur" style="--i:1;letter-spacing:4px">把天空，<br>接回新化。</h2>
+<div style="flex:1"></div>
+<p class="label rise" style="--i:4;font-size:32px">雲天新能源科技股份有限公司　SKYTAXI</p>
+<p class="small mono rise" style="--i:5;margin-top:8px">Skytaxi.com.tw</p>
+<aside>收尾。讓車廂繼續跑，留一點安靜。謝謝大家。</aside>
+</section>
+</div>
+</main>
+<div id="bar"></div>
+<div id="notes" role="region" aria-label="講稿"></div>
+<div id="ov" role="dialog" aria-label="全部投影片"><h2>全部投影片　·　點選跳至該頁（Esc 關閉）</h2><div class="grid"></div></div>
+<div id="hint">← → 換頁　·　F 全螢幕　·　O 總覽　·　N 講稿</div>
+<nav id="hud" aria-label="簡報控制">
+<button id="b-prev" aria-label="上一頁">‹</button>
+<span id="cnt" aria-live="polite">01 / 01</span>
+<button id="b-next" aria-label="下一頁">›</button>
+<button id="b-ov" title="總覽（O）">總覽</button>
+<button id="b-nt" title="講稿（N）">講稿</button>
+<button id="b-fs" title="全螢幕（F）">全螢幕</button>
+</nav>
+<script>
+(function(){
+'use strict';
+var deck=document.getElementById('deck'), S=[].slice.call(deck.children).filter(function(e){return e.tagName==='SECTION'&&!e.hidden});
+var N=S.length, i=0, busy=false, scale=1, timers=[];
+var bar=document.getElementById('bar'), cnt=document.getElementById('cnt'), notes=document.getElementById('notes'), ov=document.getElementById('ov');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* x-connector → svg line */
+[].forEach.call(document.querySelectorAll('x-connector'),function(c){
+  var a=function(k){return parseFloat(c.getAttribute(k))||0};
+  var ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), ln=document.createElementNS(ns,'line');
+  svg.setAttribute('width','1920');svg.setAttribute('height','1080');svg.setAttribute('aria-hidden','true');
+  svg.style.cssText='position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible';
+  var st=c.getAttribute('style')||'', col=(st.match(/color:\s*([^;]+)/)||[])[1]||'#F2A93B', w=parseFloat((st.match(/border-width:\s*([\d.]+)/)||[])[1]||2);
+  ln.setAttribute('x1',a('x1'));ln.setAttribute('y1',a('y1'));ln.setAttribute('x2',a('x2'));ln.setAttribute('y2',a('y2'));
+  ln.setAttribute('stroke',col.trim());ln.setAttribute('stroke-width',w);
+  if(/dashed/.test(st))ln.setAttribute('stroke-dasharray',(w*4)+' '+(w*3));
+  if(/dotted/.test(st)){ln.setAttribute('stroke-dasharray','0 '+(w*2.5));ln.setAttribute('stroke-linecap','round')}
+  svg.appendChild(ln);c.parentNode.replaceChild(svg,c);
+});
+
+function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+scale+')'}
+addEventListener('resize',fit);fit();
+
+function frags(s){return [].slice.call(s.querySelectorAll('.fragment')).map(function(e,k){return {e:e,k:k,x:+(e.getAttribute('data-fragment-index')||1e6)}}).sort(function(a,b){return a.x-b.x||a.k-b.k}).map(function(o){return o.e})}
+function setFrags(s,all){frags(s).forEach(function(e){e.classList.toggle('visible',all);e.classList.remove('current-fragment')})}
+
+/* number count-up */
+function stopCounts(){timers.forEach(function(t){cancelAnimationFrame(t.id);t.el.textContent=t.final});timers=[]}
+function countUp(s){
+  if(reduce)return;
+  [].forEach.call(s.querySelectorAll('.kpi-n,.stat-n,.link-n'),function(el){
+    if(el.children.length)return;
+    var fin=el.dataset.final||(el.dataset.final=el.textContent), m=fin.match(/^(約 |≤ |)([\d,]+(?:\.\d+)?)([\s\S]*)$/);
+    if(!m)return;
+    var raw=m[2], val=parseFloat(raw.replace(/,/g,'')), dec=(raw.split('.')[1]||'').length, comma=raw.indexOf(',')>=0;
+    var fmt=function(v){var t=v.toFixed(dec);if(comma){var p=t.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');t=p.join('.')}return m[1]+t+m[3]};
+    var t0=performance.now()+260, dur=1500, rec={el:el,final:fin,id:0};
+    el.textContent=fmt(0);
+    (function step(now){var p=Math.min(1,Math.max(0,(now-t0)/dur)),e=1-Math.pow(1-p,4);el.textContent=p>=1?fin:fmt(val*e);if(p<1)rec.id=requestAnimationFrame(step)})(performance.now());
+    timers.push(rec);
+  });
+}
+function restartSvg(s){[].forEach.call(s.querySelectorAll('svg'),function(v){if(v.setCurrentTime&&!(v.parentNode&&v.parentNode.closest&&v.parentNode.closest('svg'))){try{v.setCurrentTime(0);v.unpauseAnimations()}catch(e){}}})}
+
+function ui(){
+  bar.style.width=((i+1)/N*100)+'%';
+  cnt.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+  var a=S[i].querySelector('aside');notes.innerHTML='<b>講稿 · '+String(i+1).padStart(2,'0')+'</b>'+(a?a.innerHTML:'（本頁無講稿）');
+  try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}
+  [].forEach.call(ov.querySelectorAll('.tile'),function(t,k){t.classList.toggle('cur',k===i)});
+}
+
+function animate(el,kf,o){return el.animate?el.animate(kf,o):{finished:Promise.resolve(),cancel:function(){}}}
+
+function go(n,dir,instant){
+  if(n<0||n>=N||n===i&&!instant||busy)return;
+  dir=dir||(n>i?1:-1);
+  var cur=S[i], nxt=S[n], type=(dir>0?cur:nxt).getAttribute('data-transition')||'fade';
+  stopCounts();
+  setFrags(nxt,dir<0);
+  S.forEach(function(s){s.style.zIndex=''});
+  cur.style.zIndex=1;nxt.style.zIndex=2;
+  nxt.classList.add('on');restartSvg(nxt);countUp(nxt);
+  i=n;ui();
+  if(instant||reduce||cur===nxt){if(cur!==nxt)cur.classList.remove('on');return}
+  busy=true;
+  var D=900,E='cubic-bezier(.65,0,.2,1)',anims=[],hidden=[];
+  if(type==='push'){
+    anims.push(animate(cur,[{transform:'translateX(0) scale(1)',opacity:1,filter:'blur(0px)'},{transform:'translateX('+(-dir*28)+'%) scale(.9)',opacity:0,filter:'blur(8px)'}],{duration:D,easing:E,fill:'both'}));
+    anims.push(animate(nxt,[{transform:'translateX('+(dir*100)+'%)'},{transform:'translateX(0)'}],{duration:D,easing:E}));
+  }else if(type==='magic'){
+    D=1000;
+    [].forEach.call(nxt.querySelectorAll('[id]'),function(b){
+      var a=cur.querySelector('#'+CSS.escape(b.id));if(!a||a===cur)return;
+      var ra=a.getBoundingClientRect(), rb=b.getBoundingClientRect(), dx=(ra.left-rb.left)/scale, dy=(ra.top-rb.top)/scale;
+      a.style.visibility='hidden';hidden.push(a);
+      anims.push(animate(b,[{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:D,easing:'cubic-bezier(.5,0,.15,1)'}));
+    });
+    anims.push(animate(cur,[{opacity:1},{opacity:0}],{duration:450,easing:'ease-out',fill:'both'}));
+    anims.push(animate(nxt,[{opacity:0},{opacity:1}],{duration:500,easing:'ease-in'}));
+  }else{
+    anims.push(animate(cur,[{opacity:1,transform:'scale(1)',filter:'blur(0px)'},{opacity:0,transform:'scale(1.06)',filter:'blur(6px)'}],{duration:800,easing:'ease-in',fill:'both'}));
+    anims.push(animate(nxt,[{opacity:0,transform:'scale(.97)'},{opacity:1,transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'}));
+  }
+  Promise.all(anims.map(function(x){return x.finished})).catch(function(){}).then(function(){
+    cur.classList.remove('on');anims.forEach(function(x){try{x.cancel()}catch(e){}});
+    hidden.forEach(function(h){h.style.visibility=''});busy=false;
+  });
+  setTimeout(function(){busy=false},D+150);
+}
+function next(){var f=frags(S[i]).filter(function(e){return !e.classList.contains('visible')});if(f.length){frags(S[i]).forEach(function(e){e.classList.remove('current-fragment')});f[0].classList.add('visible','current-fragment');return}go(i+1,1)}
+function prev(){var v=frags(S[i]).filter(function(e){return e.classList.contains('visible')});if(v.length&&S[i].dataset.fwd==='1'){var l=v[v.length-1];l.classList.remove('visible','current-fragment');return}go(i-1,-1)}
+var _go=go;go=function(n,d,ins){var was=i;_go(n,d,ins);if(i!==was||ins)S[i].dataset.fwd=(d||1)>0?'1':'0'};
+
+/* overview */
+function buildOv(){
+  if(ov.dataset.built)return;ov.dataset.built=1;
+  var g=ov.querySelector('.grid');
+  S.forEach(function(s,k){
+    var t=document.createElement('button');t.className='tile';t.setAttribute('aria-label','第 '+(k+1)+' 頁');
+    var w=document.createElement('div');w.className='shrink';var c=s.cloneNode(true);c.classList.add('on');c.style.cssText='';
+    [].forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id')});
+    w.appendChild(c);t.appendChild(w);var lab=document.createElement('i');lab.textContent=String(k+1).padStart(2,'0');t.appendChild(lab);
+    t.addEventListener('click',function(){toggleOv(false);go(k,k>i?1:-1,true);setFrags(S[k],false)});
+    g.appendChild(t);
+    [].forEach.call(c.querySelectorAll('svg'),function(v){try{v.pauseAnimations&&v.pauseAnimations();v.setCurrentTime&&v.setCurrentTime(30)}catch(e){}});
+  });
+  sizeOv();
+}
+function sizeOv(){var tw=Math.max(220,Math.min(330,(innerWidth-160)/5));ov.style.setProperty('--tw',tw+'px');[].forEach.call(ov.querySelectorAll('.tile'),function(t){var w=t.getBoundingClientRect().width;t.firstChild.style.transform='scale('+(w/1920)+')'})}
+function toggleOv(on){if(on===undefined)on=!ov.classList.contains('on');if(on)buildOv();ov.classList.toggle('on',on);document.getElementById('b-ov').classList.toggle('act',on);if(on){sizeOv();ui();var c=ov.querySelector('.tile.cur');c&&c.focus()}}
+addEventListener('resize',function(){if(ov.classList.contains('on'))sizeOv()});
+function toggleNotes(){notes.classList.toggle('on');document.getElementById('b-nt').classList.toggle('act',notes.classList.contains('on'))}
+function fs(){var d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
+
+document.getElementById('b-prev').onclick=function(e){e.stopPropagation();prev()};
+document.getElementById('b-next').onclick=function(e){e.stopPropagation();next()};
+document.getElementById('b-ov').onclick=function(e){e.stopPropagation();toggleOv()};
+document.getElementById('b-nt').onclick=function(e){e.stopPropagation();toggleNotes()};
+document.getElementById('b-fs').onclick=function(e){e.stopPropagation();fs()};
+
+addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey)return;var k=e.key;
+  if(ov.classList.contains('on')){if(k==='Escape'||k==='o'||k==='O'){toggleOv(false);e.preventDefault()}return}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>=0){next();e.preventDefault()}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(k)>=0){prev();e.preventDefault()}
+  else if(k==='Home'){go(0,-1)}else if(k==='End'){go(N-1,1)}
+  else if(k==='f'||k==='F'){fs()}else if(k==='o'||k==='O'||k==='Escape'){if(k!=='Escape'||!document.fullscreenElement)toggleOv(true)}
+  else if(k==='n'||k==='N'||k==='s'||k==='S'){toggleNotes()}
+});
+document.getElementById('stage').addEventListener('click',function(e){if(e.target.closest('a,button'))return;(e.clientX<innerWidth*0.3?prev:next)()});
+var wl=0;addEventListener('wheel',function(e){if(ov.classList.contains('on'))return;var t=Date.now();if(t-wl<900||Math.abs(e.deltaY)<30)return;wl=t;(e.deltaY>0?next:prev)()},{passive:true});
+var tx=null,ty=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){(dx<0?next:prev)()}},{passive:true});
+var idle;function wake(){document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(function(){if(!notes.classList.contains('on')&&!ov.classList.contains('on'))document.body.classList.add('idle')},2600)}
+addEventListener('mousemove',wake);wake();
+setTimeout(function(){document.getElementById('hint').classList.add('gone')},4200);
+
+var h=(location.hash.match(/slide-(\d+)/)||[])[1];i=h?Math.min(N-1,Math.max(0,h-1)):0;
+S[i].classList.add('on');S[i].dataset.fwd='1';restartSvg(S[i]);countUp(S[i]);ui();
+})();
+</script>
+<!--sk-home--><style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}#sk-home a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none}#sk-home a:first-child{background:#17302a;color:#fff}#sk-home a:hover{filter:brightness(1.12)}#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style><nav id="sk-home" aria-label="返回"><a href="/">← 首頁</a></nav><script>if(self!==top){var h=document.getElementById("sk-home");h&&h.remove()}</script><!--/sk-home-->
+</body>
+</html>

@@ -38,3 +38,8 @@
 ## 照片級效果圖庫（www/gallery）
 
 新批次的原生 PNG 歸檔解壓後執行 `python3 tools/build_gallery.py <archive 資料夾>`（同圖號自動取最新版次，產生全尺寸 JPEG、縮圖與 data.js），再執行 `python3 tools/add_home.py` 後提交推送。
+
+## 動態簡報（www/deck）
+- 原始投影片在 `tools/deck/hutoupi-showcase/`（`deck.json`、`deck.css`、`slides/<id>.html`，與 Claude 簡報同一格式）。
+- 修改後執行 `python3 tools/build_deck.py` 產生 `www/deck/index.html`（單一 HTML），再執行 `python3 tools/add_home.py` 後提交推送。
+- 播放：← → 換頁、F 全螢幕、O 總覽、N 講稿；網址 `#slide-N` 可直接跳頁。
