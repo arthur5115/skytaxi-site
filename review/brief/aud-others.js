@@ -15,7 +15,7 @@
   function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
 
   /* ---------- 工廠 ---------- */
-  function cover(sub, en, p, cap, notes) {
+  function cover(sub, en, p, cap, notes, pos) {
     return { id: 'cover', sec: '開場', title: sub, short: true, min: 1, bare: true, nofoot: true,
       render: function (c) {
         return '<div style="position:absolute;inset:0;display:grid;grid-template-columns:900px 1fr"><div style="background:var(--forest);color:#e8f0ec;padding:110px 90px 90px;display:flex;flex-direction:column">' +
@@ -25,7 +25,7 @@
           '<div style="font-size:26px;color:#b9cbc3;margin-top:34px;line-height:1.6">' + c.F.caseName + '</div>' +
           '<div style="margin-top:auto;font-size:26px;line-height:1.8">' + (c.co ? '<div style="color:#fff;font-weight:700;font-size:32px">敬呈　' + c.esc(c.co) + '</div>' : '') +
           '<div style="color:#b9cbc3">' + c.F.company + '｜' + c.date.replace(/-/g, '.') + '</div></div></div>' +
-          '<div style="position:relative"><img src="' + A(c, p) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">' +
+          '<div style="position:relative"><img src="' + A(c, p) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:' + (pos || 'center') + '" alt="">' +
           '<div style="position:absolute;left:0;right:0;bottom:0;padding:40px 50px;background:linear-gradient(transparent,rgba(10,20,16,.75));color:#fff;font-size:24px">' + cap + '</div></div></div>';
       }, notes: notes || ['說明今天的時間分配與希望達成的事。'] };
   }
@@ -159,7 +159,7 @@
   /* ======================= 1. 鋼構製造與弦線架設 ======================= */
   (function () {
     var S = [];
-    S.push(cover('鋼構與弦線架設說明', 'STEEL & STRING ERECTION', 't4-rev/p/R2.webp', 'T4 新化林場站｜跨南 173 線懸臂鋼桁架'));
+    S.push(cover('鋼構與弦線架設說明', 'STEEL & STRING ERECTION', 'stations/p/T4X02.webp', 'T4 新化林場站｜跨南 173 線懸臂鋼桁架', null, 'right center'));
     S.push(agenda(S, ['掌握弦線、門架與站體鋼構的規模', '了解製造、架設與張拉的時程與關卡', '確認貴公司可承作的範圍', '約定技術資料交換與下次會議']));
     S.push(re('scale', { short: true }));
     S.push(re('route', { short: true, notes: ['五跨中跨 1 446.0 m、跨 5 450.0 m 為最長跨，是架設與風工程重點。'] }));
@@ -278,7 +278,7 @@
     S.push(nextS(['設計基準與四站圖說、BIM', '介面控制文件草案', '保密協議與資料室帳號'], ['系統規格確認與交期', 'MDR 交付日曆', 'BOM 與報價基礎', '在地製造與支援方式'], ['介面工作坊（土建、機電、控制）', '技術授權與供應條款', '約定下次會議時間'], '請原廠提供'));
     S.push(endS(function (c) { return '期待與' + who(c, '貴公司') + '共同完成虎頭埤纜車'; }));
     S.push(RISKS('a1', '附錄', '系統相關風險與對策', ['R-011', 'R-013', 'R-014', 'R-016', 'R-018', 'R-019', 'R-020', 'R-021'], { appx: true, code: 'A1' }));
-    S.push(gal('a2', 'A2', '四站月台與弦線', [['stations/p/T1V07.webp', 'T1 光舟月台'], ['stations/p/T2V14.webp', 'T2 雙線月台與上方弦線'], ['stations/p/T3V23.webp', 'T3 雙線月台與上方弦線'], ['t4-rev/p/R3.webp', 'T4 南 173 線路面人視（懸臂修正）']], 2));
+    S.push(gal('a2', 'A2', '四站月台與弦線', [['stations/p/T1V07.webp', 'T1 光舟月台'], ['stations/p/T2V14.webp', 'T2 雙線月台與上方弦線'], ['stations/p/T3V23.webp', 'T3 雙線月台與上方弦線'], ['stations/p/T4X02.webp', 'T4 西南側林道人視（懸臂修正）']], 2));
     reg('oem', '纜車系統原廠｜纜車系統合作說明', '虎頭埤纜車 BOT 案｜纜車系統合作說明', S);
   })();
 
