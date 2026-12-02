@@ -104,6 +104,34 @@
 .fnd .card-f .en{font-family:Inter,sans-serif;font-size:15px;letter-spacing:.22em;color:#f0c674;margin:-2px 0 10px}
 .team .en2{display:block;font-family:Inter,sans-serif;font-size:12.5px;letter-spacing:.16em;color:var(--mute);margin:-10px 0 14px}
 .fg .pn{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.spv-lead{margin:-6px 0 26px;font-size:16px;color:var(--sub);max-width:58em;line-height:1.8}
+.sorg{padding:40px 36px 34px}
+.sorg .row3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.sorg .ext-l,.sorg .ext-r{display:flex;align-items:center;gap:0}
+.sorg .ext-l{justify-self:end}.sorg .ext-r{justify-self:start}
+.sorg .ext-l i,.sorg .ext-r i{font-style:normal;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:6px;min-width:130px;padding:0 6px}
+.sorg .ext-l i:before,.sorg .ext-l i:after,.sorg .ext-r i:before,.sorg .ext-r i:after{content:"";flex:1;border-top:2px dashed #b9c6c1}
+.org .k4{background:#fff;color:var(--forest);border:2px dashed var(--lake);min-width:170px}
+.sorg .side-l{justify-self:end;display:flex;align-items:center}
+.sorg .side-l:after{content:"";width:40px;height:2px;background:var(--line)}
+.org .bar.b6{margin:0 calc(100%/12 - 8px)}
+.deps6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.sd{position:relative;background:var(--bg);border-radius:12px;padding:16px 14px 14px;border-top:4px solid var(--lake)}
+.sd:before{content:"";position:absolute;left:50%;top:-30px;height:26px;border-left:2px solid var(--line)}
+.sd .sh{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.sd h4{margin:0;font-size:16px;color:var(--forest)}
+.tgc{font-family:Inter,sans-serif;font-size:11.5px;font-weight:700;color:var(--lake);white-space:nowrap}
+.ph{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin:8px 0 8px}
+.ph-c{background:#e3eef3;color:#1f5f78}.ph-o{background:#f6efe0;color:#7d5a10}.ph-a{background:var(--pale);color:var(--forest)}
+.sd ul{margin:0;padding:0;list-style:none;font-size:13.8px;line-height:1.55;color:var(--sub)}
+.sd li{position:relative;padding:4px 0 4px 12px}.sd li:before{content:"";position:absolute;left:1px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--wood)}
+.extbar{position:relative;text-align:center;margin:26px 0 12px}
+.extbar:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--line)}
+.extbar span{position:relative;background:#fff;padding:0 14px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.06em}
+.exts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.exts>div{border:1.5px dashed #b9c6c1;border-radius:12px;padding:12px 14px;text-align:center}
+.exts b{display:block;font-size:14.5px;color:var(--ink)}.exts small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.legend{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.legend .ph{margin:0}.legend .lg-t{font-size:13.5px;color:var(--mute);margin-left:6px}
 </style>
 </head>
 <body>
@@ -230,21 +258,25 @@
 </section>
 
 <section class="wrap sec" id="spv">
-<p class="eyebrow">PROJECT ORGANISATION</p>
-<h2 class="h" data-en="Hutoupi project organisation">虎頭埤纜車專案組織</h2>
-<div class="spv">
-<div class="hd"><div class="r">SPV</div><h3 data-en="Hutoupi Cable Car concession company">虎頭埤纜車<br>特許公司</h3><p data-en="Formed and led by Skytaxi as the single point of accountability to the City of Tainan. Eight task groups run the project from proposal to operation.">由本公司發起並主導，對臺南市政府為單一權責窗口；下設八個任務編組，從申請、興建到營運全程負責。</p></div>
-<div class="tg">
-<div><span class="c">TG01</span><b>投資、促參、法務與融資組</b><p>特許公司組成、投資契約、聯貸與保險。</p></div>
-<div><span class="c">TG02</span><b>開發、土地、許可與 ESG 組</b><p>都市計畫、地政、環評、水保與文資程序。</p></div>
-<div><span class="c">TG03</span><b>技術權責與系統工程組</b><p>弦線纜車系統、RAMS 與安全論證。</p></div>
-<div><span class="c">TG04</span><b>站體、土建與共構設計組</b><p>四站建築、結構、基礎與站旅共構設計。</p></div>
-<div><span class="c">TG05</span><b>數位、控制與資安整合組</b><p>行控中心、通訊、票務、BIM 與資安。</p></div>
-<div><span class="c">TG06</span><b>施工、製造、品質與職安組</b><p>營造、鋼構與弦線架設、品質與職安管理。</p></div>
-<div><span class="c">TG07</span><b>試驗、驗證與商轉整備組</b><p>系統試驗、獨立驗證與營運許可準備。</p></div>
-<div><span class="c">TG08</span><b>旅宿商業與觀光營運組</b><p>旅館、商店街、餐飲會展與觀光行銷。</p></div>
+<p class="eyebrow">PROJECT COMPANY</p>
+<h2 class="h" data-en="Hutoupi Cable Car concession company">虎頭埤纜車特許公司組織架構</h2>
+<p class="spv-lead" data-en="The project is delivered by a special-purpose concession company formed by Skytaxi: one point of accountability to the City of Tainan, run by construction-phase task groups that hand over to operating divisions at opening.">由本公司發起成立特許公司（SPV），對臺南市政府為單一權責窗口；興建期由任務編組推動，開業後轉為營運部門。</p>
+<div class="org sorg">
+<div class="row3">
+<div class="ext-l"><div class="nd k4"><span data-en="City of Tainan (grantor)">臺南市政府</span><small data-en="Grantor">主辦機關</small></div><i data-en="Investment contract">投資契約</i></div>
+<div class="nd k1"><span data-en="Shareholders' meeting">股東會</span><small data-en="Skytaxi (sponsor) · strategic &amp; financial investors">雲天新能源科技（發起人）・策略與財務投資人</small></div>
+<div class="ext-r"><i data-en="Loan agreement">融資契約</i><div class="nd k4"><span data-en="Lending syndicate">聯貸銀行團</span><small data-en="Senior lenders">融資機構</small></div></div>
 </div>
+<div class="vl"></div>
+<div class="mid"><div class="side-l"><div class="nd k3"><span data-en="Internal audit">稽核室</span><small data-en="Reports to the board">直屬董事會</small></div></div><div class="nd k1"><span data-en="Board of directors">董事會</span><small data-en="Investment, financing and safety decisions">投資・融資・安全重大決策</small></div><div class="side"><div class="nd k3"><span data-en="Safety &amp; risk committee">安全與風險委員會</span><small data-en="System safety, insurance, ESG">系統安全・保險・ESG</small></div></div></div>
+<div class="vl"></div>
+<div class="mid"><div></div><div class="nd k2"><span data-en="General manager">總經理</span><small data-en="Appointed by Skytaxi">由本公司派任</small></div><div class="side"><div class="nd k3"><span data-en="Project Management Office">專案管理辦公室（PMO）</span><small data-en="Schedule, cost, documents, gates">時程・成本・文件・關卡</small></div></div></div>
+<div class="bar b6"></div>
+<div class="deps6"><div class="sd"><div class="sh"><h4 data-en="Finance &amp; Legal">財務法務處</h4><span class="tgc">TG01</span></div><span class="ph ph-a">全期主導</span><ul><li>投資契約與履約管理</li><li>聯貸、增資與保險</li><li>會計、稅務與信託</li></ul></div><div class="sd"><div class="sh"><h4 data-en="Development &amp; Permits">開發許可處</h4><span class="tgc">TG02</span></div><span class="ph ph-a">全期主導</span><ul><li>土地取得與地上權</li><li>都計、環評、水保、文資</li><li>ESG 與地方溝通</li></ul></div><div class="sd"><div class="sh"><h4 data-en="Engineering">工程技術處</h4><span class="tgc">TG03–05</span></div><span class="ph ph-c">興建期主導</span><ul><li>弦線纜車系統與 RAMS</li><li>四站站體與共構設計</li><li>控制、通訊與資安</li></ul></div><div class="sd"><div class="sh"><h4 data-en="Construction">建設管理處</h4><span class="tgc">TG06–07</span></div><span class="ph ph-c">興建期主導</span><ul><li>EPC 與鋼構弦線架設</li><li>品質、職安與環境</li><li>試驗驗證與商轉整備</li></ul></div><div class="sd"><div class="sh"><h4 data-en="Cable Car Operations">纜車營運處</h4><span class="tgc">O&amp;M</span></div><span class="ph ph-o">營運期主導</span><ul><li>行控中心與站務</li><li>維修、備品與資產管理</li><li>緊急應變與救援</li></ul></div><div class="sd"><div class="sh"><h4 data-en="Hospitality &amp; Commercial">旅宿商業處</h4><span class="tgc">TG08</span></div><span class="ph ph-a">全期→營運期主導</span><ul><li>T2・T3 旅館營運</li><li>T1 商店街與餐飲</li><li>行銷、票務與會員</li></ul></div></div>
+<div class="extbar"><span data-en="Major contracts managed by the SPV">特許公司管理之主要合約方</span></div>
+<div class="exts"><div><b>綜合營造 EPC 總承攬</b><small>土建、站體、機電施工</small></div><div><b>纜車系統原廠</b><small>車輛、弦線與控制系統</small></div><div><b>獨立監造與 ISA／IV&amp;V</b><small>設計審查與安全驗證</small></div><div><b>旅館與商場營運商</b><small>T2・T3 旅館與商業管理</small></div></div>
 </div>
+<div class="legend"><span class="ph ph-c">興建期主導</span><span class="ph ph-o">營運期主導</span><span class="ph ph-a">全期</span><span class="lg-t" data-en="TG01–TG08: construction-phase task groups">TG01–TG08：興建期任務編組，開業後併入對應營運部門</span></div>
 </section>
 
 <section class="pale" id="partners">
