@@ -1,25 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1000 -470 2000 940" font-family="Noto Sans TC, sans-serif">
 <rect x="-1000" y="-470" width="2000" height="940" fill="#eef3ef"/>
-<polyline points="-810.0,259.7 -415.4,88.1 -105.7,-46.6 152.1,-254.0 482.7,-43.9 810.0,164.1" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>
-<polyline points="-810.0,259.7 -415.4,88.1 -105.7,-46.6 152.1,-254.0 482.7,-43.9 810.0,164.1" fill="none" stroke="#2f6f78" stroke-width="12" stroke-linejoin="round"/>
-<text x="-629" y="138" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(-23.5 -629 138)">446 m</text>
-<text x="-276" y="-16" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(-23.5 -276 -16)">350 m</text>
-<text x="-1" y="-182" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(-38.8 -1 -182)">343 m</text>
-<text x="339" y="-183" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(32.4 339 -183)">406 m</text>
-<text x="668" y="26" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(32.4 668 26)">402 m</text>
-<circle cx="-810.0" cy="259.7" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="-810.0" y="270.7" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T1</text>
-<text x="-810.0" y="339.7" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T1 新化之門站</text>
-<rect x="-435.4" y="68.1" width="40" height="40" rx="5" fill="#fff" stroke="#17302a" stroke-width="6"/>
-<text x="-415.4" y="38.1" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">門架 P2</text>
-<circle cx="-105.7" cy="-46.6" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="-105.7" y="-35.6" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T2</text>
-<text x="-105.7" y="33.4" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T2 湖濱旅館站</text>
-<circle cx="152.1" cy="-254.0" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="152.1" y="-243.0" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T3</text>
-<text x="152.1" y="-314.0" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T3 湖濱山城站</text>
-<rect x="462.7" y="-63.9" width="40" height="40" rx="5" fill="#fff" stroke="#17302a" stroke-width="6"/>
-<text x="482.7" y="-93.9" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">門架 P4</text>
-<circle cx="810.0" cy="164.1" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="810.0" y="175.1" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T4</text>
-<text x="810.0" y="244.1" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T4 新化林場站</text>
-<g transform="translate(-940,-410)"><rect width="96.5" height="12" fill="#17302a"/><rect x="96.5" width="96.5" height="12" fill="#fff" stroke="#17302a" stroke-width="2"/><text y="44" font-size="24" fill="#5d6b66">0</text><text x="193.0" y="44" font-size="24" fill="#5d6b66" text-anchor="middle">200 m</text></g>
+<path d="M-1000 -470H1000" stroke="none"/>
+<polyline points="-810.3,255.2 -401.6,77.4 -80.8,-62.1 152.1,-249.5 430.0,-72.9 809.4,168.3" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>
+<polyline points="-810.3,255.2 -401.6,77.4 -80.8,-62.1 152.1,-249.5 430.0,-72.9 809.4,168.3" fill="none" stroke="#2f6f78" stroke-width="12" stroke-linejoin="round"/>
+<text x="-622" y="130" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(-23.5 -622 130)">446.0 m</text>
+<text x="-257" y="-29" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(-23.5 -257 -29)">350.0 m</text>
+<text x="11" y="-187" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(-38.8 11 -187)">299.2 m</text>
+<text x="313" y="-195" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(32.4 313 -195)">329.4 m</text>
+<text x="641" y="14" font-size="30" font-weight="600" fill="#5d6b66" text-anchor="middle" transform="rotate(32.4 641 14)">450.0 m</text>
+<circle cx="-810.3" cy="255.2" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="-810.3" y="266.2" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T1</text>
+<text x="-810.3" y="335.2" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T1 新化之門站</text>
+<rect x="-421.6" y="57.4" width="40" height="40" rx="5" fill="#fff" stroke="#17302a" stroke-width="6"/>
+<text x="-401.6" y="27.4" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">門架 P1</text>
+<circle cx="-80.8" cy="-62.1" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="-80.8" y="-51.1" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T2</text>
+<text x="-80.8" y="17.9" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T2 湖濱旅館站</text>
+<circle cx="152.1" cy="-249.5" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="152.1" y="-238.5" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T3</text>
+<text x="152.1" y="-309.5" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T3 湖濱山城站</text>
+<rect x="410.0" y="-92.9" width="40" height="40" rx="5" fill="#fff" stroke="#17302a" stroke-width="6"/>
+<text x="430.0" y="-122.9" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">門架 P2</text>
+<circle cx="809.4" cy="168.3" r="34" fill="#17302a" stroke="#fff" stroke-width="7"/><text x="809.4" y="179.3" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">T4</text>
+<text x="809.4" y="248.3" font-size="34" font-weight="700" fill="#17302a" text-anchor="middle">T4 新化林場站</text>
+<g transform="translate(-940,-410)"><rect width="100" height="12" fill="#17302a"/><rect x="100" width="100" height="12" fill="#fff" stroke="#17302a" stroke-width="2"/><text y="44" font-size="24" fill="#5d6b66">0</text><text x="200" y="44" font-size="24" fill="#5d6b66" text-anchor="middle">200 m</text></g>
 <g transform="translate(930,-400)"><path d="M0 -40 L17 12 L0 2 L-17 12Z" fill="#17302a"/><text y="44" font-size="26" font-weight="700" fill="#17302a" text-anchor="middle">N</text></g>
-<text x="960" y="440" font-size="24" fill="#5d6b66" text-anchor="end">全線 1,947 m（第一階段 T1–T3 1,139 m｜第二階段 T3–T4 808 m）｜依第一章控制值繪製示意</text>
+<text x="960" y="440" font-size="24" fill="#5d6b66" text-anchor="end">全線 1,874.6 m｜依路線控制值定稿座標繪製</text>
 </svg>
