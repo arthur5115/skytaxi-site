@@ -34,15 +34,15 @@
 .tlx .y{font-family:Inter,sans-serif;font-weight:700;font-size:20px;color:var(--forest)}
 .tlx .y small{font-size:13px;font-weight:600;color:var(--mute);margin-left:4px}
 .tlx p{margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--sub)}
-.fnd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.fnd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .fnd .card-f{background:var(--forest);color:#fff;border-radius:18px;padding:48px 44px;position:relative;overflow:hidden}
 .fnd .card-f .r{font-size:13px;letter-spacing:.2em;color:#f0c674}
 .fnd .card-f .nm{font-family:"Noto Serif TC",serif;font-size:46px;font-weight:900;margin:10px 0 4px}
 .fnd .card-f .t{opacity:.8;font-size:15px}
 .fnd .card-f blockquote{margin:34px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.2);font-family:"Noto Serif TC",serif;font-size:22px;line-height:1.6}
-.fnd ul{margin:0;padding:0;list-style:none}
-.fnd li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:16px;font-size:15.5px;line-height:1.75;color:var(--sub)}
-.fnd li:last-child{border-bottom:1px solid var(--line)}.fnd li b{color:var(--ink);font-size:16px}
+.fnd>ul{margin:0;padding:0;list-style:none}
+.fnd>ul li{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:16px;font-size:15.5px;line-height:1.75;color:var(--sub)}
+.fnd>ul li:last-child{border-bottom:1px solid var(--line)}.fnd>ul li b{color:var(--ink);font-size:16px}
 .org{background:#fff;border-radius:18px;padding:44px 40px 40px}
 .org .lvl{display:flex;justify-content:center}
 .org .nd{border-radius:12px;padding:14px 22px;text-align:center;font-weight:700;font-size:16px;line-height:1.4}
@@ -87,6 +87,18 @@
 .team b{display:block;font-family:"Noto Serif TC",serif;font-size:26px;margin:6px 0 14px;letter-spacing:.12em}
 .team ul{margin:0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;text-align:left;font-size:14.5px;line-height:1.7;color:var(--sub)}
 .team li{padding:3px 0 3px 14px;position:relative}.team li:before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--wood)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fgs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fg{background:#fff;border-radius:14px;padding:20px 22px}
+.fh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fh .ic{width:34px;height:34px;padding:7px;border-radius:50%;background:var(--forest);color:#f0c674}
+.fh b{font-size:17px;color:var(--forest)}
+.fg ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.6;color:var(--ink)}
+.fg li{position:relative;padding:5px 0 5px 16px}.fg li:before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--wood)}
+.team .rbadge{position:relative;display:block;width:0;height:0;margin:0 auto}
+.team .rbadge .ic{position:absolute;left:34px;top:-60px;width:40px;height:40px;padding:9px;border-radius:50%;background:var(--forest);color:#f0c674;box-shadow:0 0 0 3px #fff}
+.team li{display:flex;gap:8px;align-items:flex-start;padding:4px 0!important}.team li:before{display:none}
+.team .li-ic{width:18px;height:18px;margin-top:3px;flex:none;fill:none;stroke:var(--lake);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -176,22 +188,17 @@
 <div class="t" data-en="Founder &amp; CEO · Principal investigator, Hutoupi Cable Car">創辦人暨執行長（CEO）・虎頭埤纜車計畫主持人</div>
 <blockquote data-en="Let cable cars run above the treetops, and leave the land to the lake and the hills.">讓纜車走在樹梢之上，<br>把土地留給湖光山色。</blockquote>
 </div>
-<ul>
-<li><b data-en="Vision">理念</b><span data-en="Founded Skytaxi to bring low-impact string cable cars to Taiwan's scenic areas and urban nodes, treating the cable car as long-term public infrastructure.">創立雲天新能源科技，將低擾動的弦線纜車帶進臺灣的風景區與城市節點，把纜車當作可以長期營運的公共建設。</span></li>
-<li><b data-en="Experience">經歷</b><span data-en="Former General Manager for China, JPods (USA); 17 years of full-system R&amp;D and operations. Original private proponent of the Hutoupi Cable Car under Article 46 of the PPP Act.">美國 JPods 公司中國區總經理；17 年全系統研發與營運實務。以《促參法》第 46 條民間自行規劃方式提出臺南虎頭埤纜車案，並擘劃 T1「新化之門」站體與站旅共構營運模式。</span></li>
-<li><b data-en="Education">學歷</b><span data-en="MBA (Project Management), City University of New York; Master of Operational Studies, US Marine Corps Command and Staff College; US National Defense University; ROC Military Academy, Class of 1983 (Electrical Engineering).">美國紐約市立大學企業管理碩士（項目管理）；美國海軍陸戰隊指揮參謀學院戰爭藝術碩士；美國國防大學；美國陸軍步兵學校高級班；陸軍官校 72 年班電機系。</span></li>
-<li><b data-en="Patents">發明專利</b><span data-en="Solar- and hydro-powered aerial rapid transit system: ROC Invention Patent No. I577590 (2017) and PRC Invention Patent ZL 2015 1 0509643.3 (2018).">「太陽能與水動力之空中捷運系統」：中華民國發明專利第 I577590 號（2017）、中國大陸發明專利 ZL 2015 1 0509643.3（2018）。</span></li>
-</ul>
+<div class="fgs"><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><b data-en="Vision">理念</b></div><ul><li>將低擾動的弦線纜車帶進臺灣風景區與城市節點</li><li>把纜車當作可長期營運的公共建設</li></ul></div><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><b data-en="Experience">經歷</b></div><ul><li>美國 JPods 公司中國區總經理</li><li>17 年全系統研發與營運實務</li><li>臺南虎頭埤纜車促參自行規劃案提案人</li><li>擘劃 T1「新化之門」站體與站旅共構營運模式</li></ul></div><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><b data-en="Education">學歷</b></div><ul><li>美國紐約市立大學 MBA（項目管理）</li><li>美國海軍陸戰隊指揮參謀學院 戰爭藝術碩士</li><li>美國國防大學</li><li>美國陸軍步兵學校 高級班</li><li>陸軍官校 72 年班 電機系</li></ul></div><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h8M9 17h6"/></svg><b data-en="Patents">發明專利</b></div><ul><li>太陽能與水動力之空中捷運系統</li><li>中華民國發明專利 第 I577590 號</li><li>中國大陸發明專利 ZL 2015 1 0509643.3</li></ul></div></div>
 </div>
 </section>
 <section class="wrap sec" id="team" style="padding-top:24px">
 <p class="eyebrow">CORE TEAM</p>
 <h2 class="h" data-en="Core team">核心團隊</h2>
 <div class="team">
-<div><img src="img/team-mu.jpg" alt="穆齊亨" loading="lazy"><span class="ro" data-en="Principal investigator · CEO">計畫主持人・執行長</span><b>穆齊亨</b><ul><li>美國紐約市立大學企業管理碩士</li><li>美國 JPods 公司中國區總經理</li><li>17 年全系統研發與營運實務經驗</li><li>於中國大陸及臺灣取得二項發明專利</li></ul></div>
-<div><img src="img/team-li.jpg" alt="李國銘" loading="lazy"><span class="ro" data-en="Chief Technology Officer">技術長</span><b>李國銘</b><ul><li>高雄科技大學工程科學博士</li><li>金屬工業研究發展中心自動化模組長</li><li>富士康 iPEG 自動化工程顧問</li></ul></div>
-<div><img src="img/team-zhu.jpg" alt="朱挺珊" loading="lazy"><span class="ro" data-en="Director of International Affairs">國際事務部主任</span><b>朱挺珊</b><ul><li>波士頓大學法學碩士</li><li>高雄市第六屆市議員</li><li>匯永實業股份有限公司國際市場部主任</li><li>2009 高雄世運基金會國際新聞總監</li></ul></div>
-<div><img src="img/team-liu.jpg" alt="劉琦" loading="lazy"><span class="ro" data-en="Chief Financial Officer">財務長</span><b>劉琦</b><ul><li>哥倫比亞大學財務工程碩士</li><li>美國執業會計師</li><li>澳洲會計師</li><li>中華民國精算學會普通會員</li></ul></div>
+<div><img src="img/team-mu.jpg" alt="穆齊亨" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span class="ro" data-en="Principal investigator · CEO">計畫主持人・執行長</span><b>穆齊亨</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>美國紐約市立大學 企業管理碩士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>美國 JPods 公司 中國區總經理</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>17 年全系統研發與營運實務</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h8M9 17h6"/></svg><span>中國大陸及臺灣 二項發明專利</span></li></ul></div>
+<div><img src="img/team-li.jpg" alt="李國銘" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="ro" data-en="Chief Technology Officer">技術長</span><b>李國銘</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>高雄科技大學 工程科學博士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>金屬工業研究發展中心 自動化模組長</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>富士康 iPEG 自動化工程顧問</span></li></ul></div>
+<div><img src="img/team-zhu.jpg" alt="朱挺珊" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="ro" data-en="Director of International Affairs">國際事務部主任</span><b>朱挺珊</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>波士頓大學 法學碩士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>高雄市第六屆市議員</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>匯永實業 國際市場部主任</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>2009 高雄世運基金會 國際新聞總監</span></li></ul></div>
+<div><img src="img/team-liu.jpg" alt="劉琦" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="ro" data-en="Chief Financial Officer">財務長</span><b>劉琦</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>哥倫比亞大學 財務工程碩士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>美國執業會計師（CPA）</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>澳洲會計師</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>中華民國精算學會 普通會員</span></li></ul></div>
 </div>
 </section>
 
