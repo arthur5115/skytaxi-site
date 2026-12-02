@@ -179,7 +179,7 @@ zh:{
  ptTitle:'定案運轉參數',
  ptHead:['項目','第一階段 T1–T3','全線直通 T1–T4'],
  ptRows:[
-  ['路線長','1,095.2 m','1,874.6 m'],
+  ['路線長','1,139 m','1,947 m'],
   ['單程（含中途停站）','160.5 s','282.1 s'],
   ['每線一列往返循環','441.0 s','684.2 s'],
   ['每線兩列共同循環','—','806.0 s'],
@@ -231,7 +231,7 @@ en:{
  ptTitle:'Adopted operating parameters',
  ptHead:['Item','Phase 1 T1–T3','Full line T1–T4'],
  ptRows:[
-  ['Line length','1,095.2 m','1,874.6 m'],
+  ['Line length','1,139 m','1,947 m'],
   ['One way incl. intermediate stops','160.5 s','282.1 s'],
   ['Round trip, one consist per line','441.0 s','684.2 s'],
   ['Common cycle, two consists per line','—','806.0 s'],
@@ -250,7 +250,7 @@ const T=k=>I18N[LANG][k];
 /* ================= 定案參數 ================= */
 const CONT_RATE=100, A_ACC=1.0, DWELL=30, TURN=60, TURN_PAIR=62.9, FOLLOW=58, SEATS=6;
 const ST=[{id:'T1',ch:0,el:52.60},{id:'T2',ch:796.0,el:68.60},{id:'T3',ch:1095.2,el:69.00},{id:'T4',ch:1874.6,el:66.00}];
-const SUPP=[{id:'P1',ch:446.0,el:67.70},{id:'P2',ch:1424.7,el:85.70}];
+const SUPP=[{id:'P2',ch:446.0,el:67.70},{id:'P4',ch:1424.7,el:85.70}];
 // 站間行駛時間（定案值：T1–T3 單程行駛 130.5 s、全線 222.1 s）
 const LEG_OFF={'0-1':89.4,'1-2':41.1,'2-3':91.6};
 const CEIL={1:{two:220.5,one:381},2:{two:342.1,one:624.2}};
