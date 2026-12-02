@@ -218,6 +218,7 @@ page = f'''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{title}｜簡報</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="description" content="虎頭埤纜車專案動態簡報：四站一線、站旅共構、全天候隨需發車與專案時程。"><meta property="og:title" content="虎頭埤纜車｜雲上的新化｜簡報"><meta property="og:description" content="虎頭埤纜車專案動態簡報：四站一線、站旅共構、全天候隨需發車與專案時程。"><meta property="og:image" content="https://www.skytaxi.com.tw/img/deck-thumb.jpg"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {fonts}
 <style>
