@@ -107,7 +107,9 @@ a.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(15,32,27,.12
 
 /* 洽詢 */
 .cta{padding-top:72px;padding-bottom:96px}
-.cta .box{background:var(--forest);color:#fff;border-radius:18px;padding:28px 56px 28px 28px;display:grid;grid-template-columns:280px 1fr auto;align-items:center;gap:40px}
+.cta .box{background:var(--forest);color:#fff;border-radius:18px;padding:56px;display:flex;flex-wrap:wrap;align-items:center;gap:32px}
+.cta .box>div:first-child{flex:1 1 480px}
+.cta .box:has(.box-img){padding:28px 56px 28px 28px;display:grid;grid-template-columns:280px 1fr auto;gap:40px}
 .cta .box-img{display:block;width:100%;height:220px;object-fit:cover;border-radius:12px}
 .cta h2{text-wrap:balance;margin:0 0 10px;font-family:"Noto Serif TC",serif;font-size:clamp(26px,2.6vw,34px)}
 .cta p{margin:0;font-size:16px;opacity:.85}
