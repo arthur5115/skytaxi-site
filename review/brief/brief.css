@@ -12,6 +12,7 @@ button{font:inherit;color:inherit}
 .pk-top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .pk-top b{letter-spacing:.12em;color:#fff}
 .pk-top a{color:#cfe0d8;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px}
+.pk-top a.sk-logo{border:0;padding:0;border-radius:0}.pk-top a.sk-logo:hover b{text-decoration:underline;text-underline-offset:5px}
 .pk-top a:hover{background:rgba(255,255,255,.12)}
 .pk-hero h1{font-family:var(--serif);font-weight:900;font-size:40px;color:#fff;margin:26px 0 8px}
 .pk-hero p{color:#b9cbc3;max-width:60em;line-height:1.7}

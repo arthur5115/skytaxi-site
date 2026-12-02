@@ -86,7 +86,7 @@
       });
       toc += '<li class="sec"><span>附錄（Q&amp;A 備查，不在主線播放）</span><small>' + D.appx.length + ' 頁</small></li>';
       D.appx.forEach(function (s, k) { toc += '<li><i>' + (s.code || 'A' + (k + 1)) + '</i><span>' + s.title.replace(/<[^>]+>/g, '') + '</span><small></small></li>'; });
-      app.innerHTML = '<div class="pk"><header class="pk-hero"><div class="wrap"><div class="pk-top"><b>SKYTAXI　雲天新能源科技</b><a href="' + (window.BRIEF_PM_URL || B.pm) + '" target="_top">' + IC('dashboard') + '專案管理</a></div>' +
+      app.innerHTML = '<div class="pk"><header class="pk-hero"><div class="wrap"><div class="pk-top"><a class="sk-logo" href="https://www.skytaxi.com.tw/" target="_top" title="回公司首頁" style="color:inherit;text-decoration:none"><b>SKYTAXI　雲天新能源科技</b></a><a href="' + (window.BRIEF_PM_URL || B.pm) + '" target="_top">' + IC('dashboard') + '專案管理</a></div>' +
         '<h1>對象簡報</h1><p>依來訪對象，一鍵組出系統性的專業說明。內容與專案管理頁同一份資料，定案值更新後各對象簡報同步更新；投影或大螢幕播放，講者視窗另開於筆電。</p></div></header>' +
         '<main class="pk-main wrap"><div class="pk-grid">' + PICK.map(function (p) {
           var ok = !!AUD[p.id];
