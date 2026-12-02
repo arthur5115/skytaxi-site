@@ -1,32 +1,48 @@
-/* Skytaxi 官網 V2：頁首捲動底色、中英切換 */
+/* Skytaxi 官網 V2：頁首捲動底色、中／英／日 三語切換 */
 (function(){
   var top=document.querySelector('.top');
   function f(){top&&top.classList.toggle('solid',window.scrollY>40)}
   addEventListener('scroll',f,{passive:true});f();
 
-  var KEY='sky-lang',zhTitle=document.title;
+  var KEY='sky-lang',zhTitle=document.title,LANGS=['zh','en','ja'];
+  var HTML_LANG={zh:'zh-Hant-TW',en:'en',ja:'ja'};
+  var LABEL={zh:'切換為中文',en:'Switch to English',ja:'日本語に切り替え'};
   function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function put(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  var jpFonts=false;
+  function loadJp(){
+    if(jpFonts)return;jpFonts=true;
+    var l=document.createElement('link');l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;900&display=swap';
+    document.head.appendChild(l);
+  }
+  function tr(lang,en){
+    if(lang==='en')return en;
+    var d=window.SKY_JA||{};
+    return Object.prototype.hasOwnProperty.call(d,en)?d[en]:en;
+  }
   function apply(lang){
-    var en=lang==='en';
-    document.documentElement.lang=en?'en':'zh-Hant-TW';
+    if(LANGS.indexOf(lang)<0)lang='zh';
+    if(lang==='ja')loadJp();
+    document.documentElement.lang=HTML_LANG[lang];
     document.querySelectorAll('[data-en]').forEach(function(el){
       if(el.dataset.zh===undefined)el.dataset.zh=el.innerHTML;
-      el.innerHTML=en?el.dataset.en:el.dataset.zh;
+      el.innerHTML=lang==='zh'?el.dataset.zh:tr(lang,el.dataset.en);
     });
     document.querySelectorAll('[data-en-alt]').forEach(function(el){
       if(el.dataset.zhAlt===undefined)el.dataset.zhAlt=el.alt;
-      el.alt=en?el.dataset.enAlt:el.dataset.zhAlt;
+      el.alt=lang==='zh'?el.dataset.zhAlt:tr(lang,el.dataset.enAlt);
     });
     var t=document.querySelector('meta[name=title-en]');
-    document.title=en&&t?t.content:zhTitle;
-    document.querySelectorAll('.lang').forEach(function(b){
-      b.innerHTML=en?'<i>中文</i> ｜ <b>EN</b>':'<b>中文</b> ｜ <i>EN</i>';
-      b.setAttribute('aria-label',en?'切換為中文':'Switch to English');
+    document.title=lang==='zh'||!t?zhTitle:tr(lang,t.content);
+    document.querySelectorAll('.lang button[data-l]').forEach(function(b){
+      var on=b.dataset.l===lang;
+      b.setAttribute('aria-pressed',on?'true':'false');
+      b.setAttribute('aria-label',LABEL[b.dataset.l]);
     });
   }
-  var cur=get()==='en'?'en':'zh';apply(cur);
-  document.querySelectorAll('.lang').forEach(function(b){
-    b.addEventListener('click',function(){cur=cur==='en'?'zh':'en';put(cur);apply(cur)});
+  var cur=get();if(LANGS.indexOf(cur)<0)cur='zh';apply(cur);
+  document.querySelectorAll('.lang button[data-l]').forEach(function(b){
+    b.addEventListener('click',function(){cur=b.dataset.l;put(cur);apply(cur)});
   });
 })();

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Inter:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="/v2/v2.css?v=3">
+<link rel="stylesheet" href="/v2/v2.css?v=4">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
@@ -28,7 +28,7 @@
 <a href="/about/"><span data-en="Company">公司</span><small class="zh-only">Company</small></a>
 </nav>
 <div class="tools">
-<button class="lang" type="button"><b>中文</b> ｜ <i>EN</i></button>
+<div class="lang" role="group" aria-label="語言 Language 言語"><button type="button" data-l="zh">中文</button><span aria-hidden="true">｜</span><button type="button" data-l="en">EN</button><span aria-hidden="true">｜</span><button type="button" data-l="ja">日本語</button></div>
 <a class="btn gold sm" href="#contact" data-en="Contact us">洽詢合作</a>
 </div>
 </div>
@@ -137,6 +137,7 @@
 </footer>
 
 <nav class="sk-ver" aria-label="版本切換"><span aria-current="page">官網</span><a href="/classic/">資料版</a><a href="/brand/">形象版</a><a href="https://review.skytaxi.com.tw/pm/">專案管理</a></nav>
-<script src="/v2/v2.js?v=3"></script>
+<script src="/v2/ja.js?v=1"></script>
+<script src="/v2/v2.js?v=4"></script>
 </body>
 </html>
