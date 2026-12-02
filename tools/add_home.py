@@ -12,7 +12,7 @@ STYLE = ('<style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left)
          '#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style>')
 WWW = '<nav id="sk-home" aria-label="返回"><a href="/">← 首頁</a></nav>'
 BRIEF = ('<style>body.prt #sk-home,body:has(.show,.pv,.ov,.blk) #sk-home{display:none}</style>'
-         '<nav id="sk-home" aria-label="返回"><a href="../pm/">← 專案管理</a><a href="/">審查目錄</a></nav>')
+         '<nav id="sk-home" aria-label="返回"><a href="../pm/">← 專案管理</a><a href="/">審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav>')
 REV = '<nav id="sk-home" aria-label="返回"><a href="/">← 審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav>'
 PAT = re.compile(r'<!--sk-home-->.*?<!--/sk-home-->', re.S)
 n = 0
