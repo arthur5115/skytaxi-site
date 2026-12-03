@@ -72,6 +72,11 @@ footer p{margin:0 0 6px}
 .src .meter i{display:block;height:100%;background:var(--forest)}
 .hero .ph{aspect-ratio:16/10}
 
+.icl{list-style:none;padding:0!important;margin:8px 0 0}
+.icl li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.icl li .it{width:36px;height:36px;border-radius:8px}
+.icl li .it .ic{width:20px;height:20px}
+
 .ic{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
 .it{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--tint,#e7efee);color:var(--ic,var(--forest));flex:none}
 .it .ic{width:24px;height:24px}
@@ -136,7 +141,7 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
   </div>
   <div>
     <div class="sh"><i data-ic="calc" data-tile></i><h2>五、試算方法與依據</h2></div>
-    <ul style="margin:8px 0 0;padding-left:20px" id="method"></ul>
+    <ul class="icl" id="method"></ul>
   </div>
 </div></section>
 
@@ -214,7 +219,7 @@ document.getElementById('method').innerHTML=[
  '動撥、建設期利息與雕塑還本結構沿用第五章財務模型，債務額依 V7.14 之 62.67 億元；最低 DSCR '+x2(minD('dscr'))+'，與 V7.14 公告之 1.48 一致。',
  '雕塑還本：每年本息依當年可供償債現金按固定倍數訂定，營運初期現金流較低時還本較少，後期逐年增加，至 '+last+' 年清償。',
  '敏感度：同一營運現金流下，改變利率與還本年期重新雕塑，求得扣提後 DSCR 與 DSCR 1.30 之可承作上限。'
-].map(t=>`<li>${t}</li>`).join('');
+].map((t,i)=>`<li>${ICT(['coins','calc','download','trend','chart'][i])}<span>${t}</span></li>`).join('');
 </script>
 </body>
 </html>

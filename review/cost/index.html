@@ -78,7 +78,10 @@ td.li .ph.th{display:inline-block;margin-left:10px}
 td.li .it{width:40px;height:40px}
 .ph.th{width:124px;aspect-ratio:16/9;border-radius:6px}
 tr:hover .ph.th img{transform:scale(1.05)}
-.icl{list-style:none;padding:0!important}
+.icl{list-style:none;padding:0!important;margin:8px 0 0}
+.icl>li>.it{width:36px;height:36px;border-radius:8px;flex:none}
+.icl>li>.it .ic{width:20px;height:20px}
+.icl>li{gap:12px!important;margin:0 0 12px!important}
 .icl li{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
 .icl .ic{margin-top:.25em;color:var(--forest)}
 
@@ -146,10 +149,10 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
     <table id="oth"></table>
     <div>
       <h3><i data-ic="list"></i> 銜接說明</h3>
-      <ul style="margin:8px 0 0;padding-left:20px">
-        <li>興建工程經費與其他資本化項目均為 2026 年價格、含稅。</li>
-        <li>財務模型依興建年次支用比例，按物價年增 2% 換算名目金額並扣除可扣抵營業稅，另加計建設期利息與聯貸額 1% 之融資安排費，合計為建設及資本化成本 89.53 億元。</li>
-        <li>總資金需求 91.58 億元另含償債準備金（首年本息 6 個月）與初始營運流動性 0.50 億元；資金來源為優先債務 62.67 億元、股東資金 28.90 億元。</li>
+      <ul class="icl">
+        <li><i data-ic="calendar" data-tile></i><span>興建工程經費與其他資本化項目均為 2026 年價格、含稅。</span></li>
+        <li><i data-ic="trend" data-tile></i><span>財務模型依興建年次支用比例，按物價年增 2% 換算名目金額並扣除可扣抵營業稅，另加計建設期利息與聯貸額 1% 之融資安排費，合計為建設及資本化成本 89.53 億元。</span></li>
+        <li><i data-ic="coins" data-tile></i><span>總資金需求 91.58 億元另含償債準備金（首年本息 6 個月）與初始營運流動性 0.50 億元；資金來源為優先債務 62.67 億元、股東資金 28.90 億元。</span></li>
       </ul>
     </div>
   </div>
