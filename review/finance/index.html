@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虎頭埤纜車 BOT 案｜財務模型與分析</title>
+<meta name="description" content="虎頭埤纜車 BOT 案財務模型與分析：資金結構、營收與成本模型、營運期 45 年財務預估、敏感度與情境分析、政府與公共財務效益。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111317;--mute:#5b6270;--rule:#e3e6eb;--card:#f6f7f9;--forest:#17302a;--acc:#0a5cff;
+--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--up:#257de0;--dn:#f47230}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Figtree",system-ui,sans-serif}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:18px;padding:12px max(4vw,24px);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:5}
+.top .brand{font:800 17px Figtree,"Noto Sans TC",sans-serif;text-decoration:none}
+.top .back{margin-left:auto;text-decoration:none;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:6px 16px}
+.top .back:hover,.top .brand:hover{color:var(--acc);border-color:var(--acc)}
+.band{padding:44px max(4vw,24px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font:900 46px/1.1 "Noto Sans TC",sans-serif;margin:0 0 10px}
+h2{font:900 28px/1.2 "Noto Sans TC",sans-serif;margin:0 0 6px}
+h3{font:800 19px/1.3 "Noto Sans TC",sans-serif;margin:0}
+.sub{color:var(--mute);margin:0;font-size:17px;max-width:1000px}
+.sec{border-top:1px solid var(--rule)}
+.lead{color:var(--mute);margin:0 0 22px;max-width:980px}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero .ph{aspect-ratio:16/10}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;background:var(--card);border:1px solid var(--rule)}
+.jump a:hover{border-color:var(--forest)}
+/* 指標 */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.kpi{background:var(--card);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.kpi .it{grid-row:span 3}
+.kpi .l{font-weight:700;color:var(--mute);font-size:14.5px}
+.kpi .v{font:800 38px/1.05 Figtree,sans-serif;font-variant-numeric:tabular-nums}
+.kpi .v small{font:700 16px "Noto Sans TC",sans-serif;margin-left:4px}
+.kpi .d{font-size:14px;color:var(--mute)}
+/* 資金 */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.stackbar{display:flex;height:64px;border-radius:8px;overflow:hidden;gap:2px;background:#fff;margin:10px 0 12px}
+.stackbar span{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.kv{width:100%;border-collapse:collapse;font-size:15px}
+.kv td{padding:7px 4px;border-bottom:1px solid var(--rule)}
+.kv td:first-child{display:flex;align-items:center;gap:10px}
+.kv tr.t td{font-weight:800;border-bottom:2px solid var(--ink)}
+.sw{width:12px;height:12px;border-radius:3px;flex:none}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.links a{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--card);border-radius:10px;padding:16px 18px}
+.links a b{display:block;font-size:17px}.links a span{color:var(--mute);font-size:14px}
+/* 圖 */
+.chart{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+#tip{position:fixed;pointer-events:none;z-index:50;background:#111317;color:#fff;border-radius:8px;padding:8px 11px;font-size:13.5px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;max-width:300px}
+#tip b{font-weight:800}
+#tip .r{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#tip .r i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:6px}
+/* 收入卡 */
+.revs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:26px}
+.revs article{background:var(--card);border-radius:10px;overflow:hidden;border-top:5px solid var(--c)}
+.revs .ph{border-radius:0;aspect-ratio:4/3}
+.revs article>div{padding:14px 16px 16px}
+.revs h3{display:flex;gap:10px;align-items:center;font-size:16.5px}
+.revs h3 .it{width:36px;height:36px;border-radius:8px}.revs h3 .it .ic{width:20px;height:20px}
+.revs b{display:block;font:800 32px/1 Figtree,sans-serif;margin:12px 0 2px}
+.revs b small{font-size:16px}
+.revs p{margin:4px 0 0;color:var(--mute);font-size:13.5px;line-height:1.55}
+.drivers{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:28px}
+.drivers div{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule)}
+.drivers dt{font-size:14px;color:var(--mute)}.drivers dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+/* 成本 */
+.costs{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:start}
+.hb{display:grid;grid-template-columns:290px 1fr 110px;gap:10px 14px;align-items:center}
+.hb .lab{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.hb .lab .it{width:34px;height:34px;border-radius:8px}.hb .lab .it .ic{width:19px;height:19px}
+.hb .bar{height:22px;background:#eef1f4;border-radius:4px;overflow:hidden}
+.hb .bar i{display:block;height:100%;background:var(--forest);border-radius:0 4px 4px 0}
+.hb .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.hb .val small{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
+.margin{background:var(--card);border-radius:10px;padding:20px 22px}
+.margin .big{font:800 46px/1 Figtree,sans-serif;margin:8px 0 6px}
+/* 表 */
+.tbl{max-height:620px;overflow:auto;border:1px solid var(--rule);border-radius:8px;margin-top:20px}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left}
+table.t th{position:sticky;top:0;background:#fff;color:var(--mute);font-weight:700;font-size:13px;border-bottom:2px solid var(--ink);z-index:1}
+table.t td.n,table.t th.n{text-align:right}
+table.t tr.pb td{background:#eef6f1}
+table.t tr.neg td.cum{color:#8f241b}
+table.t tr:hover td{background:#f3f6fb}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px}
+summary:hover{border-color:var(--forest)}
+/* 敏感度 */
+.sens{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.sc article{background:var(--card);border-radius:10px;padding:18px 20px;border-top:5px solid var(--c)}
+.sc h3{display:flex;gap:10px;align-items:center}
+.sc p{color:var(--mute);font-size:14px;margin:8px 0 12px;min-height:44px}
+.sc dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}
+.sc dt{color:var(--mute);font-size:14px}.sc dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+.sc .ok{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:700;font-size:14px;color:#1d5b39;background:#e4f2ea;padding:8px 10px;border-radius:6px}
+/* 公共效益 */
+.gov{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:start}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gcards div{background:var(--card);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.gcards .it{grid-row:span 3;width:38px;height:38px;border-radius:9px}.gcards .it .ic{width:21px;height:21px}
+.gcards b{font:800 26px/1.1 Figtree,sans-serif;font-variant-numeric:tabular-nums}.gcards b small{font:700 14px "Noto Sans TC",sans-serif;margin-left:3px}
+.gcards span{font-weight:700;font-size:14.5px}.gcards em{font-style:normal;color:var(--mute);font-size:13px}
+.gcards .tot{grid-column:span 2;background:var(--forest);color:#fff}.gcards .tot em{color:#cfe0da}.gcards .tot .it{--tint:#25483f;--ic:#fff}
+.gimg{display:grid;grid-template-rows:auto auto;gap:14px}
+.gimg .ph{aspect-ratio:16/9}
+.icl{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 36px}
+.icl li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.icl li .it{width:36px;height:36px;border-radius:8px}.icl li .it .ic{width:20px;height:20px}
+.note{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px}
+
+.ic{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.it{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--tint,#e7efee);color:var(--ic,var(--forest));flex:none}
+.it .ic{width:24px;height:24px}
+.sh{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+.sh h2{margin:0}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.ph{position:relative;overflow:hidden;border-radius:10px;background:#dfe5e3;display:block}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
+.hero .ph{aspect-ratio:16/10.5}
+.lift{transition:transform .25s ease,box-shadow .25s ease}
+.lift:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(17,19,23,.10)}
+[data-enter]>*{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+[data-enter]>*:nth-child(2){animation-delay:.12s}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-enter]>*{animation:none}.ph img,.lift{transition:none}a.ph:hover img,.lift:hover .ph img{transform:none}.lift:hover{transform:none}}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="https://skytaxi.com.tw/" title="回公司主頁">SKYTAXI　雲天新能源科技</a>
+  <span style="color:var(--mute)">虎頭埤纜車 BOT 案｜審查資料區｜財務與融資</span>
+  <a class="back" href="https://review.skytaxi.com.tw/#fin-sec">← 返回審查資料區</a>
+</div>
+
+<header class="band"><div class="wrap">
+  <div class="hero" data-enter><div>
+    <h1>財務模型與分析</h1>
+    <p class="sub">依投資計畫書第五章財務計畫 V7.14 與財務模型全公式版，彙整全案資金結構、營收與成本模型、營運期 45 年財務預估、敏感度與情境分析，以及對政府與地方的財務效益。金額單位新臺幣億元，營運期為名目金額（物價年增 2%）。</p>
+    <nav class="jump" aria-label="本頁段落">
+      <a href="#s1"><i data-ic="coins"></i>資金結構</a><a href="#s2"><i data-ic="ticket"></i>營收模型</a><a href="#s3"><i data-ic="receipt"></i>營運成本</a>
+      <a href="#s4"><i data-ic="chart"></i>45 年預估</a><a href="#s5"><i data-ic="scale"></i>敏感度與情境</a><a href="#s6"><i data-ic="landmark"></i>公共效益</a>
+    </nav>
+  </div><span class="ph"><img src="img/hero.webp" alt="T3 湖濱山城站鳥瞰，U4-431-01 五車編組沿弦線進出錨碇核心" width="1600" height="900" fetchpriority="high"></span></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band sec" id="s1"><div class="wrap">
+  <div class="sh"><i data-ic="coins" data-tile></i><h2>一、資金結構</h2></div>
+  <p class="lead">總資金需求 91.58 億元，由建設及資本化成本 89.53 億元與營運初期準備金 2.05 億元組成；資金來源為優先債務七成、股東資金三成，股東資金於興建期先於優先債務投入。</p>
+  <div class="flow">
+    <div><h3>資金用途</h3><div class="stackbar" id="useBar"></div><table class="kv" id="useTbl"></table></div>
+    <div><h3>資金來源</h3><div class="stackbar" id="srcBar"></div><table class="kv" id="srcTbl"></table></div>
+  </div>
+  <div class="links">
+    <a class="lift" href="https://review.skytaxi.com.tw/cost/"><span class="it"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" data-i="receipt"></svg></span><div><b>工程造價總覽 →</b><span>五個工程包、逐構造層直接工程費與間接費，69.75 億元完整組成</span></div></a>
+    <a class="lift" href="https://review.skytaxi.com.tw/repay/"><span class="it"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" data-i="bank"></svg></span><div><b>還款計畫 →</b><span>優先債務 62.67 億元逐年還本付息、DSCR 與利率年期敏感度</span></div></a>
+  </div>
+</div></section>
+
+<section class="band sec" id="s2"><div class="wrap">
+  <div class="sh"><i data-ic="ticket" data-tile></i><h2>二、營收模型</h2></div>
+  <p class="lead">營運期 45 年（民國 122～166 年）營業收入合計 <b id="revTot"></b> 億元，首年 <b id="rev1"></b> 億元。纜車票箱是全案的客流入口，帶動兩座湖濱旅館的住宿、餐飲宴會與康養消費；五類收入互相支撐，不倚賴單一來源。</p>
+  <svg class="chart" id="revChart" height="360" role="img" aria-label="營運期逐年營業收入，依五類收入堆疊"></svg>
+  <div class="legend" id="revLeg"></div>
+  <div class="revs" id="revs"></div>
+  <dl class="drivers" id="drivers"></dl>
+</div></section>
+
+<section class="band sec" id="s3"><div class="wrap">
+  <div class="sh"><i data-ic="receipt" data-tile></i><h2>三、營運成本</h2></div>
+  <p class="lead">營運期現金營運成本合計 <b id="opxTot"></b> 億元（不含折舊、利息與所得稅）。旅館部門成本與未分配費用依營收比率連動，纜車人事、電費與維修依系統規模與旅次計列；權利金與土地租金另列。</p>
+  <div class="costs">
+    <div class="hb" id="hb"></div>
+    <div class="margin">
+      <div class="sh" style="margin:0"><i data-ic="trend" data-tile></i><h3>EBITDA 與利潤率</h3></div>
+      <div class="big" id="ebM"></div>
+      <p class="note" style="margin:0 0 14px">營運期 EBITDA 合計 <b id="ebTot"></b> 億元÷營業收入合計</p>
+      <table class="kv" id="pl"></table>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="s4"><div class="wrap">
+  <div class="sh"><i data-ic="chart" data-tile></i><h2>四、營運期 45 年財務預估</h2></div>
+  <p class="lead">營業收入、EBITDA 與稅後淨利逐年成長；開業初期因建設成本攤提與利息負擔較重而帳面虧損，民國 <b id="niY"></b> 年起轉為獲利，EBITDA 自開業首年即為正值。下圖為專案累計現金流量（興建期投資為負，營運期淨現金流入），於民國 <b id="pbY"></b> 年轉正。</p>
+  <svg class="chart" id="plChart" height="340" role="img" aria-label="營運期逐年營業收入、EBITDA 與稅後淨利"></svg>
+  <div class="legend"><span><i style="background:#c9d6e8"></i>營業收入</span><span><i style="background:var(--c1);height:3px"></i>EBITDA</span><span><i style="background:var(--forest);height:3px"></i>稅後淨利</span></div>
+  <svg class="chart" id="cumChart" height="260" role="img" aria-label="專案累計現金流量" style="margin-top:26px"></svg>
+  <div class="legend"><span><i style="background:var(--forest);height:3px"></i>專案累計現金流量</span><span><i style="background:#1d5b39"></i>回收年度</span></div>
+  <details><summary><i data-ic="table"></i>逐年財務預估表</summary><div class="tbl"><table class="t" id="yt"></table></div></details>
+</div></section>
+
+<section class="band sec" id="s5"><div class="wrap">
+  <div class="sh"><i data-ic="scale" data-tile></i><h2>五、敏感度與情境分析</h2></div>
+  <p class="lead">以同一財務模型現金流量結構，分別變動營業收入、營運成本、建設成本、利率與運量，觀察計畫 IRR、NPV 與最低 DSCR。營業收入變動時，旅館部門成本、未分配費用、品牌管理費與權利金等變動成本隨之連動。</p>
+  <div class="sens">
+    <div><h3>計畫 IRR 龍捲風圖（基準 5.60%）</h3><svg class="chart" id="torn" height="330" role="img" aria-label="計畫 IRR 敏感度龍捲風圖"></svg>
+      <div class="legend"><span><i style="background:var(--dn)"></i>不利變動</span><span><i style="background:var(--up)"></i>有利變動</span></div></div>
+    <div><table class="t" id="st"></table><p class="note">利率變動不影響計畫 IRR，影響償債能力。DSCR 為 CFADS÷年度本息之營運期最低值。</p></div>
+  </div>
+  <div class="sc" id="sc"></div>
+</div></section>
+
+<section class="band sec" id="s6"><div class="wrap">
+  <div class="sh"><i data-ic="landmark" data-tile></i><h2>六、政府與公共財務效益</h2></div>
+  <p class="lead">營運期 45 年，本案向主辦機關繳交權利金與土地租金，並依法繳納營業稅、營利事業所得稅與房屋稅；興建與營運全由民間機構出資，期滿將全部營運資產移轉主辦機關。</p>
+  <div class="gov">
+    <div class="gcards" id="gc"></div>
+    <div class="gimg">
+      <span class="ph lift"><img src="img/T1V01.webp" alt="T1 新化之門站入口廣場與虎埤水鏡" loading="lazy" width="900" height="506"></span>
+      <ul class="icl" id="pub" style="grid-template-columns:1fr"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <div class="sh"><i data-ic="calc" data-tile></i><h2>七、模型架構與依據</h2></div>
+  <ul class="icl" id="method"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>資料依據：投資計畫書主冊合冊 V2.3 第五章財務計畫 V7.14（總資金需求 91.58 億元、建設及資本化成本 89.53 億元、優先債務 62.67 億元、股東資金 28.90 億元、計畫 IRR 5.60%、股東 IRR 7.00%、NPV 20.37 億元、最低 DSCR 1.48、模型自償率 1.46、法定自償能力 1.07）；第五章財務模型全公式版之年度模型、損益表與現金流量表。</p>
+  <p>雲天新能源科技股份有限公司（SKYTAXI）｜2026-12-03</p>
+</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const I={"report": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 17.5v-3M12 17.5v-6M15 17.5v-2\"/>", "layers": "<path d=\"M12 3l9 4.8-9 4.8-9-4.8z\"/><path d=\"M3 12.2l9 4.8 9-4.8\"/><path d=\"M3 16.4l9 4.6 9-4.6\"/>", "cabin": "<rect x=\"5\" y=\"4.5\" width=\"14\" height=\"9.5\" rx=\"3\"/><path d=\"M5 9h14M10 14v4.5M14 14v4.5M2.5 18.5h19M8 11.5h.01M16 11.5h.01\"/>", "home": "<path d=\"M3 10.5L12 3l9 7.5\"/><path d=\"M5.5 9v12h13V9M10 21v-6h4v6\"/>", "chart": "<path d=\"M3 21h18M6 21V11M11 21V5M16 21v-7M20.5 21v-4\"/>", "pkg": "<path d=\"M21 7.8l-9-4.8-9 4.8 9 4.8z\"/><path d=\"M3 7.8v8.4l9 4.8 9-4.8V7.8M12 12.6V21\"/>", "seal": "<circle cx=\"12\" cy=\"9.5\" r=\"6\"/><path d=\"M9.3 9.5l1.9 1.9 3.6-3.6M8.6 14.5L7 21l5-2 5 2-1.6-6.5\"/>", "alert": "<path d=\"M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9.5v4M12 17h.01\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.5M12 7.5h.01\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4M7.5 14h5M10.5 17.5h6\"/>", "flag": "<path d=\"M5 21V3.5M5 4h12l-2.5 4.5L17 13H5\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/>", "kpi": "<path d=\"M4 20a8 8 0 1 1 16 0\"/><path d=\"M12 20l4-6.5M8 13.5h.01M12 11h.01\"/>", "table": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M3 15h18M9.5 10v10\"/>", "map": "<path d=\"M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z\"/><path d=\"M9 4v13.5M15 6.5V20\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l2.7 2.7L16 10\"/>", "list": "<path d=\"M8 6.5h12.5M8 12h12.5M8 17.5h12.5M3.5 6.5h.01M3.5 12h.01M3.5 17.5h.01\"/>", "book": "<path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14\"/><path d=\"M8.5 7.5h7M8.5 11h5\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 14.2a6.5 6.5 0 0 1 4 6.3\"/>", "gantt": "<path d=\"M3 3v18h18\"/><rect x=\"6.5\" y=\"6\" width=\"7\" height=\"3\" rx=\"1\"/><rect x=\"10\" y=\"11\" width=\"8\" height=\"3\" rx=\"1\"/><rect x=\"13.5\" y=\"16\" width=\"6\" height=\"3\" rx=\"1\"/>", "tree": "<rect x=\"9\" y=\"2.5\" width=\"6\" height=\"4.5\" rx=\"1\"/><rect x=\"2.5\" y=\"17\" width=\"5\" height=\"4.5\" rx=\"1\"/><rect x=\"9.5\" y=\"17\" width=\"5\" height=\"4.5\" rx=\"1\"/><rect x=\"16.5\" y=\"17\" width=\"5\" height=\"4.5\" rx=\"1\"/><path d=\"M12 7v10M5 17v-3.5h14V17\"/>", "database": "<ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18\"/>", "download": "<path d=\"M12 3.5v11M7.5 10.5l4.5 4.5 4.5-4.5M4.5 20.5h15\"/>", "bank": "<path d=\"M3 9.5L12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20.5h18\"/>", "coins": "<ellipse cx=\"9\" cy=\"7\" rx=\"5.5\" ry=\"2.5\"/><path d=\"M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7\"/><path d=\"M9.5 16.3c.9 1.1 2.9 1.7 5 1.7 3 0 5.5-1.1 5.5-2.5v-4c0-1.2-1.8-2.2-4.3-2.4\"/>", "percent": "<path d=\"M19 5L5 19\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>", "shield": "<path d=\"M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/>", "route": "<circle cx=\"5\" cy=\"18\" r=\"2.5\"/><circle cx=\"19\" cy=\"6\" r=\"2.5\"/><path d=\"M7.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7.5\"/>", "calc": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5\"/>", "building": "<path d=\"M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19M8 7h1M11 7h1M8 11h1M11 11h1M8 15h1M11 15h1\"/>", "shop": "<path d=\"M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s2-1.3 2-3M10 20v-5h4v5\"/>", "ticket": "<path d=\"M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z\"/><path d=\"M14 7v2M14 11v2M14 15v2\"/>", "x": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/>", "plaza": "<path d=\"M3 20h18M5 20v-3h14v3\"/><path d=\"M6 14c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0\" /><path d=\"M12 11V4M9.5 6.5L12 4l2.5 2.5\"/>", "pool": "<path d=\"M3 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M3 21c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0\"/><path d=\"M8 15V5a2 2 0 0 1 4 0M14 15V5a2 2 0 0 1 4 0M8 9h6M8 12.5h6\"/>", "grading": "<path d=\"M2 19h20M2 19l6-6 4 3 4-6 6 9\"/><path d=\"M5 9l2.5-4 2.5 4z\"/>", "landscape": "<path d=\"M3 21h18\"/><path d=\"M12 21v-7\"/><path d=\"M12 14c-3 0-5-2-5-5a5 5 0 0 1 10 0c0 3-2 5-5 5z\"/><path d=\"M5 21v-3M19 21v-4\"/>", "foundation": "<path d=\"M3 9h18v3H3zM2 6h20\"/><path d=\"M6 12v9M12 12v9M18 12v9\"/><path d=\"M5 21h2M11 21h2M17 21h2\"/>", "vcolumn": "<path d=\"M3 4h18\"/><path d=\"M5 4l4 16M13 4l-4 16M11 4l4 16M19 4l-4 16\"/><path d=\"M7 21h4M13 21h4\"/>", "retaining": "<path d=\"M4 21V5l5-2v18M9 9h12M9 13h12M9 17h12\"/><path d=\"M2 21h20\"/>", "parking": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5\"/>", "basement": "<path d=\"M2 8h20\"/><path d=\"M5 8v12h14V8M5 12h14M5 16h14\"/><path d=\"M8 4.5l4-2.5 4 2.5\"/>", "platform": "<path d=\"M2 7h20M2 10h20\"/><rect x=\"7\" y=\"11.5\" width=\"10\" height=\"5\" rx=\"1.5\"/><path d=\"M2 19h20M4 19v2M20 19v2\"/>", "gridshell": "<path d=\"M3 20a9 9 0 0 1 18 0\"/><path d=\"M7 20a5 5 0 0 1 10 0\"/><path d=\"M5.6 13.6l12.8 6.4M18.4 13.6L5.6 20M12 11v9\"/>", "roof": "<path d=\"M2 12l4-5 4 5 4-5 4 5 4-5\"/><path d=\"M4 12v8h16v-8\"/>", "greenroof": "<path d=\"M3 13h18v8H3z\"/><path d=\"M7 13c0-3 2-5 5-5M12 8c0 2 1.5 3.5 3.5 3.5M12 13V8M17 13c0-2 1-3 2.5-3.5\"/>", "skywalk": "<path d=\"M2 12h20M2 16h20\"/><path d=\"M4 12v9M20 12v9M6 12V8M10 12V8M14 12V8M18 12V8M4 8h16\"/>", "stairs": "<path d=\"M3 21h4v-4h4v-4h4V9h4V5h2\"/><path d=\"M3 21h18\"/><path d=\"M9 13V9h3\"/>", "bed": "<path d=\"M3 18V7M3 13h18v5M21 18v-3\"/><path d=\"M3 11h6a2 2 0 0 1 2 2\"/><circle cx=\"6.5\" cy=\"9\" r=\"1.5\"/>", "portal": "<path d=\"M4 21V5h16v16\"/><path d=\"M4 5l16 16M20 5L4 21\"/><path d=\"M2 21h20\"/>", "box": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"7\" rx=\"1\"/><path d=\"M5 12v9M19 12v9M12 12v9M2 21h20\"/>", "lodge": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 9.5V20h14V9.5\"/><path d=\"M10 20v-5h4v5\"/><path d=\"M2 20h20\"/>", "road": "<path d=\"M8 3L4 21M16 3l4 18\"/><path d=\"M12 4v2M12 9v2M12 14v2M12 19v2\"/>", "receipt": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>", "compass": "<circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"M11 7l-6 14M13 7l6 14M7.5 15h9\"/>", "movers": "<rect x=\"3\" y=\"7\" width=\"11\" height=\"10\" rx=\"1\"/><path d=\"M14 10h4l3 3v4h-7M3 11h11\"/><circle cx=\"7\" cy=\"18.5\" r=\"1.5\"/><circle cx=\"17\" cy=\"18.5\" r=\"1.5\"/>", "umbrella": "<path d=\"M3 12a9 9 0 0 1 18 0z\"/><path d=\"M12 12v6a2 2 0 0 1-4 0\"/><path d=\"M12 3v0\"/>", "cable": "<path d=\"M2 5l20 4M2 8l20 4\"/><path d=\"M9 8.4v3\"/><rect x=\"5\" y=\"11.5\" width=\"9\" height=\"7\" rx=\"2\"/><path d=\"M5 15h9\"/>", "plusminus": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 9h4M10 7v4M12 15h4\"/>", "anchor": "<circle cx=\"12\" cy=\"5\" r=\"2\"/><path d=\"M12 7v14M8 11h8M4.5 14a7.5 7.5 0 0 0 15 0\"/>", "piles": "<path d=\"M3 6h18v4H3z\"/><path d=\"M6 10v11M10 10v11M14 10v11M18 10v11\"/>", "art": "<path d=\"M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.4-1.1-1.7-1.1-2.9 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10\" cy=\"7\" r=\"1\"/><circle cx=\"15\" cy=\"7.5\" r=\"1\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "clipboard": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 2.5h6v3H9zM8.5 11h7M8.5 15h5\"/>", "scale": "<path d=\"M12 3v18M7 21h10M5 7h14\"/><path d=\"M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z\"/>", "landmark": "<path d=\"M3 21h18M4 18h16M12 3l9 5H3z\"/><path d=\"M6 10v8M10 10v8M14 10v8M18 10v8\"/>", "cutlery": "<path d=\"M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6\"/><path d=\"M17 21V3c-2 1.5-3 4-3 7v3h3\"/>", "vr": "<rect x=\"2.5\" y=\"7\" width=\"19\" height=\"10\" rx=\"3\"/><circle cx=\"8\" cy=\"12\" r=\"2\"/><circle cx=\"16\" cy=\"12\" r=\"2\"/><path d=\"M10 12h4\"/>", "megaphone": "<path d=\"M3 10v4l11 5V5z\"/><path d=\"M14 8.5c2.5 0 4.5 1.6 4.5 3.5s-2 3.5-4.5 3.5M6 14.5l1.5 5h3l-1.2-4\"/>", "handcoins": "<circle cx=\"15\" cy=\"7\" r=\"3.5\"/><path d=\"M2 14h3l4.5 0a2 2 0 0 1 0 4H8\"/><path d=\"M5 20h9l6.5-4.5a1.7 1.7 0 0 0-2-2.7L14 16\"/>", "briefcase": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18\"/>", "key": "<circle cx=\"7.5\" cy=\"15.5\" r=\"4\"/><path d=\"M10.5 12.5L20 3M16 7l3 3M14 9l2 2\"/>"};
+const IC=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]||''}</svg>`;
+const ICT=(n,st='')=>`<span class="it" style="${st}">${IC(n)}</span>`;
+document.querySelectorAll('[data-ic]').forEach(el=>{el.outerHTML=el.hasAttribute('data-tile')?ICT(el.dataset.ic,el.getAttribute('style')||''):IC(el.dataset.ic)});
+
+document.querySelectorAll('svg[data-i]').forEach(s=>{s.innerHTML=I[s.dataset.i]||''});
+const R={"K":1.0133204887788518,"years":[117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166],"i0":5,"rev":[0.0,0.0,0.0,0.0,0.0,1413339481.74771,1541824561.4778,1648606818.86124,1730645880.54911,1771379594.59523,1813112830.97462,1855871162.54511,1899680842.21054,1944568821.61299,1990562770.35275,2040417805.97405,2088764207.59845,2138305186.22959,2189071508.40662,2241094763.62446,2294407387.06315,2349042682.96124,2405034848.65163,2462418999.27916,2521231193.21961,2581508458.22031,2643288818.28333,2706611321.31276,2771516067.54802,2837689970.04597,2894443769.44689,2952332644.83583,3011379297.73254,3071606883.68719,3133039021.36094,3195699801.78816,3259613797.82392,3324806073.7804,3391302195.25601,3459128239.16113,3528310803.94435,3598877020.02324,3670854560.4237,3744271651.63218,3819157084.66482,3895540226.35812,3973451030.88528,4052920051.50298,4133978452.53304,4216658021.5837],"opex":[0.0,0.0,0.0,0.0,0.0,930833527.124839,1006057332.8724,1067122046.9025,1114264650.36214,1137760235.91703,1161761906.51267,1186280867.58319,1211328581.19957,1236916772.18015,1263057434.35266,1289831004.72754,1317115062.40786,1344989279.06554,1373466790.90434,1402561036.87421,1432285765.92941,1462655044.46808,1493683263.9579,1525385148.75261,1557775764.10456,1590870524.37821,1624685201.46994,1659235933.43951,1694539233.35872,1730542353.51642,1765153200.58675,1800456264.59848,1836465389.89045,1873194697.68826,1910658591.64203,1948871763.47487,1987849198.74436,2027606182.71925,2068158306.37364,2109521472.50111,2151711901.95113,2194746139.99015,2238641062.78996,2283413884.04576,2329082161.72667,2375663804.9612,2423177081.06043,2471640622.68164,2521073435.13527,2571494903.83797],"ebitda":[0.0,0.0,0.0,0.0,0.0,470890602.622869,523919569.565398,569400159.737936,585595237.513519,601975834.204756,618829944.831716,636171454.614824,654014660.010705,672374280.974207,691265473.587663,713321484.882627,733375451.816857,754010254.505656,775242948.513929,797091095.006384,819572775.832509,842706609.063543,866511764.995053,891007982.629087,916109430.684217,941747962.619917,968132842.348794,995286063.386084,1023230272.81621,1051711252.30607,1072345477.35219,1093392386.89923,1114860234.63722,1136757439.32996,1159092588.11656,1181874439.87889,1205111928.67647,1228814167.25,1252990450.595,1277650259.6069,1302803264.79904,1328459330.09502,1354628516.69692,1381321087.03086,1408547508.77147,1436318458.9469,1464644828.12584,1493537724.68836,1523008479.18212,1553068648.76577],"cfads":[0.0,0.0,0.0,0.0,0.0,456757207.805392,505931622.356018,550778446.401655,566647997.47427,583447363.977881,599864151.794383,616757576.357963,634141657.995291,652030833.170028,670439966.90934,691920206.11046,711520881.708384,731636383.070737,752336906.986322,746836520.644599,759573131.834195,778634878.788482,798013566.939738,818016851.124296,804148976.708118,809085130.092961,845282047.779519,864280722.636921,884002874.663618,903706459.918295,917263822.345653,932117281.280882,945748353.290335,959541369.745094,973491846.039978,991440626.891814,1014013040.59867,1032720909.148,1051800998.04762,1071262897.95179,1091043650.664,1111390758.8437,1131978834.48211,1153746185.86964,1176005184.53611,1199391085.61649,1197653960.97826,1224826859.31535,1256156705.46875,1501298319.24744],"ds":[0.0,0.0,0.0,0.0,0.0,309161573.1810694,334983562.1568488,356818648.0540445,298168648.06959283,270529706.3134122,285264102.3814894,296206384.3501311,307472102.53871274,320124078.915438,332065858.9191755,273806365.28713936,286537887.68398863,298912894.9133418,312369203.9800218,346232507.681153,346997328.5906543,359263305.87118816,371728676.4126038,384605784.4199008,322156576.4959671,394734420.1509089,418748087.4280575,431539576.1454094,444114003.42950416,456654427.42693126,471484036.1282032,480686529.1240947,488087015.0980383,496512815.2451884,556904410.4164983,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ni":[0.0,0.0,0.0,0.0,0.0,-419968940.925159,-176551046.611819,-128763676.34075,-110482493.45276,-96137058.0471256,-79393041.2536061,-64690094.9002297,-45198378.3638212,76731676.6892843,99524401.2789134,215154395.317556,184126458.258688,214399985.338205,246400549.342737,253445314.585831,264521662.831999,290183048.534901,318338712.536601,346874562.329295,342287592.660375,422568810.578955,380729196.740722,410691109.90179,440856570.209645,473217658.549409,500008565.296191,522376006.648848,551268621.246482,581181796.115603,612166836.437985,628894397.442602,628897880.715385,646165407.380251,663786032.661228,681758233.541575,700371419.199721,718673906.918019,738006343.210242,754655371.282883,771412178.912248,785777232.931852,902792562.99272,906369137.7825,895563284.669757,369133273.412609],"fcf":[-51708875.9819659,-338693824.3139208,-1852150615.2565432,-2903441472.9531317,-3449239629.055695,447001722.621896,484336483.973162,497069011.315221,497722198.25092,512677612.227202,511144892.131861,541825149.837681,540635066.392244,527366109.262394,549857697.90098,8974617.255989313,575019145.447368,590104099.950756,605635312.449563,64293915.10806763,620708592.571601,656871764.397337,674133586.968971,692102589.664944,710518916.88989,-1101722535.0394902,749194436.208746,759090107.287248,789921680.619324,810857350.649841,703427758.418411,842128054.464755,857533966.378751,873241905.119483,139162009.73082697,105026616.442662,927451148.897936,944436410.229855,961759232.612696,979428511.443195,969009101.509042,1015941541.99815,1021171449.98429,1054555011.27968,1074897710.26826,1064925775.09239,1092526444.91453,1117656114.26668,1146901048.13865,1036932680.10206],"cum":[-51708875.9819659,-390402700.2958867,-2242553315.5524297,-5145994788.505562,-8595234417.561256,-8148232694.939361,-7663896210.966199,-7166827199.650978,-6669105001.400058,-6156427389.172855,-5645282497.040995,-5103457347.203314,-4562822280.8110695,-4035456171.5486755,-3485598473.6476955,-3476623856.3917065,-2901604710.9443383,-2311500610.9935822,-1705865298.5440192,-1641571383.4359517,-1020862790.8643507,-363991026.4670137,310142560.5019573,1002245150.1669014,1712764067.0567913,611041532.0173011,1360235968.226047,2119326075.5132952,2909247756.132619,3720105106.7824597,4423532865.2008705,5265660919.665626,6123194886.044376,6996436791.163859,7135598800.894687,7240625417.337349,8168076566.235285,9112512976.46514,10074272209.077835,11053700720.52103,12022709822.030073,13038651364.028223,14059822814.012512,15114377825.292192,16189275535.560452,17254201310.65284,18346727755.56737,19464383869.834053,20611284917.972702,21648217598.07476],"roy":[0.0,0.0,0.0,0.0,0.0,7260000.0,7405200.0,7553304.0,26164058.2882367,26929151.4005285,27712319.0958513,28514006.6020333,29334670.5802918,30174779.4302713,31034813.6034892,31956166.5787727,32858360.592922,33782013.221968,34727656.7631939,35695837.2742033,36687114.9421805,37702064.4633765,38741275.4331114,39805352.7465911,41001072.976944,42418147.259209,43869514.0223656,45356038.836088,46878610.0089899,48431053.8321095,49799674.9087517,51195668.4069268,52619581.7750653,54071973.4105666,55553412.8787779,57064481.1363535,58605770.7590806,60177886.1742622,61781443.8977474,63417072.7757024,65085414.2312164,66787122.5158408,68522864.9661576,70293322.2654807,72099188.7107903,73941172.4850061,75819995.9347063,77736395.8534004,79691123.7704684,81684946.2458778],"land":[0.0,0.0,0.0,0.0,0.0,4355352.0,4442459.04,4531308.2208,4621934.385216,4714373.07292032,4808660.53437873,4904833.7450663,5002930.41996763,5102989.02836698,5205048.80893432,5309149.78511301,5415332.78081527,5523639.43643157,5634112.2251602,5746794.46966341,5861730.35905668,5978964.96623781,6098544.26556257,6220515.15087382,6344925.45389129,6471823.96296912,6601260.4422285,6733285.65107307,6867951.36409453,7005310.39137643,7145416.59920395,7288324.93118803,7434091.42981179,7582773.25840803,7734428.72357619,7889117.29804772,8046899.64400867,8207837.63688884,8371994.38962662,8539434.27741915,8710222.96296754,8884427.42222689,9062115.97067143,9243358.29008485,9428225.45588655,9616789.96500428,9809125.76430437,10005308.2795905,10205414.4451823,10409522.7340859],"tax":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,26803161.621184,35989317.6589089,39488597.5274866,43328006.254991,47219258.4994493,85571898.1650938,105642202.644739,95182299.1851804,102672777.475448,110214142.552411,118304414.637352,125002141.324048,130594001.662212,137817155.31162,145295449.028901,153041709.109496,157223599.360651,157224470.178846,161541351.845063,165946508.165307,170439558.385394,175092854.79993,179668476.729505,184501585.802561,188663842.820721,192853044.728062,196444308.232963,225698140.74818,226592284.445625,223890821.167439,92283318.3531522],"htax":[0.0,0.0,0.0,0.0,0.0,18857940.4425995,19235099.2514515,19619801.2364806,20012197.2612102,20412441.2064344,20820690.0305631,21237103.8311743,21661845.9077978,22095082.8259538,22536984.4824728,22987724.1721223,23447478.6555647,23916428.228676,24394756.7932496,24882651.9291146,25380304.9676968,25887911.0670508,26405669.2883918,26933782.6741596,27472458.3276428,28021907.4941957,28582345.6440796,29153992.5569612,29737072.4081004,30331813.8562624,30938450.1333877,31557219.1360554,32188363.5187765,32832130.7891521,33488773.4049351,34158548.8730338,34841719.8504945,35538554.2475044,36249325.3324545,36974311.8391036,37713798.0758856,38468074.0374034,39237435.5181514,40022184.2285145,40822627.9130847,41639080.4713464,42471862.0807734,43321299.3223888,44187725.3088366,45071479.8150133],"trips":[0.0,0.0,0.0,0.0,0.0,750000.0,757500.0,765075.0,772725.75,780453.0075,788257.537575,796140.11295075,804101.514080258,812142.52922106,820263.954513271,828466.594058403,836751.259998987,845118.772598977,853569.960324967,862105.659928217,870726.716527499,879433.983692774,888228.323529702,897110.606764999,906081.712832649,915142.529960975,924293.955260585,933536.894813191,942872.263761323,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0,952000.0],"revg":{"纜車票務與停車":[0.0,0.0,0.0,0.0,0.0,407291118.1579306,429819059.4228922,452378347.31872624,471960991.780208,486214213.7319705,500897882.9866761,516024999.0528735,531608954.0242703,547663544.4358037,564202983.4777644,581241913.5787929,598795419.3688725,616879041.033812,635508788.0730342,654701153.4728395,674473128.3077195,694842216.782612,715826451.7294475,737444410.571677,759715231.7709411,782658631.7704239,806294922.4498903,830645029.1078771,855730508.9869356,881294938.2261376,898920836.9906607,916899253.7304734,935237238.8050826,953941983.5811849,973020823.2528085,992481239.7178648,1012330864.5122218,1032577481.8024665,1053229031.4385153,1074293612.0672858,1095779484.3086314,1117695073.9948008,1140048975.4746978,1162849954.984194,1186106954.0838797,1209829093.165555,1234025675.0288665,1258706188.5294433,1283880312.3000338,1309557918.5460384],"住宿":[0.0,0.0,0.0,0.0,0.0,518814921.2100566,572771673.0159028,615978579.6542758,647730052.8323319,660684653.8889779,673898346.9667575,687376313.9060926,701123840.1842151,715146316.9878993,729449243.3276571,744038228.1942103,758918992.7580945,774097372.6132561,789579320.0655215,805370906.4668323,821478324.5961686,837907891.0880914,854666048.9098532,871759369.8880517,889194557.2858125,906978448.4315279,925118017.4001591,943620377.7481626,962492785.3031251,981742641.0091876,1001377493.8293713,1021405043.7059599,1041833144.580078,1062669807.4716803,1083923203.621113,1105601667.6935358,1127713701.0474064,1150267975.0683553,1173273334.5697224,1196738801.261116,1220673577.286339,1245087048.8320658,1269988789.808707,1295388565.60488,1321296336.916978,1347722263.6553187,1374676708.9284241,1402170243.1069934,1430213647.9691336,1458817920.9285152],"餐飲、婚宴與會議":[0.0,0.0,0.0,0.0,0.0,361942141.3689956,394497743.93502027,421044810.1904801,441186729.9104584,450779094.38465565,460586518.7705915,470614005.28769314,480866677.3706154,491349782.7329073,502068696.5112546,513028924.49250346,524236106.42571867,535696019.4215875,547414581.4415677,559397854.8792199,571652050.2362534,584183529.8958615,596998811.9960388,610104574.4055892,623507658.8056523,637215074.8796575,651234004.6146617,665571806.7171326,680236021.1463615,695189885.84033,709093683.557138,723275557.2282792,737741068.3728455,752495889.740302,767545807.5351084,782896723.6858102,798554658.1595274,814525751.3227174,830816266.3491709,847432591.6761546,864381243.5096787,881668868.3798715,899302245.7474685,917288290.6624188,935634056.475666,954346737.6051798,973433672.3572845,992902345.8044282,1012760392.7205169,1033015600.5749278],"康養、SPA 與 XR":[0.0,0.0,0.0,0.0,0.0,94791455.7705313,112487502.19188459,125365638.54771131,134948399.5223679,138100310.1183081,141328937.79285312,144636229.9893487,148024185.5756816,151494856.2495348,155050347.9831278,158692822.50857228,162424498.8450124,166247654.8687467,170164628.92756993,174177821.5006054,178289696.9049351,182502785.0503756,186819683.2437867,191243058.0443366,195775647.17119503,200420261.4651628,205179786.9057963,210057186.68562472,215055503.3431096,220151644.85540688,224554677.75251502,229045771.3075654,233626686.73371673,238299220.46839112,243065204.87775892,247926508.9753141,252885039.15482032,257942739.9379167,263101594.73667502,268363626.6314082,273730899.1640361,279205517.1473171,284789627.49026394,290485420.0400688,296295128.4408707,302221031.0096882,308265451.6298812,314430760.66248,320719375.8757294,327133763.393243],"商店街與其他":[0.0,0.0,0.0,0.0,0.0,30499845.240193993,32248582.912096173,33839443.15004668,34819706.50374612,35601322.471321225,36401144.4577403,37219614.30910501,38057185.055755615,38914321.20684546,39791499.05294641,43415917.19997286,44389190.20075534,45385098.29218842,46404189.89893013,47447027.30496174,48514187.01807727,49606260.14429902,50723852.77249822,51867586.3695058,53038098.18600854,54236041.67353251,55462086.91282586,56716921.05396101,58001248.768485725,59310860.11490719,60497077.31720529,61707018.86354944,62941159.24082045,64199982.42563686,65483982.0741496,66793661.71563262,68129534.9499452,69492125.64894415,70881968.16192307,72299607.52516156,73745599.67566472,75220511.66917804,76724921.90256158,78259420.34061277,79824608.74742503,81421100.9223735,83049522.94082104,84710513.39963746,86404723.66763023,88132818.14098279]},"cog":{"纜車營運（人事、電費、維修）":[0.0,0.0,0.0,0.0,0.0,149254242.48887566,152288631.97679645,155384845.69435072,158544146.32033205,161767822.39086893,165057188.83048826,168413587.49411955,171838387.72026944,175332986.8955931,178898811.0311009,182537315.35024348,186249984.8891135,190038335.10902384,193903912.52170634,197848295.32741216,201873094.06615072,205979952.28237465,210170547.2033547,214446590.43155292,218809828.65127358,223262044.34988767,227805056.55392718,232440721.58037516,237170933.80344757,241994977.08061114,246834876.62222415,251771574.15466863,256807005.63776106,261943145.75051698,267182008.66552705,272525648.83883804,277976161.81561464,283535685.05192715,289206398.7529655,294990526.72802484,300890337.2625851,306908144.00783694,313046306.8879934,319307233.02575356,325693377.6862688,332207245.2399937,338851390.14479333,345628417.9476901,352540986.3066434,359591806.0327764],"旅館部門成本":[0.0,0.0,0.0,0.0,0.0,430569278.79925454,475216233.4801863,510735415.5638528,537350971.7927297,548862091.6785172,560626509.795609,572649988.9988047,584938428.446085,597497866.9602622,610334486.4770696,623454615.5819772,636864733.1381187,650571472.007768,664581622.8698581,678902138.136131,693540135.9685591,708502904.4007397,723797905.5660908,739432780.0356851,755415351.2686908,771753630.1784519,788455819.8173174,805530320.183424,822985733.1527416,840786641.7723833,857602374.6078327,874754422.0999875,892249510.541988,910094500.7528273,928296390.7678837,946862318.5832419,965799564.9549066,985115556.2540044,1004817867.379085,1024914224.7266667,1045412509.2211998,1066320759.4056238,1087647174.5937364,1109400118.0856106,1131588120.4473243,1154219882.8562698,1177304280.5133958,1200850366.1236627,1224867373.4461365,1249364720.9150603],"旅館未分配與品牌管理":[0.0,0.0,0.0,0.0,0.0,231027768.1534903,255787022.8014895,275412906.24190533,290002644.1828525,296078491.0738875,302284183.8817653,308622571.0599908,315096565.6274989,321709146.6893756,328463360.9949191,335362324.5340004,342409224.17270255,349607319.3292492,356959943.69125485,364470506.97535694,372142496.7303329,379979480.1847943,387985106.14064574,396163106.9134487,404517300.3209372,413051591.7209055,421769976.0997591,430676540.2130313,439775464.77922577,449055063.9035633,458036165.1816354,467196888.4852679,476540826.2549732,486071642.7800728,495793075.6356738,505708937.1483878,515823115.8913553,526139578.2091826,536662369.77336633,547395617.1688328,558343529.5122097,569510400.102455,580900608.104504,592518620.2665939,604368992.671926,616456372.5253639,628785499.975871,641361209.975389,654188434.174896,667272202.858394],"公司管理、行銷與保險":[0.0,0.0,0.0,0.0,0.0,101124297.24061926,103530345.36247253,105969078.1659142,108354690.80501597,110639389.56732005,112973333.97424595,115357616.19910072,117793353.49792272,120281688.80896133,122823791.36710131,125489025.08919594,128143641.55235916,130855724.39081892,133626555.02827215,136457444.50619325,139349734.19666892,142304796.53312483,145324035.75941586,148408888.6977608,151560825.53601193,154781350.63476995,158072003.3548618,161434358.9057189,164870029.2152025,168373856.90359658,171741334.04166847,175176160.7225019,178679683.93695194,182253277.61569098,185898343.16800478,189616310.0313649,193408636.2319923,197276808.956632,201222345.13576472,205246792.03847995,209351727.87924948,213538762.43683466,217809537.68557128,222165728.43928272,226609043.0080684,231141223.8682298,235764048.3455943,240479329.3125063,245288915.8987563,250194694.21673152],"房屋稅":[0.0,0.0,0.0,0.0,0.0,18857940.4425995,19235099.2514515,19619801.2364806,20012197.2612102,20412441.2064344,20820690.0305631,21237103.8311743,21661845.9077978,22095082.8259538,22536984.4824728,22987724.1721223,23447478.6555647,23916428.228676,24394756.7932496,24882651.9291146,25380304.9676968,25887911.0670508,26405669.2883918,26933782.6741596,27472458.3276428,28021907.4941957,28582345.6440796,29153992.5569612,29737072.4081004,30331813.8562624,30938450.1333877,31557219.1360554,32188363.5187765,32832130.7891521,33488773.4049351,34158548.8730338,34841719.8504945,35538554.2475044,36249325.3324545,36974311.8391036,37713798.0758856,38468074.0374034,39237435.5181514,40022184.2285145,40822627.9130847,41639080.4713464,42471862.0807734,43321299.3223888,44187725.3088366,45071479.8150133]},"tot":{"rev":124207366611.76987,"opex":76703584828.76137,"ebitda":45082722628.51525,"ni":17418125464.588337,"roy":2107941095.0549066,"land":313118059.4383812,"itax":4200230698.4219203,"htax":1355748448.4357023,"vat":6210368330.588493,"cfads":39668685053.61055,"revg":{"纜車票務與停車":37575525875.93483,"住宿":43720776499.617905,"餐飲、婚宴與會議":30699714557.1253,"康養、SPA 與 XR":9619518589.491243,"商店街與其他":2591831089.600562},"cog":{"纜車營運（人事、電費、維修）":10798750516.603651,"旅館部門成本":37170839112.346756,"旅館未分配與品牌管理":19897484193.112736,"公司管理、行銷與保險":7480762558.262521,"房屋稅":1355748448.4357023}},"sens":[{"id":"base","n":"基準","irr":0.05598621124291847,"npv":20.369999999999994,"dscr":1.4774061443201385},{"id":"rev-","n":"營業收入 −10%（變動成本連動）","irr":0.04600419946119516,"npv":4.487633177985209,"dscr":1.2480280426192718},{"id":"rev+","n":"營業收入 ＋10%（變動成本連動）","irr":0.06517953291043843,"npv":36.252366822014785,"dscr":1.706784246021005},{"id":"opx+","n":"營運成本 ＋10%","irr":0.04324951440055258,"npv":0.3694032650237824,"dscr":1.1763229542111047},{"id":"opx-","n":"營運成本 −10%","irr":0.06756455805619332,"npv":40.37059673497623,"dscr":1.7784893344291723},{"id":"inv+","n":"建設成本 ＋10%","irr":0.05061002871687148,"npv":12.81739167672656,"dscr":1.3430964948364894},{"id":"inv-","n":"建設成本 −10%","irr":0.06226886048109781,"npv":27.922608323273433,"dscr":1.6415623825779317},{"id":"r+","n":"利率 ＋1%","irr":0.05598621124291847,"npv":20.369999999999994,"dscr":1.2283981263284673},{"id":"r-","n":"利率 −1%","irr":0.05598621124291847,"npv":20.369999999999994,"dscr":1.7650620348786268},{"id":"trip","n":"運量 65 萬人次","irr":0.047212969707291275,"npv":6.308625733927437,"dscr":1.2819477548612217}],"sc":[{"n":"保守","irr":0.04463059987041029,"npv":2.5323215722907024,"dscr":1.220902623677354},{"n":"基準","irr":0.05598621124291847,"npv":20.369999999999994,"dscr":1.4774061443201385},{"n":"樂觀","irr":0.0641180197099892,"npv":34.31136243150026,"dscr":1.682420152203282}],"pb":139,"pbe":141,"y1":{"rev":1413339481.74771,"ebitda":470890602.622869,"trips":750000.0},"invy":[0.517088759819659,3.386938243139208,18.521506152565433,29.034414729531317,34.492396290556954,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]};
+const e=1e8, f1=v=>(v/e).toFixed(1), f2=v=>(v/e).toFixed(2), fm=v=>(v/e).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2}), pc=v=>(v*100).toFixed(2)+'%';
+const Y=R.years, i0=R.i0, OPS=Y.map((y,i)=>i).filter(i=>i>=i0);
+const COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'], HEX=['#257de0','#f47230','#00b894','#f2a600','#ee7fac'];
+const tip=document.getElementById('tip');
+function showTip(ev,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(ev.clientX+16,innerWidth-tip.offsetWidth-12),y=Math.min(ev.clientY+16,innerHeight-tip.offsetHeight-12);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.opacity=0}
+/* 指標 */
+document.getElementById('kpis').innerHTML=[
+ ['coins','總資金需求','91.58','億元','建設及資本化成本 89.53 億元＋營運準備金 2.05 億元'],
+ ['trend','計畫 IRR','5.60','%','高於加權平均資金成本（WACC）4.30%'],
+ ['users','股東 IRR','7.00','%','高於權益資金成本 6.90%'],
+ ['target','淨現值 NPV','20.37','億元','折現率 4.30%，折現至民國 117 年'],
+ ['shield','最低 DSCR','1.48','倍','優先債務 62.67 億元，民國 151 年清償'],
+ ['seal','模型自償率','1.46','','法定自償能力 1.07（依促參法施行細則計算，大於 1）']
+].map(k=>`<div class="kpi lift">${ICT(k[0])}<span class="l">${k[1]}</span><span class="v">${k[2]}<small>${k[3]}</small></span><span class="d">${k[4]}</span></div>`).join('');
+/* 資金 */
+function bar(id,tid,rows,tot,c){
+ document.getElementById(id).innerHTML=rows.map((r,i)=>`<span style="flex:${r[1]};background:${r[2]}" data-tip="<b>${r[0]}</b><br>${r[1].toFixed(2)} 億元（${(r[1]/tot*100).toFixed(1)}%）">${r[1]/tot>0.09?r[1].toFixed(2):''}</span>`).join('');
+ document.getElementById(tid).innerHTML=rows.map(r=>`<tr><td><i class="sw" style="background:${r[2]}"></i>${IC(r[3])}${r[0]}</td><td class="n">${r[1].toFixed(2)}</td><td class="n" style="color:var(--mute)">${(r[1]/tot*100).toFixed(1)}%</td></tr>`).join('')+`<tr class="t"><td>${c}</td><td class="n">${tot.toFixed(2)}</td><td class="n">100%</td></tr>`;
+}
+bar('useBar','useTbl',[['興建工程經費（五個工程包）',69.75,'#17302a','building'],['其他資本化項目（設計監造、規費、公共藝術、路廊補償等）',11.56,'#2f6f78','clipboard'],['物價調整、建設期利息與融資費用',8.22,'#6e8f95','percent'],['營運初期準備金（償債準備與流動性）',2.05,'#a9bfc3','shield']],91.58,'總資金需求');
+bar('srcBar','srcTbl',[['優先債務（建設及資本化成本之 70%）',62.67,'#17302a','bank'],['股東股本',14.45,'#c98f22','users'],['股東次順位借款',14.45,'#e3b766','coins']],91.58,'資金來源合計');
+/* 營收 */
+const RG=R.revg, KEYS=Object.keys(RG);
+document.getElementById('revTot').textContent=fm(R.tot.rev);
+document.getElementById('rev1').textContent=f2(R.y1.rev);
+function revChart(){
+ const s=document.getElementById('revChart'),W=s.clientWidth||1200,H=360,L=48,Rr=12,T=30,B=30,idx=OPS,n=idx.length,bw=(W-L-Rr)/n;
+ const mx=Math.ceil(Math.max(...idx.map(i=>R.rev[i]))/e/10)*10, Yv=v=>T+(H-T-B)*(1-v/e/mx);
+ let h='';for(let t=0;t<=mx;t+=10)h+=`<line x1="${L}" x2="${W-Rr}" y1="${Yv(t*e)}" y2="${Yv(t*e)}" stroke="#e3e6eb"/><text x="${L-8}" y="${Yv(t*e)+4}" text-anchor="end" font-size="12" fill="#5b6270">${t}</text>`;
+ h+=`<text x="${L-8}" y="14" text-anchor="end" font-size="12" fill="#5b6270">億元</text>`;
+ idx.forEach((i,k)=>{let acc=0;const x=L+k*bw+1,w=Math.max(1,bw-2);
+  KEYS.forEach((kk,j)=>{const v=RG[kk][i],y0=Yv(acc),y1=Yv(acc+v);acc+=v;h+=`<rect x="${x}" y="${y1+ (j?1:0)}" width="${w}" height="${Math.max(0,y0-y1-(j?1:0))}" fill="${HEX[j]}" ${j===KEYS.length-1?'rx="2"':''}/>`});
+  const tipH=`<b>${Y[i]+1911} 年（民國 ${Y[i]}）</b>`+KEYS.map((kk,j)=>`<div class=r><span><i style=background:${HEX[j]}></i>${kk}</span><span>${f2(RG[kk][i])}</span></div>`).join('')+`<div class=r><b>合計</b><b>${f2(R.rev[i])}</b></div>`;
+  h+=`<rect x="${L+k*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="${tipH.replace(/"/g,'&quot;')}"/>`;
+  if((Y[i]-122)%5===0)h+=`<text x="${L+k*bw+bw/2}" y="${H-10}" text-anchor="middle" font-size="12" fill="#5b6270">${Y[i]+1911}</text>`});
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+}
+document.getElementById('revLeg').innerHTML=KEYS.map((k,j)=>`<span><i style="background:${HEX[j]}"></i>${k}</span>`).join('');
+const RV=[['ticket','T2V13','T2 湖濱旅館站驗票與付費通道','全天候隨需發車，首年 75 萬人次，全線來回 480 元；含時段體驗加值與停車。'],
+ ['bed','T2V10','T2 湖濱旅館站湖景套房','T2 湖濱旅館 100 房、T3 湖濱山城 300 房，合計 400 房，含客房附屬收入。'],
+ ['cutlery','T3V03','T3 湖濱山城站湖景宴會廳','早餐與住客餐飲、日遊旅客餐飲、酒廊、婚宴證婚與會議活動。'],
+ ['vr','T3V17','T3 湖濱山城站室內 XR 樂園沉浸體驗主場','森林療癒與康養課程、SPA 療程、室內 XR 沉浸式樂園。'],
+ ['shop','T1V04','T1 新化之門站階梯商店街中段','T1 南北階梯商店街抽成租金、T4 林場驛站、冠名贊助與數位內容。']];
+document.getElementById('revs').innerHTML=KEYS.map((k,j)=>`<article class="lift" style="--c:${HEX[j]}"><span class="ph"><img src="img/${RV[j][1]}.webp" alt="${RV[j][2]}" loading="lazy" width="640" height="480"></span><div><h3>${ICT(RV[j][0])}${k}</h3><b>${(R.tot.revg[k]/R.tot.rev*100).toFixed(1)}<small>%</small></b><p>45 年合計 ${fm(R.tot.revg[k])} 億元｜首年 ${f2(RG[k][i0])} 億元</p><p>${RV[j][3]}</p></div></article>`).join('');
+document.getElementById('drivers').innerHTML=[
+ ['users','首年付費旅次','75 萬人次，年增 1%，上限 95.2 萬'],['ticket','實收票價（2026 年價）','首年 404 元，第 4 年起 431 元'],
+ ['bed','客房數','400 房（T2 100 房、T3 300 房）'],['calendar','T2 住房率','假日 92%、平日 62%'],
+ ['calendar','T3 住房率','假日 88%、平日 60%'],['coins','T2 房價（2026 年價）','假日 7,500 元、平日 5,200 元'],
+ ['coins','T3 房價（2026 年價）','假日 6,200 元、平日 4,300 元'],['trend','物價調整','年增 2%，2026 年價為基準']
+].map(d=>`<div>${ICT(d[0])}<span><dt>${d[1]}</dt><dd>${d[2]}</dd></span></div>`).join('');
+/* 成本 */
+const CG=R.cog, CK=Object.keys(CG), CI=['cable','bed','building','megaphone','landmark'];
+document.getElementById('opxTot').textContent=fm(R.tot.opex);
+const cmax=Math.max(...CK.map(k=>R.tot.cog[k]));
+document.getElementById('hb').innerHTML=CK.map((k,j)=>`<span class="lab">${ICT(CI[j])}${k}</span><span class="bar" data-tip="<b>${k}</b><br>45 年合計 ${fm(R.tot.cog[k])} 億元｜占現金營運成本 ${(R.tot.cog[k]/R.tot.opex*100).toFixed(1)}%"><i style="width:${R.tot.cog[k]/cmax*100}%"></i></span><span class="val">${fm(R.tot.cog[k])}<small>${(R.tot.cog[k]/R.tot.opex*100).toFixed(1)}%</small></span>`).join('')
+ +`<span class="lab">${ICT('handcoins')}權利金與土地租金</span><span class="bar" data-tip="<b>權利金與土地租金</b><br>權利金 ${f2(R.tot.roy)} 億元＋土地租金 ${f2(R.tot.land)} 億元"><i style="width:${(R.tot.roy+R.tot.land)/cmax*100}%;background:#c98f22"></i></span><span class="val">${f2(R.tot.roy+R.tot.land)}<small>另列</small></span>`;
+document.getElementById('ebTot').textContent=fm(R.tot.ebitda);
+document.getElementById('ebM').innerHTML=(R.tot.ebitda/R.tot.rev*100).toFixed(1)+'<small style="font-size:22px">%</small>';
+const PL=[['營業收入',R.tot.rev],['現金營運成本',-R.tot.opex],['權利金與土地租金',-(R.tot.roy+R.tot.land)],['EBITDA',R.tot.ebitda,1],['折舊攤銷',-184.50e8],['利息與孳息（淨額）',-(47.25+6.32-3.42)*e],['所得稅',-R.tot.itax],['稅後淨利',R.tot.ni,1]];
+document.getElementById('pl').innerHTML=PL.map(r=>`<tr${r[2]?' class="t"':''}><td>${r[0]}</td><td class="n">${r[1]<0?'−'+fm(-r[1]):fm(r[1])}</td></tr>`).join('');
+/* 預估 */
+document.getElementById('pbY').textContent=R.pb+'（'+(R.pb+1911)+'）';
+{const k=Y.findIndex((y,k)=>k>=i0&&R.ni[k]>0);document.getElementById('niY').textContent=Y[k]+'（'+(Y[k]+1911)+'）';}
+function plChart(){
+ const s=document.getElementById('plChart'),W=s.clientWidth||1200,H=340,L=48,Rr=12,T=30,B=30,idx=OPS,n=idx.length,bw=(W-L-Rr)/n;
+ const mn=Math.floor(Math.min(...idx.map(i=>R.ni[i]))/e/10)*10, mx=Math.ceil(Math.max(...idx.map(i=>R.rev[i]))/e/10)*10;
+ const Yv=v=>T+(H-T-B)*(1-(v/e-mn)/(mx-mn)), X=k=>L+k*bw+bw/2;
+ let h='';for(let t=mn;t<=mx;t+=10)h+=`<line x1="${L}" x2="${W-Rr}" y1="${Yv(t*e)}" y2="${Yv(t*e)}" stroke="${t===0?'#9aa1ad':'#e3e6eb'}"/><text x="${L-8}" y="${Yv(t*e)+4}" text-anchor="end" font-size="12" fill="#5b6270">${t}</text>`;
+ h+=`<text x="${L-8}" y="14" text-anchor="end" font-size="12" fill="#5b6270">億元</text>`;
+ idx.forEach((i,k)=>{h+=`<rect x="${L+k*bw+bw*.15}" y="${Yv(R.rev[i])}" width="${bw*.7}" height="${Yv(0)-Yv(R.rev[i])}" fill="#c9d6e8" rx="2"/>`;if((Y[i]-122)%5===0)h+=`<text x="${X(k)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#5b6270">${Y[i]+1911}</text>`});
+ [['ebitda','#257de0'],['ni','#17302a']].forEach(([key,c])=>{h+=`<polyline points="${idx.map((i,k)=>`${X(k)},${Yv(R[key][i])}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`});
+ const last=idx[idx.length-1],kL=idx.length-1;
+ h+=`<text x="${X(kL)-4}" y="${Yv(R.ebitda[last])-8}" text-anchor="end" font-size="12.5" font-weight="700" fill="#111317">EBITDA ${f1(R.ebitda[last])}</text>`;
+ idx.forEach((i,k)=>{h+=`<rect x="${L+k*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="<b>${Y[i]+1911} 年（民國 ${Y[i]}）</b><div class=r><span>營業收入</span><span>${f2(R.rev[i])}</span></div><div class=r><span>EBITDA</span><span>${f2(R.ebitda[i])}</span></div><div class=r><span>稅後淨利</span><span>${f2(R.ni[i])}</span></div>"/>`});
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+}
+function cumChart(){
+ const s=document.getElementById('cumChart'),W=s.clientWidth||1200,H=260,L=48,Rr=12,T=30,B=30,n=Y.length,bw=(W-L-Rr)/n;
+ const mn=Math.floor(Math.min(...R.cum)/e/50)*50-50, mx=Math.ceil(Math.max(...R.cum)/e/50)*50, Yv=v=>T+(H-T-B)*(1-(v/e-mn)/(mx-mn)), X=k=>L+k*bw+bw/2;
+ let h='';for(let t=mn;t<=mx;t+=50)h+=`<line x1="${L}" x2="${W-Rr}" y1="${Yv(t*e)}" y2="${Yv(t*e)}" stroke="${t===0?'#9aa1ad':'#e3e6eb'}"/><text x="${L-8}" y="${Yv(t*e)+4}" text-anchor="end" font-size="12" fill="#5b6270">${t}</text>`;
+ h+=`<text x="${L-8}" y="14" text-anchor="end" font-size="12" fill="#5b6270">億元</text>`;
+ h+=`<rect x="${L}" y="${T}" width="${bw*i0}" height="${H-T-B}" fill="#f3f5f8"/><text x="${L+6}" y="${T+16}" font-size="12" fill="#5b6270">興建期</text>`;
+ Y.forEach((y,k)=>{if((y-117)%5===0)h+=`<text x="${X(k)}" y="${H-10}" text-anchor="middle" font-size="12" fill="#5b6270">${y+1911}</text>`});
+ h+=`<polyline points="${Y.map((y,k)=>`${X(k)},${Yv(R.cum[k])}`).join(' ')}" fill="none" stroke="#17302a" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const kp=Y.indexOf(R.pb);h+=`<line x1="${X(kp)}" x2="${X(kp)}" y1="${T}" y2="${H-B}" stroke="#1d5b39" stroke-dasharray="5 4"/><circle cx="${X(kp)}" cy="${Yv(R.cum[kp])}" r="5" fill="#1d5b39" stroke="#fff" stroke-width="2"/><text x="${X(kp)+8}" y="${Yv(R.cum[kp])-10}" font-size="12.5" font-weight="700" fill="#1d5b39">民國 ${R.pb} 年回收</text>`;
+ const kl=Y.length-1;h+=`<text x="${X(kl)-4}" y="${Yv(R.cum[kl])-10}" text-anchor="end" font-size="12.5" font-weight="700" fill="#111317">期滿累計 ${f1(R.cum[kl])}</text>`;
+ const kmin=R.cum.indexOf(Math.min(...R.cum));h+=`<text x="${X(kmin)+10}" y="${Yv(R.cum[kmin])+20}" font-size="12.5" font-weight="700" fill="#111317">最低 ${f1(R.cum[kmin])}</text>`;
+ Y.forEach((y,k)=>{h+=`<rect x="${L+k*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="<b>${y+1911} 年（民國 ${y}）</b><div class=r><span>當年專案現金流量</span><span>${f2(R.fcf[k])}</span></div><div class=r><span>累計</span><span>${f2(R.cum[k])}</span></div>"/>`});
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+}
+let yt=`<thead><tr><th>年度</th><th class="n">營業收入</th><th class="n">現金營運成本</th><th class="n">權利金與地租</th><th class="n">EBITDA</th><th class="n">稅後淨利</th><th class="n">CFADS</th><th class="n">年度本息</th><th class="n">DSCR</th><th class="n">專案現金流量</th><th class="n">累計</th></tr></thead><tbody>`;
+Y.forEach((y,k)=>{const b=k<i0,ds=R.ds[k];yt+=`<tr class="${y===R.pb?'pb':''} ${R.cum[k]<0?'neg':''}"><td>${y+1911}（民國 ${y}）${b?'｜興建期':''}</td><td class="n">${b?'—':f2(R.rev[k])}</td><td class="n">${b?'—':f2(R.opex[k])}</td><td class="n">${b?'—':f2(R.roy[k]+R.land[k])}</td><td class="n">${b?'—':f2(R.ebitda[k])}</td><td class="n">${b?'—':f2(R.ni[k])}</td><td class="n">${b?'—':f2(R.cfads[k])}</td><td class="n">${ds>1?f2(ds):'—'}</td><td class="n">${ds>1?(R.cfads[k]/ds).toFixed(2):'—'}</td><td class="n">${f2(R.fcf[k])}</td><td class="n cum">${f2(R.cum[k])}</td></tr>`});
+yt+=`<tr style="font-weight:800"><td>合計</td><td class="n">${fm(R.tot.rev)}</td><td class="n">${fm(R.tot.opex)}</td><td class="n">${f2(R.tot.roy+R.tot.land)}</td><td class="n">${fm(R.tot.ebitda)}</td><td class="n">${fm(R.tot.ni)}</td><td class="n">${fm(R.tot.cfads)}</td><td class="n">—</td><td class="n">—</td><td class="n">${fm(R.fcf.reduce((a,b)=>a+b,0))}</td><td class="n">—</td></tr></tbody>`;
+document.getElementById('yt').innerHTML=yt;
+/* 敏感度 */
+const S=Object.fromEntries(R.sens.map(s=>[s.id,s])), base=S.base;
+const PAIRS=[['營業收入 ±10%','rev-','rev+'],['營運成本 ±10%','opx+','opx-'],['建設成本 ±10%','inv+','inv-'],['運量 65 萬人次','trip',null]];
+function torn(){
+ const s=document.getElementById('torn'),W=s.clientWidth||640,H=330,L=150,Rr=60,T=20,rowH=(H-T-20)/PAIRS.length;
+ const lo=0.040,hi=0.070,X=v=>L+(W-L-Rr)*(v-lo)/(hi-lo);let h='';
+ for(let v=0.04;v<=0.0701;v+=0.01)h+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T-6}" y2="${H-14}" stroke="#e3e6eb"/><text x="${X(v)}" y="${T-8}" text-anchor="middle" font-size="12" fill="#5b6270">${(v*100).toFixed(0)}%</text>`;
+ PAIRS.forEach((p,k)=>{const y=T+k*rowH+rowH*.22,hgt=rowH*.56;h+=`<text x="${L-12}" y="${y+hgt/2+5}" text-anchor="end" font-size="14" font-weight="700" fill="#111317">${p[0]}</text>`;
+  [p[1],p[2]].forEach((id,q)=>{if(!id)return;const v=S[id].irr,x0=X(Math.min(v,base.irr)),x1=X(Math.max(v,base.irr)),good=v>base.irr,c=good?'#257de0':'#f47230';
+   h+=`<rect x="${x0+(good?1:0)}" y="${y}" width="${Math.max(1,x1-x0-1)}" height="${hgt}" fill="${c}" rx="3" data-tip="<b>${S[id].n}</b><br>計畫 IRR ${pc(v)}｜NPV ${S[id].npv.toFixed(2)} 億元｜最低 DSCR ${S[id].dscr.toFixed(2)}"/>`;
+   h+=`<text x="${good?x1+6:x0-6}" y="${y+hgt/2+4}" text-anchor="${good?'start':'end'}" font-size="12.5" fill="#111317">${pc(v)}</text>`})});
+ h+=`<line x1="${X(base.irr)}" x2="${X(base.irr)}" y1="${T-2}" y2="${H-14}" stroke="#111317" stroke-width="2"/>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+}
+document.getElementById('st').innerHTML='<thead><tr><th>情況</th><th class="n">計畫 IRR</th><th class="n">NPV（億元）</th><th class="n">最低 DSCR</th></tr></thead><tbody>'+R.sens.map(s=>`<tr${s.id==='base'?' style="font-weight:800"':''}><td>${s.n}</td><td class="n">${pc(s.irr)}</td><td class="n">${(s.id==='base'?20.37:s.npv).toFixed(2)}</td><td class="n">${s.dscr.toFixed(2)}</td></tr>`).join('')+'</tbody>';
+const SCD=[['shield','#f47230','保守情境','運量採營運保守基線 65 萬人次，建設成本增加 5%。'],['target','#17302a','基準情境','投資計畫書第五章 V7.14 定案假設：首年 75 萬人次、400 房。'],['trend','#257de0','樂觀情境','營業收入增加 5%（變動成本連動），營運成本節省 3%。']];
+document.getElementById('sc').innerHTML=R.sc.map((s,j)=>`<article class="lift" style="--c:${SCD[j][1]}"><h3>${ICT(SCD[j][0])}${SCD[j][2]}</h3><p>${SCD[j][3]}</p><dl><dt>計畫 IRR</dt><dd>${pc(s.irr)}</dd><dt>NPV</dt><dd>${(j===1?20.37:s.npv).toFixed(2)} 億元</dd><dt>最低 DSCR</dt><dd>${s.dscr.toFixed(2)}</dd></dl><div class="ok">${IC('check')}各年 CFADS 足以支應優先債務本息</div></article>`).join('');
+/* 公共效益 */
+const G=[['handcoins','權利金',R.tot.roy,'固定權利金逐年計收，營運第 4 年起另依營收級距計收變動權利金'],['map','土地租金',R.tot.land,'公有土地租金，逐年計收'],
+ ['receipt','營業稅（銷項稅額）',R.tot.vat,'營業收入 5%'],['landmark','營利事業所得稅',R.tot.itax,'促參法第 36 條免稅 5 年後依 20% 計繳'],['building','房屋稅',R.tot.htax,'四站站體與旅館全額計列']];
+const gt=G.reduce((a,b)=>a+b[2],0);
+document.getElementById('gc').innerHTML=`<div class="tot">${ICT('landmark')}<span>營運期 45 年政府財務收入合計</span><b>${fm(gt)}<small>億元</small></b><em>權利金、土地租金與各項稅收（名目金額）</em></div>`+G.map((g,j)=>`<div class="lift"${j===G.length-1?' style="grid-column:span 2"':''}>${ICT(g[0])}<span>${g[1]}</span><b>${fm(g[2])}<small>億元</small></b><em>${g[3]}</em></div>`).join('');
+document.getElementById('pub').innerHTML=[
+ ['briefcase','營運期直接僱用 472 人，涵蓋纜車營運維修、兩座旅館、商店街與林場驛站。'],
+ ['key','許可期間屆滿，纜車系統、四站站體與旅館等全部營運資產移轉主辦機關。'],
+ ['coins','興建與營運全由民間機構出資 91.58 億元，主辦機關不需編列建設預算。'],
+ ['users','首年 75 萬人次搭乘，串連虎頭埤、湖濱兩站與新化林場，帶動地方觀光消費。']
+].map(x=>`<li>${ICT(x[0])}<span>${x[1]}</span></li>`).join('');
+document.getElementById('method').innerHTML=[
+ ['calendar','期程：民國 117 年 1 月 1 日興建開始，興建 5 年；122 年 1 月全線開業，營運至 166 年底，許可期間 50 年。'],
+ ['layers','財務模型以年度為單位，營收、成本、投資、融資、稅務與重置事件全部連動，損益表、現金流量表與資產負債表互相勾稽平衡。'],
+ ['trend','營業收入與營運成本以 2026 年價估列，逐年依物價 2% 調整為名目金額；票價與房價依第五章 5.4 節假設。'],
+ ['percent','計畫 IRR 與 NPV 以專案自由現金流量（不含融資成本）計算，折現率採 WACC 4.30%；股東 IRR 以股本與股東次順位借款之淨現金流量計算。'],
+ ['bank','優先債務年利率 3.70%，營運第 1～30 年依可供償債現金雕塑還本；償債準備金為首年本息 6 個月，扣提後 DSCR 達 1.20 方可分配。'],
+ ['tree','重置基金依現金瀑布於償債前提存，支應纜車系統、機電與旅館 FF&E 之週期重置；期滿前 7 年停止整體更新。'],
+ ['landmark','所得稅依促參法第 36 條適用 5 年免稅，虧損扣抵 10 年，並計算所得基本稅額。'],
+ ['scale','敏感度與情境以同一現金流量結構變動單一或組合因子計算；營業收入變動時，依營收比率計列之成本同步連動。']
+].map(x=>`<li>${ICT(x[0])}<span>${x[1]}</span></li>`).join('');
+/* 繪製與互動 */
+function draw(){revChart();plChart();cumChart();torn()}
+draw();addEventListener('resize',draw);
+document.addEventListener('mousemove',ev=>{const t=ev.target.closest&&ev.target.closest('[data-tip]');if(t)showTip(ev,t.getAttribute('data-tip'));else hideTip()});
+</script>
+<!--sk-home--><style>#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.55;transition:opacity .2s,box-shadow .2s}#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}#sk-nav a:hover,#sk-nav .tg:hover{background-color:#eef2ef}#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}</style><nav id="sk-nav" aria-label="網站導覽"><button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="ot" href="https://review.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>審查目錄</a><span class="ot cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>審查資料區</span><a class="ot" href="https://www.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>官網</a><a class="ot" href="https://www.skytaxi.com.tw/classic/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>資料版</a><a class="ot" href="https://www.skytaxi.com.tw/brand/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>形象版</a><a class="ot" href="https://review.skytaxi.com.tw/pm/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>專案管理</a></nav><script>(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script><!--/sk-home-->
+</body>
+</html>
