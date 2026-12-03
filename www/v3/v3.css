@@ -32,3 +32,15 @@
 
 /* 頁尾圖片來源 */
 .foot .credit{display:block;font-size:12px;opacity:.6;padding-top:0;padding-bottom:8px}
+
+/* 專案頁：旅程情境 */
+.journey{position:relative;height:600px;overflow:hidden;color:#fff}
+.journey>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.journey:hover>img{transform:scale(1.02)}
+.journey:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,32,27,.62) 0%,rgba(14,32,27,.35) 26%,rgba(14,32,27,0) 44%)}
+.journey .wrap{position:relative;z-index:1;padding-top:88px}
+.journey .eyebrow.gold{color:#f0c674}
+.journey h2{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-size:42px;line-height:1.3;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.journey .sub{margin:16px 0 0;max-width:15em;font-size:18px;line-height:1.7;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.journey .tag{position:absolute;right:24px;bottom:20px;z-index:1;font-size:12px;letter-spacing:.08em;opacity:.75}
+@media (prefers-reduced-motion:reduce){.journey>img{transition:none}.journey:hover>img{transform:none}}
