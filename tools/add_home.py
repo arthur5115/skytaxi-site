@@ -1,6 +1,6 @@
 # 全站共用導覽（固定左下角，任何頁面、任何時候都出現；可重複執行，已有者更新）
 # 用法：python3 tools/add_home.py
-# 內容：子頁的「← 返回」＋目前所在區（深色）＋官網／資料版／形象版／審查資料區／專案管理；滑鼠移上或按目前區即展開
+# 隱藏式：平時只留左下角半透明小圓鈕（≡），滑鼠移上或點按才展開「← 返回」＋目前所在區＋官網／資料版／形象版／審查資料區／專案管理
 # 同時移除舊的「版本切換」(.sk-ver) 選單，避免兩顆選單疊在一起
 import pathlib, re, json
 
@@ -15,21 +15,22 @@ ICON = {  # 24 格線性圖示，與審查站圖示系統一致
     'review': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'pm': '<rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/>',
     'back': '<path d="M15 5l-7 7 7 7"/>',
+    'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
 }
-CSS = ('#sk-nav{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483646;'
+CSS = ('#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;'
        'display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;'
-       'box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}'
-       '#sk-nav a,#sk-nav button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none;'
-       'border:0;background:none;font:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap}'
+       'background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.55;transition:opacity .2s,box-shadow .2s}'
+       '#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}'
+       '#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;'
+       'border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}'
+       '#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}'
        '#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
-       '#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .cur:after{content:"\\2039\\203A";margin-left:2px;opacity:.65;letter-spacing:0}'
-       '#sk-nav .bk{border-right:1px solid rgba(0,0,0,.1)}'
+       '#sk-nav .cur{background:#17302a;color:#fff}'
        '#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}'
-       '#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:15px;padding-right:15px}'
-       '#sk-nav:hover .cur:after,#sk-nav:focus-within .cur:after,#sk-nav.open .cur:after{content:none}'
-       '#sk-nav a:hover,#sk-nav button:hover{filter:brightness(1.12);background-color:#eef2ef}#sk-nav .cur:hover{background:#17302a}'
+       '#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}'
+       '#sk-nav a:hover,#sk-nav .tg:hover{background-color:#eef2ef}'
        '#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}'
-       '@media (prefers-reduced-motion:reduce){#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}')
+       '@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}')
 
 
 def page(rel):
@@ -50,14 +51,14 @@ def page(rel):
 def block(rel):
     cur, back = page(rel)
     svg = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>'
-    h = ''
-    if back: h += f'<a class="bk" href="{back[0]}">{svg("back")}{back[1]}</a>'
+    h = f'<button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽">{svg("menu")}</button>'
+    if back: h += f'<a class="ot" href="{back[0]}">{svg("back")}{back[1]}</a>'
     name = next(n for k, n, _ in LINKS if k == cur)
-    h += f'<button type="button" class="cur" aria-expanded="false" aria-current="page" title="切換網站區">{svg(cur)}{name}</button>'
+    h += f'<span class="ot cur" aria-current="page">{svg(cur)}{name}</span>'
     h += ''.join(f'<a class="ot" href="{u}">{svg(k)}{n}</a>' for k, n, u in LINKS if k != cur)
     extra = '<style>body.prt #sk-nav,body:has(.show,.pv,.ov,.blk) #sk-nav{display:none}</style>' if rel == 'review/brief/index.html' else ''
     js = ('(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}'
-          'document.body.appendChild(n);var b=n.querySelector(".cur");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});'
+          'document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});'
           'document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();')
     return f'<!--sk-home--><style>{CSS}</style>{extra}<nav id="sk-nav" aria-label="網站導覽">{h}</nav><script>{js}</script><!--/sk-home-->'
 
