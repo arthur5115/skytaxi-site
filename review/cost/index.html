@@ -71,6 +71,14 @@ footer p{margin:0 0 6px}
 .pcard span{font-size:14px;color:var(--mute)}
 .pk .ph{aspect-ratio:16/10;margin-bottom:16px}
 .bridge .hd{display:flex;align-items:center;gap:8px}
+.sumt td:first-child{white-space:nowrap}
+.sumt .it{width:34px;height:34px;border-radius:8px;margin-right:10px;vertical-align:middle}
+.sumt .it .ic{width:19px;height:19px}
+.sumt tr.st td{font-weight:800;background:#f6f7f9}
+.sumt tr.gt td{font-weight:800;border-top:2px solid var(--ink);background:#e9efed}
+.sumt tr.cap td{color:var(--ink)}
+.sumt tr.fin td{font-weight:900;background:var(--forest);color:#fff;border-bottom:0}
+.sumt tr.fin .it{background:#2b4a42;color:#fff}
 .pk{grid-template-columns:300px 1fr;align-items:start}
 td.li{white-space:nowrap;vertical-align:middle}
 td.li>*{vertical-align:middle}
@@ -120,8 +128,15 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
   <a class="ph" href="#pk-T3"><img src="img/hero.webp" alt="T3 湖濱山城站鳥瞰實景透視，全案最大工程包" width="1600" height="900" fetchpriority="high"></a>
 </div></header>
 
+<section class="band sec" id="sum"><div class="wrap">
+  <div class="sh"><i data-ic="table" data-tile></i><h2>一、工程經費總表</h2></div>
+  <p class="lead">全案興建工程經費依工程包彙總，分列直接工程費與間接及預備費用；下方接續其他資本化項目與融資成本，彙總至總資金需求。單位新臺幣萬元，2026 年價格、含稅。</p>
+  <table id="sumt" class="sumt"></table>
+  <p class="note">間接及預備費用：T1 為間接費及營業稅 14,656、設計監造及專案管理 6,527、商戶整備 1,080、不可預見費 5,043；T2 為間接工程成本 4,500、不可預見費 6,500；T3、T4 為間接費、設計監造及不可預見費合計；纜車系統為不可預見費。名目化與融資成本為物價調整、扣除可扣抵營業稅、建設期利息與融資安排費。</p>
+</div></section>
+
 <section class="band sec"><div class="wrap">
-  <div class="sh"><i data-ic="pkg" data-tile></i><h2>一、五個工程包</h2></div>
+  <div class="sh"><i data-ic="pkg" data-tile></i><h2>二、五個工程包</h2></div>
   <p class="lead">工程採全線同時施工，纜車系統一個統包、四站各自承攬。點選色塊或表列工程包，可跳到該包的分項明細。</p>
   <div class="stack" id="stack"></div>
   <div class="pcards" id="pcards"></div>
@@ -136,13 +151,13 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
 </div></section>
 
 <section class="band sec"><div class="wrap">
-  <div class="sh"><i data-ic="layers" data-tile></i><h2>二、各工程包分項</h2></div>
+  <div class="sh"><i data-ic="layers" data-tile></i><h2>三、各工程包分項</h2></div>
   <p class="lead">各站直接工程費依構造層（施工順序）列示，主體結構、外殼與機電依樓地板面積分攤至各層；間接費、設計監造與不可預見費另列，加總即為工程包金額。</p>
   <div id="pks"></div>
 </div></section>
 
 <section class="band sec"><div class="wrap">
-  <div class="sh"><i data-ic="coins" data-tile></i><h2>三、由工程經費到總資金需求</h2></div>
+  <div class="sh"><i data-ic="coins" data-tile></i><h2>四、由工程經費到總資金需求</h2></div>
   <p class="lead">興建工程經費之外，建設及資本化成本另含旅館家具設備、開辦費、前置作業與用地權利等資本化項目，並換算為各年名目未稅金額、加計建設期利息與融資安排費；總資金需求再加計償債準備金與初始營運流動性。</p>
   <div class="bridge" id="bridge"></div>
   <div class="grid2" style="margin-top:26px">
@@ -184,6 +199,22 @@ const ord=['T1','T2','T3','T4','SYS'].map(id=>P.find(p=>p.id===id));
 document.getElementById('stack').innerHTML=ord.map(p=>`<button style="background:${p.c};flex:${p.v}" data-go="${p.id}" title="${p.n} ${nf(p.v)} 萬元"><span>${p.n.replace(/ .*/,'')}</span><b>${yi(p.v)}</b></button>`).join('');
 const ALT={T1:'T1 新化之門站道路側主入口全景',T2:'T2 湖濱旅館站到達庭側外觀',T3:'T3 湖濱山城站前庭落客側全貌',T4:'T4 新化林場站西北向鳥瞰實景',SYS:'P1、P2 門架與三角吊架一般圖'};
 document.getElementById('pcards').innerHTML=ord.map(p=>`<a class="pcard lift" href="#pk-${p.id}" style="--c:${p.c}"><span class="ph"><img src="img/${p.card}.webp" alt="${ALT[p.id]}" loading="lazy" width="640" height="360"></span><div><span>${p.n}</span><b>${yi(p.v)}<small style="font-size:14px"> 億元</small></b></div></a>`).join('');
+{
+ const ICN={T1:'building',T2:'bed',T3:'building',T4:'lodge',SYS:'cable'};
+ const row=(cls,ic,name,d,i,t,share)=>`<tr class="${cls}"><td>${ICT(ic)}${name}</td><td class="n">${d==null?'':nf(d,d%1?1:0)}</td><td class="n">${i==null?'':nf(i)}</td><td class="n">${nf(t)}</td><td class="n">${yi(t)}</td><td class="n">${share}</td></tr>`;
+ const st=ord.filter(p=>p.id!=='SYS'), sd=st.reduce((a,p)=>a+p.direct,0), si=st.reduce((a,p)=>a+p.v-p.direct,0), sy=P.find(p=>p.id==='SYS');
+ let h='<thead><tr><th>項目</th><th class="n">直接工程費</th><th class="n">間接及預備費用</th><th class="n">合計（萬元）</th><th class="n">億元</th><th class="n">占興建工程經費</th></tr></thead><tbody>';
+ st.forEach(p=>h+=row('',ICN[p.id],p.n,p.direct,p.v-p.direct,p.v,(p.v/T*100).toFixed(1)+'%'));
+ h+=row('st','home','四站工程包小計',sd,si,stv,(stv/T*100).toFixed(1)+'%');
+ h+=row('',ICN.SYS,sy.n,sy.direct,sy.v-sy.direct,sy.v,(sy.v/T*100).toFixed(1)+'%');
+ h+=row('gt','calc','興建工程經費合計',sd+sy.direct,si+sy.v-sy.direct,T,'100%');
+ h+=row('cap','pkg','加：其他資本化項目（2026 年價含稅）',null,null,B.other,'');
+ h+=row('cap','trend','加：名目化與融資成本',null,null,B.nominal,'');
+ h+=row('st','building','建設及資本化成本',null,null,B.capex,'');
+ h+=row('cap','shield','加：償債準備金與初始營運流動性',null,null,B.reserve,'');
+ h+=row('fin','coins','總資金需求',null,null,B.need,'');
+ document.getElementById('sumt').innerHTML=h+'</tbody>';
+}
 document.getElementById('pkt').innerHTML='<thead><tr><th>工程包</th><th class="n">經費（萬元）</th><th class="n">億元</th><th class="n">占比</th><th style="width:30%"></th></tr></thead><tbody>'+
  ord.map(p=>`<tr data-go="${p.id}" style="cursor:pointer"><td><span class="chip" style="--c:${p.c}"></span>${p.n}</td><td class="n">${nf(p.v)}</td><td class="n">${yi(p.v)}</td><td class="n">${(p.v/T*100).toFixed(1)}%</td><td><div class="bar" style="--c:${p.c};width:${p.v/ord[2].v*100}%"></div></td></tr>`).join('')+
  `<tr class="tot"><td>合計</td><td class="n">${nf(T)}</td><td class="n">${yi(T)}</td><td class="n">100%</td><td></td></tr></tbody>`;
@@ -201,6 +232,5 @@ document.getElementById('bridge').innerHTML=[
 ].map((x,i)=>`<div class="${i==4?'eq':''}" style="--c:${x[0]}"><span class="hd">${IC(['calc','pkg','trend','building','coins'][i])}${x[2]}</span><b>${typeof x[1]==='string'?x[1]:yi(x[1])}<small style="font-size:14px"> 億元</small></b><span>${x[3]}</span></div>`).join('');
 document.getElementById('oth').innerHTML='<thead><tr><th>其他資本化項目（2026 年價含稅）</th><th class="n">萬元</th></tr></thead><tbody>'+DATA.other.map(r=>`<tr><td><span style="display:flex;gap:12px;align-items:flex-start">${ICT(r[2])}<span>${r[0]}</span></span></td><td class="n">${nf(r[1])}</td></tr>`).join('')+`<tr class="tot"><td>合計</td><td class="n">${nf(B.other)}</td></tr></tbody>`;
 </script>
-<!--sk-home--><style>#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.55;transition:opacity .2s,box-shadow .2s}#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}#sk-nav a:hover,#sk-nav .tg:hover{background-color:#eef2ef}#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}</style><nav id="sk-nav" aria-label="網站導覽"><button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="ot" href="https://review.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>審查目錄</a><span class="ot cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>審查資料區</span><a class="ot" href="https://www.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>官網</a><a class="ot" href="https://www.skytaxi.com.tw/classic/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>資料版</a><a class="ot" href="https://www.skytaxi.com.tw/brand/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>形象版</a><a class="ot" href="https://review.skytaxi.com.tw/pm/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>專案管理</a></nav><script>(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script><!--/sk-home-->
 </body>
 </html>
