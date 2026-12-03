@@ -173,7 +173,7 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
 <header class="band"><div class="wrap">
   <div class="hero" data-enter><div>
     <h1>財務模型與分析</h1>
-    <p class="sub">依投資計畫書第五章財務計畫 V7.14 與財務模型全公式版，彙整全案資金結構、營收與成本模型、營運期 45 年財務預估、敏感度與情境分析，以及對政府與地方的財務效益。金額單位新臺幣億元，營運期為名目金額（物價年增 2%）。</p>
+    <p class="sub">依投資計畫書第五章財務計畫 V7.15 與財務模型全公式版，彙整全案資金結構、營收與成本模型、營運期 45 年財務預估、敏感度與情境分析，以及對政府與地方的財務效益。金額單位新臺幣億元，營運期為名目金額（物價年增 2%）。</p>
     <nav class="jump" aria-label="本頁段落">
       <a href="#s1"><i data-ic="coins"></i>資金結構</a><a href="#s2"><i data-ic="ticket"></i>營收模型</a><a href="#s3"><i data-ic="receipt"></i>營運成本</a>
       <a href="#s4"><i data-ic="chart"></i>45 年預估</a><a href="#fs"><i data-ic="table"></i>四大報表</a><a href="#s5"><i data-ic="scale"></i>敏感度與情境</a><a href="#s6"><i data-ic="landmark"></i>公共效益</a>
@@ -268,7 +268,7 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>資料依據：投資計畫書第五章財務計畫 V7.14（2026-11-23，權利金與地價稅依據補註）表 5.3-1 資金需求與來源、表 5.4～5.5 營收與成本、表 5.6-2 專案自由現金流量、表 5.6-4～5.6-9 財務效益與償債能力、表 5.7-2～5.7-3 情境與敏感性分析、表 5.8-3 權利金、表 5.10 預計財務報表。</p>
+  <p>資料依據：投資計畫書第五章財務計畫 V7.15（2026-11-23，權利金與地價稅依據補註）表 5.3-1 資金需求與來源、表 5.4～5.5 營收與成本、表 5.6-2 專案自由現金流量、表 5.6-4～5.6-9 財務效益與償債能力、表 5.7-2～5.7-3 情境與敏感性分析、表 5.8-3 權利金、表 5.10 預計財務報表。</p>
   <p>雲天新能源科技股份有限公司（SKYTAXI）｜2026-12-03</p>
 </div></footer>
 <div id="tip" role="tooltip"></div>
@@ -415,7 +415,7 @@ function torn(){
 }
 const sgn=v=>v<0?'−'+Math.abs(v).toFixed(2):v.toFixed(2);
 document.getElementById('st').innerHTML='<thead><tr><th>情境</th><th class="n">計畫 IRR</th><th class="n">股東 IRR</th><th class="n">NPV（億元）</th><th class="n">最低 DSCR</th><th class="n">扣提後</th><th class="n">股東支持出資（億元）</th></tr></thead><tbody>'+SB.map((r,i)=>`<tr${i===0?' style="font-weight:800"':''}><td>${r.n}</td><td class="n">${pc(r.irr)}</td><td class="n">${r.eirr==null?'—':pc(r.eirr)}</td><td class="n">${sgn(r.npv)}</td><td class="n">${r.dscr.toFixed(2)}</td><td class="n">${r.dscr2.toFixed(2)}</td><td class="n">${r.sup?r.sup.toFixed(2):'—'}</td></tr>`).join('')+'</tbody>';
-const SCD=[['target','#17302a','基準情境','第五章 V7.14 定案假設：全線首年 75 萬人次、年增 1%、上限 95.2 萬；400 房；冠名 300 萬元／年。'],['shield','#f47230','保守情境','旅次年增 0.5%、上限 85 萬；加值購買率 15%；T2、T3 住房率與房價各下修；婚宴與會議下修；商店街僅收保底。'],['trend','#257de0','基準＋潛在效益','冠名合約 1,500 萬元／年與森林療癒合作 4.5 萬人次達成。']];
+const SCD=[['target','#17302a','基準情境','第五章 V7.15 定案假設：全線首年 75 萬人次、年增 1%、上限 95.2 萬；400 房；冠名 300 萬元／年。'],['shield','#f47230','保守情境','旅次年增 0.5%、上限 85 萬；加值購買率 15%；T2、T3 住房率與房價各下修；婚宴與會議下修；商店街僅收保底。'],['trend','#257de0','基準＋潛在效益','冠名合約 1,500 萬元／年與森林療癒合作 4.5 萬人次達成。']];
 document.getElementById('sc').innerHTML=R.sc_book.map((s,j)=>`<article class="lift" style="--c:${SCD[j][1]}"><h3>${ICT(SCD[j][0])}${SCD[j][2]}</h3><p>${SCD[j][3]}</p><dl><dt>計畫 IRR</dt><dd>${pc(s.irr)}</dd><dt>股東 IRR</dt><dd>${pc(s.eirr)}</dd><dt>NPV</dt><dd>${s.npv.toFixed(2)} 億元</dd><dt>最低 DSCR／扣提後</dt><dd>${s.dscr.toFixed(2)}／${s.dscr2.toFixed(2)}</dd></dl><div class="ok">${IC('check')}各年 CFADS 足以支應優先債務本息</div></article>`).join('');
 /* 公共效益 */
 const G=[['handcoins','權利金',R.tot.roy,'固定權利金逐年計收，營運第 4 年起另依營收級距計收變動權利金'],['map','土地租金',R.tot.land,'公有土地租金，逐年計收'],
