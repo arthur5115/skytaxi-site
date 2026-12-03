@@ -1,0 +1,46 @@
+/* v3：原廠實拍照片區塊（沿用 v2.css 色彩、字體與 .wrap 邊界） */
+.vph{display:block;overflow:hidden;border-radius:14px;background:#dfe7e3}
+.vph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.vph:hover img{transform:scale(1.025)}
+@media (prefers-reduced-motion:reduce){.vph img{transition:none}.vph:hover img{transform:none}}
+
+/* 原廠實證 */
+.proof{padding-top:88px;padding-bottom:88px}
+.proof .lead{max-width:44em;margin:14px 0 0;font-size:17px;line-height:1.8;color:var(--sub)}
+.proof-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:260px 260px;gap:20px;margin-top:40px}
+.proof-grid .vph:first-child{grid-row:1 / span 2}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.facts3>div{border-top:2px solid var(--line,#d5ddd9);padding-top:16px}
+.facts3 .v{font-size:36px;font-weight:700;line-height:1.2;color:var(--forest)}
+.facts3 .v small{font-size:16px;margin-left:4px;font-weight:600}
+.facts3 p{margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--sub)}
+.src{margin-top:22px;font-size:14px}
+
+/* 四季實測 */
+.seasons{padding-top:88px;padding-bottom:88px}
+.seasons .lead{max-width:44em;margin:14px 0 0;font-size:17px;line-height:1.8;color:var(--sub)}
+.season-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.season-row .vph{height:300px}
+
+/* 關於我們：實地考察 */
+.visit{padding-top:88px;padding-bottom:88px}
+.visit .lead{max-width:44em;margin:14px 0 0;font-size:17px;line-height:1.8;color:var(--sub)}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:250px 250px;gap:20px;margin-top:40px}
+.visit-grid .vph:first-child{grid-row:1 / span 2}
+.visit-grid .vph:nth-child(2){grid-row:1 / span 2}
+.visit-grid .vph:nth-child(4){grid-column:3}
+
+/* 頁尾圖片來源 */
+.foot .credit{display:block;font-size:12px;opacity:.6;padding-top:0;padding-bottom:8px}
+
+/* 專案頁：旅程情境 */
+.journey{position:relative;height:600px;overflow:hidden;color:#fff}
+.journey>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.journey:hover>img{transform:scale(1.02)}
+.journey:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,32,27,.62) 0%,rgba(14,32,27,.35) 26%,rgba(14,32,27,0) 44%)}
+.journey .wrap{position:relative;z-index:1;padding-top:88px}
+.journey .eyebrow.gold{color:#f0c674}
+.journey h2{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-size:42px;line-height:1.3;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.journey .sub{margin:16px 0 0;max-width:15em;font-size:18px;line-height:1.7;opacity:.95;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.journey .tag{position:absolute;right:24px;bottom:20px;z-index:1;font-size:12px;letter-spacing:.08em;opacity:.75}
+@media (prefers-reduced-motion:reduce){.journey>img{transition:none}.journey:hover>img{transform:none}}
