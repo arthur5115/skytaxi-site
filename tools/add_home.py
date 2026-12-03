@@ -1,31 +1,83 @@
-# 在各子頁（含 *.html 獨立頁）加上固定於左下角的「返回首頁」按鈕（可重複執行；已有者更新）
+# 全站共用導覽（固定左下角，任何頁面、任何時候都出現；可重複執行，已有者更新）
 # 用法：python3 tools/add_home.py
-# 公開區（www）子頁：← 首頁（/）；審查區（review）子頁：← 審查目錄（/）＋ 公司首頁
-import pathlib, re
+# 內容：子頁的「← 返回」＋目前所在區（深色）＋官網／資料版／形象版／審查資料區／專案管理；滑鼠移上或按目前區即展開
+# 同時移除舊的「版本切換」(.sk-ver) 選單，避免兩顆選單疊在一起
+import pathlib, re, json
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = {'www/index.html', 'www/classic/index.html', 'www/brand/index.html', 'review/index.html', 'review/m/index.html', 'www/v2/index.html', 'www/v2/hutoupi/index.html'}
-STYLE = ('<style>#sk-home{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483000;'
-         'display:inline-flex;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;'
-         'box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}'
-         '#sk-home a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none}'
-         '#sk-home a:first-child{background:#17302a;color:#fff}#sk-home a:hover{filter:brightness(1.12)}'
-         '#sk-home a:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media print{#sk-home{display:none}}</style>')
-WWW = '<nav id="sk-home" aria-label="返回"><a href="/">← 首頁</a></nav>'
-BRIEF = ('<style>body.prt #sk-home,body:has(.show,.pv,.ov,.blk) #sk-home{display:none}</style>'
-         '<nav id="sk-home" aria-label="返回"><a href="../pm/">← 專案管理</a><a href="/">審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav>')
-REV = '<nav id="sk-home" aria-label="返回"><a href="/">← 審查目錄</a><a href="https://www.skytaxi.com.tw/">公司首頁</a></nav>'
+W, R = 'https://www.skytaxi.com.tw', 'https://review.skytaxi.com.tw'
+LINKS = [('www', '官網', W + '/'), ('classic', '資料版', W + '/classic/'), ('brand', '形象版', W + '/brand/'),
+         ('review', '審查資料區', R + '/'), ('pm', '專案管理', R + '/pm/')]
+ICON = {  # 24 格線性圖示，與審查站圖示系統一致
+    'www': '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
+    'classic': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    'brand': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+    'review': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    'pm': '<rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/>',
+    'back': '<path d="M15 5l-7 7 7 7"/>',
+}
+CSS = ('#sk-nav{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483646;'
+       'display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;'
+       'box-shadow:0 4px 18px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.12);background:#fff}'
+       '#sk-nav a,#sk-nav button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;color:#17302a;text-decoration:none;'
+       'border:0;background:none;font:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap}'
+       '#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
+       '#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .cur:after{content:"\\2039\\203A";margin-left:2px;opacity:.65;letter-spacing:0}'
+       '#sk-nav .bk{border-right:1px solid rgba(0,0,0,.1)}'
+       '#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}'
+       '#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:15px;padding-right:15px}'
+       '#sk-nav:hover .cur:after,#sk-nav:focus-within .cur:after,#sk-nav.open .cur:after{content:none}'
+       '#sk-nav a:hover,#sk-nav button:hover{filter:brightness(1.12);background-color:#eef2ef}#sk-nav .cur:hover{background:#17302a}'
+       '#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}'
+       '@media (prefers-reduced-motion:reduce){#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}')
+
+
+def page(rel):
+    """回傳 (目前區代號, 返回連結或 None)"""
+    if rel.startswith('www/'):
+        p = rel[4:]
+        if p == 'index.html': return 'www', None
+        if p.startswith('classic/'): return 'classic', None if p == 'classic/index.html' else (W + '/classic/', '資料版')
+        if p.startswith('brand/'): return 'brand', None if p == 'brand/index.html' else (W + '/brand/', '形象版')
+        return 'www', (W + '/', '官網首頁')
+    p = rel[7:]
+    if p in ('index.html', 'm/index.html'): return 'review', None
+    if p.startswith('pm/'): return 'pm', (R + '/', '審查目錄')
+    if p.startswith('brief/'): return 'pm', (R + '/pm/', '專案管理')
+    return 'review', (R + '/', '審查目錄')
+
+
+def block(rel):
+    cur, back = page(rel)
+    svg = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>'
+    h = ''
+    if back: h += f'<a class="bk" href="{back[0]}">{svg("back")}{back[1]}</a>'
+    name = next(n for k, n, _ in LINKS if k == cur)
+    h += f'<button type="button" class="cur" aria-expanded="false" aria-current="page" title="切換網站區">{svg(cur)}{name}</button>'
+    h += ''.join(f'<a class="ot" href="{u}">{svg(k)}{n}</a>' for k, n, u in LINKS if k != cur)
+    extra = '<style>body.prt #sk-nav,body:has(.show,.pv,.ov,.blk) #sk-nav{display:none}</style>' if rel == 'review/brief/index.html' else ''
+    js = ('(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}'
+          'document.body.appendChild(n);var b=n.querySelector(".cur");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});'
+          'document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();')
+    return f'<!--sk-home--><style>{CSS}</style>{extra}<nav id="sk-nav" aria-label="網站導覽">{h}</nav><script>{js}</script><!--/sk-home-->'
+
+
 PAT = re.compile(r'<!--sk-home-->.*?<!--/sk-home-->', re.S)
+OLD = [re.compile(r'<!--\s*skytaxi version switch\s*-->', re.S),
+       re.compile(r'<style>\s*\.sk-ver\{.*?</style>', re.S),
+       re.compile(r'<nav class="sk-ver"[^>]*>.*?</nav>', re.S)]
 n = 0
-for site, block in (('www', WWW), ('review', REV)):
+for site in ('www', 'review'):
     for f in sorted((ROOT / site).rglob('*.html')):
         rel = f.relative_to(ROOT).as_posix()
-        if rel in SKIP: continue
-        s = f.read_text(encoding='utf-8')
-        blk = BRIEF if rel == 'review/brief/index.html' else (block.replace('← 審查目錄', '審查目錄') if rel == 'review/pm/index.html' else block)
-        snip = f'<!--sk-home-->{STYLE}{blk}<script>if(self!==top){{var h=document.getElementById("sk-home");h&&h.remove()}}</script><!--/sk-home-->'
-        if PAT.search(s): s2 = PAT.sub(lambda m: snip, s)
+        s = f.read_text(encoding='utf-8', errors='ignore')
+        if '<html' not in s.lower()[:4000] and '<!doctype' not in s.lower()[:200]: continue
+        t = s
+        for o in OLD: t = o.sub('', t)
+        snip = block(rel)
+        if PAT.search(t): t = PAT.sub(lambda m: snip, t)
         else:
-            i = s.lower().rfind('</body>')
-            s2 = s[:i] + snip + '\n' + s[i:] if i >= 0 else s + '\n' + snip + '\n'
-        if s2 != s: f.write_text(s2, encoding='utf-8'); n += 1; print('updated', rel)
-print(n, 'files')
+            i = t.lower().rfind('</body>')
+            t = t[:i] + snip + '\n' + t[i:] if i >= 0 else t + '\n' + snip + '\n'
+        if t != s: f.write_text(t, encoding='utf-8'); n += 1
+print(n, 'files updated')
