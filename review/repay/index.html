@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>虎頭埤纜車 BOT 案｜還款計畫（金融機構洽談用）</title>
+<title>虎頭埤纜車 BOT 案｜還款計畫</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -105,15 +105,15 @@ a.ph:hover img,.lift:hover .ph img{transform:scale(1.03)}
 
 <header class="band"><div class="wrap">
   <div class="hero" data-enter><div>
-  <h1>還款計畫（金融機構洽談用）</h1>
-  <p class="sub">依投資計畫書第五章財務計畫 V7.14 之資金結構與營運現金流，試算優先債務逐年還本付息與償債保障倍數（DSCR），供與各金融機構洽談聯貸條件。金額單位新臺幣億元。</p>
+  <h1>還款計畫</h1>
+  <p class="sub">依投資計畫書第五章財務計畫 V7.14 之資金結構與營運現金流，試算優先債務逐年還本付息與償債保障倍數（DSCR），供與各類潛在融資對象洽談融資條件；融資對象不限於銀行。金額單位新臺幣億元。</p>
   </div><span class="ph"><img src="img/hero.webp" alt="T2 湖濱旅館站南向湖側退台全景" width="1600" height="900" fetchpriority="high"></span></div>
   <div class="cards" id="cards"></div>
 </div></header>
 
 <section class="band sec"><div class="wrap">
   <div class="sh"><i data-ic="bank" data-tile></i><h2>一、貸款條件</h2></div>
-  <p class="lead">沿用第五章財務模型之融資條件，作為與金融機構洽談之基準；正式條件以雙方簽署之融資文件為準。</p>
+  <p class="lead">沿用第五章財務模型之融資條件，作為與各類融資對象洽談之基準；正式條件以雙方簽署之融資文件為準。</p>
   <table class="terms" id="terms"></table>
 </div></section>
 
@@ -168,8 +168,8 @@ document.getElementById('cards').innerHTML=[
 ].map(c=>`<div class="card lift" style="--c:${c[1]}"><div class="tag">${ICT(c[0],'color:'+c[1])}${c[2]}</div><div class="big">${c[3]}<small>${c[2]==='償債保障'?'倍 最低 DSCR':c[2]==='資金結構'?'億元 總資金需求':'億元 優先債務'}</small></div><dl>${c[4].map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl></div>`).join('');
 const T=[
  ['building','借款人','民間機構（專案公司）'],
- ['bank','優先債務額度',f2(A.debt)+' 億元（建設及資本化成本之 70%），以銀行聯貸辦理'],
- ['users','股東資金','28.90 億元（股本 50%、股東次順位借款 50%），先於聯貸動撥投入'],
+ ['bank','優先債務額度',f2(A.debt)+' 億元（建設及資本化成本之 70%），融資對象不限，可由單一或多家資金提供者承作'],
+ ['users','股東資金','28.90 億元（股本 50%、股東次順位借款 50%），先於優先債務動撥投入'],
  ['percent','利率','年利率 3.70%（第五章 5.1.6）'],
  ['download','動撥','民國 117–121 年依工程進度分次動撥'],
  ['clock','建設期利息','資本化，計入建設及資本化成本'],
@@ -177,10 +177,10 @@ const T=[
  ['calendar','寬限期','興建期 5 年只動撥不還本'],
  ['flag','清償年度',`${last} 年（民國 ${last-1911} 年）`],
  ['shield','償債準備金（DSRA）','首年本息 6 個月'],
- ['report','融資安排費','聯貸額 1%'],
+ ['report','融資安排費','優先債務額 1%'],
  ['seal','分配限制','扣提後 DSCR ≥ 1.20 方可分配股利'],
  ['tree','重置基金','依現金瀑布於償債前提存'],
- ['book','擔保與承諾','營運收入帳戶設質、保險受益、主辦機關、民間機構與融資機構三方直接協議；股東次順位借款受償順位在優先債務之後']
+ ['book','擔保與承諾','營運收入帳戶設質、保險受益、主辦機關、民間機構與融資方三方直接協議；股東次順位借款受償順位在優先債務之後']
 ];
 document.getElementById('terms').innerHTML='<thead><tr><th>項目</th><th>條件</th></tr></thead><tbody>'+T.map(r=>`<tr><td>${IC(r[0])}${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</tbody>';
 function chart(){
