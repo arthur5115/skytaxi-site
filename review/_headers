@@ -1,3 +1,6 @@
 /*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+/atlas/check/dl/*
+  Access-Control-Allow-Origin: *
