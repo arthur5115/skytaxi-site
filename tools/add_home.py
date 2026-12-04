@@ -1,17 +1,16 @@
 # 全站共用導覽（固定左下角，任何頁面、任何時候都出現；可重複執行，已有者更新）
 # 用法：python3 tools/add_home.py
-# 隱藏式：平時只留左下角半透明小圓鈕（≡），滑鼠移上或點按才展開「← 返回」＋目前所在區＋官網／資料版／形象版／審查資料區／專案管理
+# 隱藏式：平時只留左下角半透明小圓鈕（≡），滑鼠移上或點按才展開「← 返回」＋目前所在區＋官網／展示中心／審查資料區／專案管理
 # 同時移除舊的「版本切換」(.sk-ver) 選單，避免兩顆選單疊在一起
 import pathlib, re, json
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W, R = 'https://www.skytaxi.com.tw', 'https://review.skytaxi.com.tw'
-LINKS = [('www', '官網', W + '/'), ('classic', '資料版', W + '/classic/'), ('brand', '形象版', W + '/brand/'),
+LINKS = [('www', '官網', W + '/'), ('media', '展示中心', W + '/media/'),
          ('review', '審查資料區', R + '/'), ('pm', '專案管理', R + '/pm/')]
 ICON = {  # 24 格線性圖示，與審查站圖示系統一致
     'www': '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>',
-    'classic': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-    'brand': '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+    'media': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
     'review': '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'pm': '<rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/>',
     'back': '<path d="M15 5l-7 7 7 7"/>',
@@ -38,8 +37,8 @@ def page(rel):
     if rel.startswith('www/'):
         p = rel[4:]
         if p == 'index.html': return 'www', None
-        if p.startswith('classic/'): return 'classic', None if p == 'classic/index.html' else (W + '/classic/', '資料版')
-        if p.startswith('brand/'): return 'brand', None if p == 'brand/index.html' else (W + '/brand/', '形象版')
+        if p.startswith('media/'): return 'media', (W + '/', '官網首頁')
+        if p.split('/')[0] in ('deck', 'films', 'gallery', 'sim', 'ops', 'opt'): return 'media', (W + '/media/', '展示中心')
         return 'www', (W + '/', '官網首頁')
     p = rel[7:]
     if p in ('index.html', 'm/index.html'): return 'review', None
