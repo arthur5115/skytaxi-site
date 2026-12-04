@@ -1,4 +1,4 @@
-import { bindModelDrag } from "./model-drag.js?v=1.4";
+import { bindModelDrag } from "./model-drag.js?v=1.5";
 import { getLanguage, text as tr, sectionUrl, onLanguageChange } from "./site-language.js?v=1.4";
 import { nodes, spans, total, firstSpan, water, clearancePoints, groundPoints, parts, lineColor,
   railElevation, chainage, decimal, range } from "./model.js?v=1.4";
@@ -340,7 +340,7 @@ function refreshSceneNote(trains, tags) {
   const detail = train ? tr("跟隨 ","Following ") + train.label + " · " + trainStatus(train)
     : state.playing && !visibleTrain ? tr("此視角暫無列車","No trains in this view")
     : !state.playing && ui.scene.dataset.dragMode === "explode"
-      ? tr("右拉展開 · 左拉合攏","Drag right to expand · Left to close") : tr(...viewNotes[state.view]);
+      ? tr("右拉展開 · 左拉合攏 · 右鍵拖曳旋轉","Drag right to expand · Left to close · Right-drag to rotate") : tr(...viewNotes[state.view]);
   const below = state.view === "bottom" || (state.view === "orbit" && state.pitch < -.015 && !state.isolate);
   const note = status + " · " + (below ? tr(...viewNotes.bottom) : detail);
   if (ui["scene-note"].textContent !== note) ui["scene-note"].textContent = note;

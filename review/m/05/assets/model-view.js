@@ -644,6 +644,8 @@ export class StationView {
     const canvas = this.left.canvas;
     let drag;
     canvas.addEventListener('pointerdown', event => {
+      const controls = this.left.controls;
+      if (controls) controls.mouseButtons.RIGHT = (this.state?.mode === 'explode' && this.state.explodeTool !== 'orbit') ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
       if (this.state?.mode !== 'explode' || this.state.explodeTool === 'orbit' || event.shiftKey || event.button !== 0) return;
       if (drag) return;
       drag = {id: event.pointerId, start: event.clientY, spacing: this.state.spacing};

@@ -10,15 +10,16 @@ export function bindModelDrag(surface, controls, {explode, rotate, select}) {
   }
 
   chooseMode("explode");
+  surface.addEventListener("contextmenu", event => event.preventDefault());
   for (const button of buttons) {
     button.addEventListener("click",() => chooseMode(button.dataset.dragMode));
   }
 
   surface.addEventListener("pointerdown", event => {
-    if (gesture || event.button !== 0 || event.target.closest("button, a, input")) return;
+    if (gesture || (event.button !== 0 && event.button !== 2) || event.target.closest("button, a, input")) return;
     gesture = {
       id: event.pointerId, x: event.clientX, y: event.clientY,
-      mode: event.shiftKey ? "rotate" : surface.dataset.dragMode,
+      mode: (event.shiftKey || event.button === 2) ? "rotate" : surface.dataset.dragMode,
       travel: Math.min(360, Math.max(100, surface.clientWidth * .62)),
       moved: false
     };

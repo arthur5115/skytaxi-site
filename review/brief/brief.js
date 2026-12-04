@@ -170,7 +170,19 @@
       if (h === 'home') location.href = location.pathname + '?a=' + o.a; else if (h === 'prev') prev(); else if (h === 'next') next(); else if (h === 'grid') grid(); else if (h === 'pv') pv(); else if (h === 'fs') fs();
     });
     // 點畫面換頁：左側三成回上一頁，其餘往下一頁；按鈕、連結、可放大圖片、燈箱不受影響
+    // 滑鼠左右拖曳換頁（與觸控滑動相同）
+    var sw = null, swDone = false;
+    showEl.addEventListener('dragstart', function (e) { if (e.target.tagName === 'IMG') e.preventDefault(); });
+    showEl.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || e.target.closest('.hud,a,button,input,select,textarea,label,video,iframe,audio,[data-zoom],.lb')) return;
+      if (stage.querySelector('.lb') || ov || blk) return; sw = [e.clientX, e.clientY];
+    });
+    addEventListener('mouseup', function (e) {
+      if (!sw) return; var dx = e.clientX - sw[0], dy = e.clientY - sw[1]; sw = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { swDone = true; (dx < 0 ? next : prev)(); setTimeout(function () { swDone = false; }, 0); }
+    });
     showEl.addEventListener('click', function (e) {
+      if (swDone) return;
       if (e.button !== 0 || e.target.closest('.hud,a,button,input,select,textarea,label,video,iframe,audio,summary,[onclick],[data-zoom],.lb,.nolink')) return;
       if (stage.querySelector('.lb') || ov || blk) return;
       if (window.getSelection && String(window.getSelection()).length) return;

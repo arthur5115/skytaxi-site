@@ -1,5 +1,5 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { StationView, disposeSource } from './model-view.js?v=4';
+import { StationView, disposeSource } from './model-view.js?v=5';
 import { stations } from './stations.js';
 import { features, preferredFloors, stationFloors } from './studio-data.js';
 import { componentCategories, elevationDatum } from './component-catalog.js';
@@ -467,7 +467,7 @@ function framePart(action) {
 
 function updateHint() {
   text('drag-hint', state.mode === 'plan' ? '拖曳平移，雙指或滾輪縮放'
-    : state.mode === 'explode' && state.explodeTool === 'spacing' ? '垂直拖曳拆解，滾輪縮放'
+    : state.mode === 'explode' && state.explodeTool === 'spacing' ? '垂直拖曳拆解，右鍵拖曳旋轉，滾輪縮放'
     : '拖曳旋轉，右鍵平移，滾輪縮放');
 }
 

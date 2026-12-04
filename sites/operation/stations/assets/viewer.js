@@ -1,4 +1,4 @@
-import { bindModelDrag } from "../../assets/model-drag.js?v=1.4";
+import { bindModelDrag } from "../../assets/model-drag.js?v=1.5";
 import { getLanguage, onLanguageChange } from "../../assets/site-language.js?v=1.4";
 import { t1Native } from "./t1-geometry.js";
 
