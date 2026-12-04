@@ -7,7 +7,7 @@ def build():
     S = []
     S.append(f'''<section class="sec" id="idea"><div class="wrap">
 {head('PHILOSOPHY', '讓交通走在樹梢之上，<br>把土地留給湖光山色', '低碳、低擾動的立體交通。')}
-{about_row([(A('route-lake-view'), '纜車跨越湖面示意', '跨湖段　規劃示意'), (A('t1-skywalk'), '天空步道示意', '新化之門　天空步道'), (A('route-forest-view'), '林地段示意', '林地段　規劃示意')])}
+{about_row([(A('route-lake-view'), '纜車跨越湖面示意', '跨湖段　規劃示意'), (A('t1-skywalk'), '上層店廊與光舟下方空間示意', '新化之門　上層店廊'), (A('route-forest-view'), '林地段示意', '林地段　規劃示意')])}
 {subh('交通，也可以是風景的一部分', 'OUR IDEA')}
 {prose(['雲天新能源科技以弦軌運輸系統發展立體交通。車廂懸在上方弦軌之下，跨越湖面與丘陵，地面只需少量墩柱。',
         '少開一條路，少砍一片林，讓湖岸與林地維持原本的樣子；旅客則在樹梢的高度，看見一座城市從未被看見的角度。',
@@ -71,7 +71,7 @@ def build():
         ('../sim/how/', A('t3-station-span-3-4'), '弦軌側視示意', '原理說明', '纜車如何運行', '以側立面動態圖解，說明車廂進出站與往返方式。'),
         ('../sim/classic/', A('route-aerial-hutoupi'), '全線鳥瞰示意', '平面模擬', '全天候隨需發車', '以路線圖呈現 24 小時的發車節奏與載客情形。'),
         ('https://review.skytaxi.com.tw/bim/', A('t3-station-concept'), '湖濱山城站示意', 'BIM 模型', '四站 BIM 互動檢視', 'T1 至 T4 四站 IFC4 模型，可旋轉檢視並查詢構件屬性。'),
-        ('https://review.skytaxi.com.tw/atlas/planning/', A('t1-market-plaza'), '市集廣場示意', '圖冊', '整體規劃與配置圖冊', '112 張規劃圖逐張翻閱、放大，並可下載分冊 PDF。'),
+        ('https://review.skytaxi.com.tw/atlas/planning/', A('t1-market-plaza'), '道路側主入口與南北階梯商店街示意', '圖冊', '整體規劃與配置圖冊', '112 張規劃圖逐張翻閱、放大，並可下載分冊 PDF。'),
         ('https://review.skytaxi.com.tw/', A('t2-public-lobby'), '公共站廳示意', '全部資料', '審查資料區', '全案互動模型、圖說圖冊、舊版與原始檔。')])}
 </div></section>''')
 
