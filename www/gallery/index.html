@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>照片級效果圖庫｜虎頭埤纜車｜Skytaxi 雲天新能源科技</title>
+<meta name="title-en" content="Photoreal renderings | Hutoupi Cable Car | Skytaxi">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,8 +72,8 @@ body.lbopen #sk-home{display:none}
 <body data-skbar>
 <section class="hero" style="background-image:url('full/T1-X02.jpg')"><div class="wrap">
   <div class="kicker">Photorealistic Renderings</div>
-  <h1>虎頭埤纜車　照片級效果圖庫</h1>
-  <p id="lead">T1 新化之門站、T2 湖濱旅館站、T3 湖濱山城站、T4 新化林場站與纜車系統的外觀、公共空間與服務場景。點選任一張可放大檢視、左右切換並下載原尺寸圖檔。</p>
+  <h1 data-en="Hutoupi Cable Car · Photoreal renderings">虎頭埤纜車　照片級效果圖庫</h1>
+  <p id="lead" data-en="Exteriors, public spaces and services at T1 Xinhua Gate, T2 Lakeside Hotel, T3 Lakeside Hill Town, T4 Xinhua Forest and along the line. Click any image to enlarge, browse left and right, and download the full-size file.">T1 新化之門站、T2 湖濱旅館站、T3 湖濱山城站、T4 新化林場站與纜車系統的外觀、公共空間與服務場景。點選任一張可放大檢視、左右切換並下載原尺寸圖檔。</p>
 </div></section>
 <nav class="bar" aria-label="篩選"><div class="wrap" id="chips"></div></nav>
 <main class="wrap" id="list"></main>
@@ -83,36 +84,39 @@ body.lbopen #sk-home{display:none}
     <button class="nv nx" id="nx" aria-label="下一張">›</button>
     <button class="nv x" id="lbx" aria-label="關閉">×</button>
   </div>
-  <div class="cap"><b id="lbid"></b><span id="lbtx"></span><span class="sp"></span><span id="lbn"></span><a id="lbdl" download>下載原圖</a></div>
+  <div class="cap"><b id="lbid"></b><span id="lbtx"></span><span class="sp"></span><span id="lbn"></span><a id="lbdl" download data-en="Download original">下載原圖</a></div>
 </div>
 <script src="data.js"></script>
 <script>
 (function(){
-var G=window.GALLERY, S=G.stations, items=G.items, cur='all', view=[], idx=0;
+var GL={"纜車系統": ["Cable car system", "ロープウェイシステム"], "T1 新化之門站": ["T1 Xinhua Gate", "T1 新化之門駅"], "T2 湖濱旅館站": ["T2 Lakeside Hotel", "T2 湖畔ホテル駅"], "T3 湖濱山城站": ["T3 Lakeside Hill Town", "T3 湖畔の山の町駅"], "T4 新化林場站": ["T4 Xinhua Forest", "T4 新化林場駅"], "基地與到站辨識": ["Site and arrival", "敷地と到着"], "光舟外觀與構造材質": ["Light vessel: form, structure and materials", "光舟の外観・構造・素材"], "南北階梯商店街": ["North and south stepped shopping streets", "南北の階段商店街"], "月台、通廊與天空步道": ["Platform, concourse and skywalk", "ホーム・通路・スカイウォーク"], "旅服與公共服務": ["Visitor and public services", "旅行者サービスと公共サービス"], "無障礙、疏散與營運維護": ["Accessibility, evacuation and maintenance", "バリアフリー・避難・保守"], "健康生活與醫事概念候選": ["Healthy living and medical concepts (options)", "健康生活と医療コンセプト（候補）"], "基地與建築外觀": ["Site and exterior", "敷地と建築外観"], "到達與入口": ["Arrival and entrance", "到着とエントランス"], "公共站廳與迎賓交誼": ["Public hall and lounge", "公共ホールとラウンジ"], "文化公共翼與教育交流": ["Cultural wing and learning", "文化ウィングと学び"], "客房與私人露台": ["Guest rooms and private terraces", "客室とプライベートテラス"], "餐飲與茶席": ["Dining and tea", "飲食と茶席"], "健康休憩與生活服務": ["Wellness and everyday services", "ウェルネスと生活サービス"], "站層乘車與轉乘": ["Station level, boarding and transfer", "駅階の乗車と乗り換え"], "後勤房務與廚務": ["Back of house: housekeeping and kitchen", "バックヤード：客室管理と厨房"], "無障礙安全與維護": ["Accessibility, safety and maintenance", "バリアフリー・安全・保守"], "基地量體與外觀": ["Site, massing and exterior", "敷地・ボリューム・外観"], "大廳與森系公共空間": ["Lobby and forest-themed public spaces", "ロビーと森をテーマにした公共空間"], "典型客房與住宿動線": ["Typical rooms and guest circulation", "標準客室と宿泊動線"], "公共餐飲與商業": ["Public dining and retail", "飲食と商業"], "宴會會議與企業活動": ["Banquets, meetings and corporate events", "宴会・会議・企業イベント"], "婚禮與儀式": ["Weddings and ceremonies", "婚礼と儀式"], "XR_沉浸式樂園": ["XR immersive park", "XR没入型パーク"], "SPA_健身與健康旅居候選": ["Spa, fitness and wellness stays (options)", "スパ・フィットネス・ウェルネス滞在（候補）"], "車站與旅館轉乘": ["Station-to-hotel transfer", "駅とホテルの乗り換え"], "營運後勤與公共友善配套": ["Back of house and visitor-friendly facilities", "運営バックヤードと利用者向け設備"], "建築材料與構造特寫": ["Materials and structural details", "建築素材と構造のディテール"], "林場驛站迎賓與等候": ["Forest station: welcome and waiting", "林場駅の出迎えと待合"], "垂直交通與跨層導引": ["Vertical circulation and wayfinding", "縦動線と階層案内"], "中間層與林間平台": ["Middle level and forest platform", "中間階と森のデッキ"], "林冠展示與觀景": ["Canopy exhibition and viewpoints", "樹冠の展示と展望"], "環境教育與親子體驗": ["Environmental education and family activities", "環境教育と親子体験"], "可撤收策展與活動候選": ["Removable exhibitions and events (options)", "撤去可能な展示とイベント（候補）"], "環境保護與低干擾細節": ["Environmental protection and low-impact details", "環境保護と低負荷のディテール"], "路線與支承": ["Route and supports", "路線と支柱"], "全部": ["All", "すべて"], "張": ["images", "枚"], "跳到分組…": ["Jump to group…", "グループへ移動…"], "跳到分組": ["Jump to group", "グループへ移動"], "時段版本": ["time-of-day version", "時間帯バージョン"], "圖號末碼 V01／V02 為同一場景之不同時段或光線版本。": ["Suffixes V01 / V02 mark the same scene at a different time of day or light.", "番号末尾のV01／V02は、同じ場面の時間帯や光の違うバージョンです。"], "共 {n} 張。": ["{n} images in total.", "全{n}枚。"]};function L(z){var l=window.SKY&&SKY.lang?SKY.lang():'zh';if(l==='zh'||!GL[z])return z;return GL[z][l==='en'?0:1]}
+var G=window.GALLERY, S0=G.stations, S={}, items=G.items, cur='all', view=[], idx=0;
+function relabel(){Object.keys(S0).forEach(function(k){S[k]=L(S0[k])})} relabel();
 var chips=document.getElementById('chips'), list=document.getElementById('list');
 function cnt(st){return items.filter(function(d){return st==='all'||d.st===st}).length}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var st=['all'].concat(G.order.filter(function(s){return cnt(s)}));
-chips.innerHTML=st.map(function(s){return '<button class="chip" data-s="'+s+'" aria-pressed="false">'+(s==='all'?'全部':esc(S[s]))+'<small>'+cnt(s)+'</small></button>'}).join('')+'<select id="jump" aria-label="跳到分組"></select>';
-document.getElementById('lead').insertAdjacentHTML('beforeend','共 '+items.length+' 張。');
+function buildChips(){chips.innerHTML=st.map(function(s){return '<button class="chip" data-s="'+s+'" aria-pressed="false">'+(s==='all'?L('全部'):esc(S[s]))+'<small>'+cnt(s)+'</small></button>'}).join('')+'<select id="jump" aria-label="'+L('跳到分組')+'"></select>';}
+buildChips();
+var leadN=document.createElement('p');leadN.id='leadN';leadN.style.margin='6px 0 0';document.getElementById('lead').after(leadN);function leadTx(){leadN.textContent=L('共 {n} 張。').replace('{n}',items.length)} leadTx();
 function render(){
   view=items.filter(function(d){return cur==='all'||d.st===cur});
-  var h='', i=0, jump='<option value="">跳到分組…</option>';
+  var h='', i=0, jump='<option value="">'+L('跳到分組…')+'</option>';
   G.order.forEach(function(s){
     var a=view.filter(function(d){return d.st===s}); if(!a.length) return;
-    h+='<section class="stn"><h2>'+esc(S[s])+'<small>'+a.length+' 張</small></h2>';
+    h+='<section class="stn"><h2>'+esc(S[s])+'<small>'+a.length+' '+L('張')+'</small></h2>';
     var groups=[]; a.forEach(function(d){if(groups.indexOf(d.g)<0) groups.push(d.g)});
     groups.forEach(function(g,k){
       var b=a.filter(function(d){return d.g===g}), gid='g-'+s+'-'+k;
-      jump+='<option value="'+gid+'">'+esc(S[s]+'｜'+g)+'</option>';
-      h+='<div class="grp" id="'+gid+'"><h3>'+esc(g)+'<small>'+b.length+' 張</small></h3><div class="grid">';
-      b.forEach(function(d){d._i=i++; h+='<button class="tile" data-i="'+d._i+'" aria-label="'+esc(d.id+' '+g)+'"><img loading="lazy" decoding="async" src="th/'+d.id+'.jpg" alt="'+esc(S[s]+' '+g+' '+d.id)+'" width="640" height="360"><span>'+esc(d.id)+'</span></button>'});
+      jump+='<option value="'+gid+'">'+esc(S[s]+'｜'+L(g))+'</option>';
+      h+='<div class="grp" id="'+gid+'"><h3>'+esc(L(g))+'<small>'+b.length+' '+L('張')+'</small></h3><div class="grid">';
+      b.forEach(function(d){d._i=i++; h+='<button class="tile" data-i="'+d._i+'" aria-label="'+esc(d.id+' '+L(g))+'"><img loading="lazy" decoding="async" src="th/'+d.id+'.jpg" alt="'+esc(S[s]+' '+L(g)+' '+d.id)+'" width="640" height="360"><span>'+esc(d.id)+'</span></button>'});
       h+='</div></div>';
     });
     h+='</section>';
   });
   view.sort(function(x,y){return x._i-y._i});
-  list.innerHTML=h+'<p class="foot">圖號末碼 V01／V02 為同一場景之不同時段或光線版本。</p>';
+  list.innerHTML=h+'<p class="foot">'+L('圖號末碼 V01／V02 為同一場景之不同時段或光線版本。')+'</p>';
   document.getElementById('jump').innerHTML=jump;
   [].forEach.call(chips.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',c.dataset.s===cur)});
 }
@@ -120,8 +124,8 @@ chips.addEventListener('click',function(e){var c=e.target.closest('.chip'); if(!
 chips.addEventListener('change',function(e){if(e.target.id!=='jump'||!e.target.value) return; document.getElementById(e.target.value).scrollIntoView({behavior:'smooth'}); e.target.value=''});
 list.addEventListener('click',function(e){var t=e.target.closest('.tile'); if(t) open(+t.dataset.i)});
 var lb=document.getElementById('lb'), im=document.getElementById('lbimg'), last=null;
-function show(){var d=view[idx]; im.src='full/'+d.id+'.jpg'; im.alt=S[d.st]+' '+d.g+' '+d.id;
-  document.getElementById('lbid').textContent=d.id; document.getElementById('lbtx').textContent=S[d.st]+'｜'+d.g+(d.var?'｜時段版本 V0'+d.var:'');
+function show(){var d=view[idx]; im.src='full/'+d.id+'.jpg'; im.alt=S[d.st]+' '+L(d.g)+' '+d.id;
+  document.getElementById('lbid').textContent=d.id; document.getElementById('lbtx').textContent=S[d.st]+'｜'+L(d.g)+(d.var?'｜'+L('時段版本')+' V0'+d.var:'');
   document.getElementById('lbn').textContent=(idx+1)+' / '+view.length; var a=document.getElementById('lbdl'); a.href='full/'+d.id+'.jpg'; a.setAttribute('download','虎頭埤纜車_'+d.id+'.jpg');
   history.replaceState(null,'','#'+d.id);
   [idx-1,idx+1].forEach(function(j){if(view[j]){var p=new Image(); p.src='full/'+view[j].id+'.jpg'}});
@@ -139,10 +143,12 @@ addEventListener('mouseup',function(e){if(mx===null)return; var dx=e.clientX-mx;
 lb.addEventListener('click',function(e){if(swiped){e.stopPropagation();e.preventDefault()}},true);
 lb.addEventListener('dragstart',function(e){e.preventDefault()});
 render();
+document.addEventListener('skylang',function(){relabel();buildChips();leadTx();render();if(lb.classList.contains('on'))show()});
 var h=location.hash.slice(1); if(h){var j=view.findIndex(function(d){return d.id===h}); if(j>=0) open(j)}
 })();
 </script>
 <!--sk-home--><style>#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.55;transition:opacity .2s,box-shadow .2s}#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}#sk-nav a:hover,#sk-nav .tg:hover{background-color:#eef2ef}#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}</style><nav id="sk-nav" aria-label="網站導覽"><button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="ot" href="https://www.skytaxi.com.tw/media/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>展示中心</a><span class="ot cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>展示中心</span><a class="ot" href="https://www.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>官網</a><a class="ot" href="https://review.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>審查資料區</a><a class="ot" href="https://review.skytaxi.com.tw/pm/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>專案管理</a></nav><script>(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script><!--/sk-home-->
+<script src="/v2/ja.js?v=2"></script>
 <script src="/v3/site.js?v=1"></script>
 </body>
 </html>

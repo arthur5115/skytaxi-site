@@ -32,6 +32,94 @@
   // 其他分頁或 iframe 改語言時同步
   addEventListener('storage', function (e) { if (e.key === KEY) document.dispatchEvent(new CustomEvent('skylang', { detail: e.newValue })); });
 
+
+  // ── 0. 非 v2 頁（工具頁）的三語切換：[data-en] / [data-en-alt] / [data-en-title] / img[data-src-en|ja]，日文取 SKY_JA ──
+  var HTML_LANG = { zh: 'zh-Hant-TW', en: 'en', ja: 'ja' };
+  function ja(en) { var d = window.SKY_JA || {}; return Object.prototype.hasOwnProperty.call(d, en) ? d[en] : en; }
+  window.SKY.tr = function (zh, en, jp) { var l = lang(); return l === 'en' ? en : l === 'ja' ? (jp || ja(en)) : zh; };
+  var zhTitle = document.title;
+  function applyI18n() {
+    if (document.querySelector('.top .lang button[data-l]')) return; // v2.js 頁面由 v2.js 處理文字
+    var l = lang(); document.documentElement.lang = HTML_LANG[l] || 'zh-Hant-TW';
+    if (l === 'ja' && !document.getElementById('sk-jpf')) { var k = document.createElement('link'); k.id = 'sk-jpf'; k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;900&display=swap'; document.head.appendChild(k); }
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.dataset.zh === undefined) el.dataset.zh = el.innerHTML;
+      el.innerHTML = l === 'zh' ? el.dataset.zh : l === 'en' ? el.dataset.en : (el.dataset.ja || ja(el.dataset.en));
+    });
+    document.querySelectorAll('[data-en-alt]').forEach(function (el) {
+      if (el.dataset.zhAlt === undefined) el.dataset.zhAlt = el.alt;
+      el.alt = l === 'zh' ? el.dataset.zhAlt : l === 'en' ? el.dataset.enAlt : ja(el.dataset.enAlt);
+    });
+    document.querySelectorAll('[data-en-title]').forEach(function (el) {
+      if (el.dataset.zhTitle === undefined) el.dataset.zhTitle = el.title;
+      el.title = l === 'zh' ? el.dataset.zhTitle : l === 'en' ? el.dataset.enTitle : ja(el.dataset.enTitle);
+    });
+    var te = document.querySelector('meta[name="title-en"]');
+    if (te) document.title = l === 'zh' ? zhTitle : l === 'en' ? te.content : ja(te.content);
+  }
+
+  // ── 0b. 動態頁面翻譯器：以中文原文為鍵（window.SKY_DICT = {中文:[英文,日文]}；window.SKY_PAT = [[正規式, 英文, 日文]]）
+  //     監看 DOM 變動，將文字節點與 title / aria-label / placeholder 依語言替換；切回中文即還原 ──
+  var ORIG = new WeakMap(), ATTR = ['title', 'aria-label', 'placeholder'], busy = false, mo = null;
+  function dictTr(z, l) {
+    var D = window.SKY_DICT || {}, k = z.trim(); if (!k) return null;
+    var i = l === 'en' ? 0 : 1, lead = z.slice(0, z.indexOf(k)), tail = z.slice(z.indexOf(k) + k.length);
+    if (D[k]) return lead + (D[k][i] || D[k][0]) + tail;
+    var P = window.SKY_PAT || [];
+    for (var j = 0; j < P.length; j++) { var m = k.match(P[j][0]); if (m) { var r = l === 'en' ? P[j][1] : (P[j][2] || P[j][1]); return lead + (typeof r === 'function' ? r(m, l) : k.replace(P[j][0], r)) + tail; } }
+    var F = window.SKY_FRAG; if (F) { var o = k, hit = false; F.forEach(function (f) { if (o.indexOf(f[0]) >= 0) { o = o.split(f[0]).join(l === 'en' ? f[1] : (f[2] || f[1])); hit = true; } }); if (hit) return lead + o + tail; }
+    return null;
+  }
+  function trText(n, l) {
+    if (!ORIG.has(n)) { if (!/[一-鿿]/.test(n.nodeValue)) return; ORIG.set(n, n.nodeValue); }
+    var z = ORIG.get(n), v = l === 'zh' ? z : (dictTr(z, l) || z);
+    if (n.nodeValue !== v) n.nodeValue = v;
+  }
+  function trEl(el, l) {
+    ATTR.forEach(function (a) {
+      var key = 'skz_' + a.replace('-', '');
+      if (el.hasAttribute(a)) {
+        if (el.dataset[key] === undefined) { var v0 = el.getAttribute(a); if (!/[一-鿿]/.test(v0)) return; el.dataset[key] = v0; }
+        var z = el.dataset[key], v = l === 'zh' ? z : (dictTr(z, l) || z); if (el.getAttribute(a) !== v) el.setAttribute(a, v);
+      }
+    });
+  }
+  function walk(root, l) {
+    if (root.nodeType === 3) { trText(root, l); return; }
+    if (root.nodeType !== 1 || root.closest && root.closest('script,style,#sk-nav,[data-en],[data-sk-skip]')) return;
+    trEl(root, l);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: function (x) {
+      if (x.nodeType === 1) return x.matches('script,style,#sk-nav,[data-en],[data-sk-skip]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var x; while ((x = w.nextNode())) { if (x.nodeType === 3) trText(x, l); else trEl(x, l); }
+  }
+  function runDict() {
+    if (!window.SKY_DICT) return;
+    var l = lang(); busy = true; walk(document.body, l); if (mo) mo.takeRecords(); busy = false;
+    var td = window.SKY_DICT[zhTitle]; if (td) document.title = l === 'zh' ? zhTitle : (l === 'en' ? td[0] : td[1] || td[0]);
+    if (!mo) {
+      mo = new MutationObserver(function (ms) {
+        if (busy) return; var l2 = lang(); if (l2 === 'zh') { ms.forEach(function (m) { if (m.type === 'characterData') ORIG.delete(m.target); }); return; }
+        busy = true;
+        ms.forEach(function (m) {
+          if (m.type === 'characterData') { ORIG.delete(m.target); trText(m.target, l2); }
+          else if (m.type === 'attributes') { var el = m.target, k = 'skz_' + m.attributeName.replace('-', ''); delete el.dataset[k]; trEl(el, l2); }
+          else m.addedNodes.forEach(function (n) { walk(n, l2); });
+        });
+        mo.takeRecords(); busy = false;
+      });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+    }
+  }
+  // 依語言換圖（所有頁面）：img[data-src-en] / [data-src-ja]
+  function swapImg() {
+    var l = lang();
+    document.querySelectorAll('img[data-src-en],img[data-src-ja]').forEach(function (im) {
+      if (im.dataset.srcZh === undefined) im.dataset.srcZh = im.getAttribute('src');
+      var u = l === 'zh' ? im.dataset.srcZh : (im.dataset['src' + (l === 'en' ? 'En' : 'Ja')] || im.dataset.srcEn || im.dataset.srcZh);
+      if (im.getAttribute('src') !== u) { im.removeAttribute('srcset'); im.src = u; }
+    });
+  }
   var css = document.createElement('style');
   css.textContent =
     '.sk-fsov{position:fixed;inset:0;z-index:2147483640;background:#0b1714;display:flex}' +
@@ -178,10 +266,10 @@
   });
 
   // 語言改變時更新本元件文字
-  document.addEventListener('skylang', function () { bar(); var b = document.querySelector('.sk-tourbtn span'); if (b) b.textContent = t('tour'); });
+  document.addEventListener('skylang', function () { applyI18n(); swapImg(); runDict(); bar(); var b = document.querySelector('.sk-tourbtn span'); if (b) b.textContent = t('tour'); });
   // 官網頁首的語言鍵也同步 sky-lang 事件
   document.addEventListener('click', function (e) { var b = e.target.closest('.top .lang button[data-l]'); if (b) setTimeout(function () { document.dispatchEvent(new CustomEvent('skylang', { detail: b.dataset.l })); }, 0); });
 
-  function init() { bar(); tourBtn(); }
+  function init() { applyI18n(); swapImg(); runDict(); bar(); tourBtn(); if (lang() !== 'zh') document.dispatchEvent(new CustomEvent('skylang', { detail: lang() })); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
