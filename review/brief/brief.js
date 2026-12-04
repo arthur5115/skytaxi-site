@@ -169,6 +169,13 @@
       var b = e.target.closest('button'); if (!b) return; var h = b.getAttribute('data-h');
       if (h === 'home') location.href = location.pathname + '?a=' + o.a; else if (h === 'prev') prev(); else if (h === 'next') next(); else if (h === 'grid') grid(); else if (h === 'pv') pv(); else if (h === 'fs') fs();
     });
+    // 點畫面換頁：左側三成回上一頁，其餘往下一頁；按鈕、連結、可放大圖片、燈箱不受影響
+    showEl.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.target.closest('.hud,a,button,input,select,textarea,label,video,iframe,audio,summary,[onclick],[data-zoom],.lb,.nolink')) return;
+      if (stage.querySelector('.lb') || ov || blk) return;
+      if (window.getSelection && String(window.getSelection()).length) return;
+      (e.clientX < innerWidth * 0.3 ? prev : next)();
+    });
     if (bc) bc.onmessage = function (m) { var d = m.data || {}; if (d.t === 'go' && d.i !== cur) go(d.i, true); if (d.t === 'nav') { d.d > 0 ? next() : prev(); } if (d.t === 'hello') bc.postMessage({ t: 'go', i: cur }); if (d.t === 'appx') jumpAppx(d.code); };
     addEventListener('resize', fit); fit();
     go(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1), false);
