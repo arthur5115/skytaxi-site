@@ -151,3 +151,19 @@ select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-
 .hs-poem{max-width:52em;margin:-4px 0 28px;font-size:16.5px;line-height:1.9;color:var(--sub)}
 .hs-poem b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 @media print{.ops-now{display:none}}
+/* 首頁：車廂規格、低擾動做法 */
+.spec{list-style:none;margin:22px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
+.spec li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(16,40,34,.12);font-size:14.5px;font-weight:600;color:var(--ink)}
+.spec li::before{content:"";width:7px;height:7px;border-radius:50%;background:#b98a3b}
+.photo .glead{max-width:46em;margin:-8px 0 36px;font-size:18px;line-height:1.85;opacity:.92}
+.photo .ways-h{margin:44px 0 16px;font-size:20px;color:#f0c674}
+.photo .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.photo .ways>div{border-left:2px solid rgba(240,198,116,.6);padding-left:16px}
+.photo .ways b{font-size:17px}
+.photo .ways p{margin:6px 0 0;font-size:15px;line-height:1.7;opacity:.88}
+.tl-lead{margin:0 0 34px;max-width:52em;font-size:16px;line-height:1.8;opacity:.85}
+#design .mcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+#design .mcard .b{padding:20px 20px 22px}
+#design .mcard h3{font-size:19px}
+#design .mcard .act a,#design .mcard .act button{padding:10px 13px}
+#design .mcard .act a,#design .mcard .act button{white-space:nowrap;font-size:14px}

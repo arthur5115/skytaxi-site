@@ -62,6 +62,15 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
 
   // ── 0b. 動態頁面翻譯器：以中文原文為鍵（window.SKY_DICT = {中文:[英文,日文]}；window.SKY_PAT = [[正規式, 英文, 日文]]）
   //     監看 DOM 變動，將文字節點與 title / aria-label / placeholder 依語言替換；切回中文即還原 ──
+  // 共用介面標籤（aria-label／title）三語對照；各頁自己的 SKY_DICT 優先
+  window.SKY_DICT = Object.assign({
+    '主選單': ['Main menu', 'メインメニュー'], '關鍵數字': ['Key figures', '主要な数字'], '開啟纜車營運儀表板': ['Open the operations dashboard', '運行ダッシュボードを開く'],
+    '看纜車如何運行': ['See how the cable car runs', 'ロープウェイの運行のしくみを見る'], '專案概要': ['Project summary', '事業概要'], '本頁分組': ['Sections on this page', 'このページの分類'],
+    '效果圖庫：T4 新化林場站': ['Renderings: T4 Xinhua Forest Station', '完成予想図：T4 新化林場駅'], '效果圖庫：T1 天空步道': ['Renderings: T1 skywalk', '完成予想図：T1 スカイウォーク'],
+    '效果圖庫：T2 湖濱旅館站': ['Renderings: T2 Lakeside Hotel Station', '完成予想図：T2 湖畔ホテル駅'], '效果圖庫：T1 鳥瞰': ['Renderings: T1 aerial view', '完成予想図：T1 鳥瞰'],
+    '篩選': ['Filter', '絞り込み'], '效果圖檢視': ['Rendering viewer', '完成予想図ビューア'], '上一張': ['Previous image', '前の画像'], '下一張': ['Next image', '次の画像'],
+    '關閉': ['Close', '閉じる'], '時刻': ['Time', '時刻'], '網站導覽': ['Site navigation', 'サイトナビ']
+  }, window.SKY_DICT || {});
   var ORIG = new WeakMap(), ATTR = ['title', 'aria-label', 'placeholder', 'alt'], busy = false, mo = null;
   function dictTr(z, l) {
     var D = window.SKY_DICT || {}, k = z.trim(); if (!k) return null;

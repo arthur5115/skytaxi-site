@@ -366,7 +366,7 @@ function cycleHS(){if(!hsHold&&PLAY)setHS((hsIdx+1)%HS.length);}
 function applyText(){
   document.documentElement.lang=L==='zh'?'zh-Hant':L;
   document.getElementById('tH').textContent=t('h');document.getElementById('tP').innerHTML=t('p');
-  document.getElementById('bLang').textContent=({zh:'English',en:'日本語',ja:'中文'})[L];document.getElementById('bFs').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[L];
+  document.getElementById('bLang').textContent=({zh:'English',en:'日本語',ja:'中文'})[L];document.getElementById('scene').setAttribute('aria-label',({zh:'虎頭埤纜車側立面動態示意',en:'Animated side elevation of the Hutoupi Cable Car',ja:'虎頭埤ロープウェイ側面図アニメーション'})[L]);document.getElementById('bFs').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[L];
   document.getElementById('bNight').textContent=NIGHT?t('day'):t('night');
   document.getElementById('bPlay').textContent=PLAY?t('play'):t('pause');
   if(G.stLab) G.stLab.forEach((e,i)=>e.textContent=t('st')[i]);

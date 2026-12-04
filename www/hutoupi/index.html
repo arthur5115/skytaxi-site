@@ -518,7 +518,7 @@ const img=(f,alt,cls)=>`<img src="img/${f}" alt="${alt}" data-zoom loading="lazy
 function heroHome(){
   const t=L(), h=t.hero[time];
   return `<header class="hero"><img class="bg" src="img/${HERO_IMG[time]}" alt="${h[0]}">
-  <div class="times" role="group" aria-label="四時">${Object.keys(t.times).map(k=>`<button type="button" data-time="${k}" aria-pressed="${k===time}">${t.times[k]}</button>`).join('')}</div>
+  <div class="times" role="group" aria-label="${window.__HTP_TIMES||'四時'}">${Object.keys(t.times).map(k=>`<button type="button" data-time="${k}" aria-pressed="${k===time}">${t.times[k]}</button>`).join('')}</div>
   <div class="cap"><div class="wrap"><div class="line">${t.heroLine}</div><h1>${h[0]}</h1><p class="sub">${h[1]}</p>
   <div class="acts"><a class="cta" href="#ride">${t.heroBtn1}</a><a class="cta ghost" href="#plan">${t.heroBtn2}</a></div></div></div></header>`;
 }
@@ -709,6 +709,7 @@ const ROUTES={home,ride,stations,stay,eat,events,plan:planPage,visit,t1:()=>stat
 function render(keepScroll){
   const t=L(); let h=(location.hash||'#home').slice(1); if(!ROUTES[h]) h='home';
   document.documentElement.lang={zh:'zh-Hant',en:'en',ja:'ja'}[lang];
+  { const A={zh:['主選單','虎頭埤纜車 首頁','四時'],en:['Main menu','Hutoupi Cable Car home','Time of day'],ja:['メインメニュー','虎頭埤ロープウェイ ホーム','時間帯']}[lang]; document.querySelector('nav.nav').setAttribute('aria-label',A[0]); document.querySelector('nav.nav .brand').setAttribute('aria-label',A[1]); window.__HTP_TIMES=A[2]; }
   $('#brandName').textContent=t.brand; $('#navCta').textContent=t.cta;
   $$('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   const cur=h.startsWith('t')&&h.length===2?'stations':h;
