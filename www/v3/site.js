@@ -41,11 +41,11 @@
     '.sk-tourbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 14px/1 "Noto Sans TC",sans-serif;cursor:pointer;white-space:nowrap}' +
     '.sk-tourbtn:hover{background:rgba(255,255,255,.12)}' +
     '.sk-tourbtn svg,.sk-hud svg,.sk-fsov svg,#sk-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}' +
-    'html.sk-tour,html.sk-tour body{scroll-snap-type:y mandatory;overflow-y:auto}' +
+    'html.sk-tour{scroll-snap-type:y proximity}' +
     'html.sk-tour .top,html.sk-tour #sk-nav,html.sk-tour #sk-bar{display:none!important}' +
     'html.sk-tour .sk-slide{scroll-snap-align:start;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}' +
     'html.sk-tour .hero{min-height:100vh}' +
-    '.sk-hud{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483641;display:none;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(15,32,27,.88);color:#fff;font:600 14px/1 "Noto Sans TC",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);opacity:.4;transition:opacity .2s}' +
+    '.sk-hud{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483641;display:none;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(15,32,27,.88);color:#fff;font:600 14px/1 "Noto Sans TC",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);opacity:.8;transition:opacity .2s}' +
     '.sk-hud:hover,.sk-hud:focus-within{opacity:1}' +
     'html.sk-tour .sk-hud{display:inline-flex}' +
     '.sk-hud button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:#fff;font:inherit;padding:10px 14px;border-radius:999px;cursor:pointer}' +
@@ -126,10 +126,17 @@
     slides.forEach(function (s, i) { if (s.offsetTop <= y) k = i; }); return k;
   }
   function go(i) { idx = Math.max(0, Math.min(slides.length - 1, i)); slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' }); count(); }
+  function step(d) {
+    var i = cur(), s = slides[i];
+    if (d > 0 && s && s.getBoundingClientRect().bottom > innerHeight + 40) { scrollBy({ top: innerHeight * 0.85, behavior: 'smooth' }); idx = i; count(); return; }
+    if (d < 0 && s && s.getBoundingClientRect().top < -40) { scrollBy({ top: -innerHeight * 0.85, behavior: 'smooth' }); idx = i; count(); return; }
+    go(i + d);
+  }
   function count() { if (hud) hud.querySelector('.n').textContent = (idx + 1) + ' / ' + slides.length; }
+  addEventListener('scroll', function () { if (document.documentElement.classList.contains('sk-tour')) { idx = cur(); count(); } }, { passive: true });
   function stopAuto() { clearInterval(timer); timer = null; if (hud) { var a = hud.querySelector('.au'); a.classList.remove('on'); a.innerHTML = IC.play + '<span>' + t('auto') + '</span>'; } }
   function startAuto() {
-    timer = setInterval(function () { if (idx >= slides.length - 1) { stopAuto(); return; } go(idx + 1); }, 8000);
+    timer = setInterval(function () { var i = cur(); if (i >= slides.length - 1 && slides[i].getBoundingClientRect().bottom <= innerHeight + 40) { stopAuto(); return; } step(1); }, 8000);
     var a = hud.querySelector('.au'); a.classList.add('on'); a.innerHTML = IC.pause + '<span>' + t('pause') + '</span>';
   }
   function tourOn() {
@@ -140,8 +147,8 @@
       hud.innerHTML = '<button class="pv" type="button">' + IC.l + '<span></span></button><span class="n"></span><button class="nx" type="button"><span></span>' + IC.r + '</button>' +
         '<button class="au" type="button"></button><button class="ex" type="button">' + IC.x + '<span></span></button>';
       document.body.appendChild(hud);
-      hud.querySelector('.pv').onclick = function (e) { e.stopPropagation(); stopAuto(); go(cur() - 1); };
-      hud.querySelector('.nx').onclick = function (e) { e.stopPropagation(); stopAuto(); go(cur() + 1); };
+      hud.querySelector('.pv').onclick = function (e) { e.stopPropagation(); stopAuto(); step(-1); };
+      hud.querySelector('.nx').onclick = function (e) { e.stopPropagation(); stopAuto(); step(1); };
       hud.querySelector('.au').onclick = function (e) { e.stopPropagation(); timer ? stopAuto() : startAuto(); };
       hud.querySelector('.ex').onclick = function (e) { e.stopPropagation(); fsExit(); tourOff(); };
     }
@@ -160,14 +167,14 @@
   addEventListener('keydown', function (e) {
     if (!document.documentElement.classList.contains('sk-tour') || e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(k) >= 0) { e.preventDefault(); stopAuto(); go(cur() + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(k) >= 0) { e.preventDefault(); stopAuto(); go(cur() - 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(k) >= 0) { e.preventDefault(); stopAuto(); step(1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(k) >= 0) { e.preventDefault(); stopAuto(); step(-1); }
     else if (k === 'Home') { e.preventDefault(); go(0); } else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
   });
   document.addEventListener('click', function (e) {
     if (!document.documentElement.classList.contains('sk-tour')) return;
     if (e.target.closest('a,button,input,select,textarea,video,iframe,summary,label,.sk-hud,[data-zoom]')) return;
-    stopAuto(); go(cur() + (e.clientX < innerWidth * 0.3 ? -1 : 1));
+    stopAuto(); step(e.clientX < innerWidth * 0.3 ? -1 : 1);
   });
 
   // 語言改變時更新本元件文字
