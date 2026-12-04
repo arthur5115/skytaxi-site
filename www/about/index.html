@@ -144,6 +144,17 @@
 .exts>div{border:1.5px dashed #b9c6c1;border-radius:12px;padding:12px 14px;text-align:center}
 .exts b{display:block;font-size:14.5px;color:var(--ink)}.exts small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
 .legend{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}.legend .ph{margin:0}.legend .lg-t{font-size:13.5px;color:var(--mute);margin-left:6px}
+
+.abtabs{position:sticky;top:72px;z-index:15;background:rgba(246,248,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.abtabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.abtabs a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px 20px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;transition:background .2s,border-color .2s}
+.abtabs a .ti{grid-row:1/3;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--lake)}
+.abtabs a span{font-weight:700;font-size:16.5px}
+.abtabs a small{font-size:12.5px;color:var(--mute)}
+.abtabs a:hover{background:#fff}
+.abtabs a.on{border-bottom-color:var(--wood);background:#fff}
+.abtabs a.on .ti{color:var(--wood)}
+[data-grp]{scroll-margin-top:150px}
 </style>
 </head>
 <body>
@@ -177,7 +188,14 @@
 </div>
 </section>
 
-<section class="wrap sec" id="intro">
+<nav class="abtabs" aria-label="本頁分組">
+<div class="wrap">
+<a href="#intro" data-g="g1"><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-en="About us">關於我們</span><small data-en="Profile · History · Founder · Team · Organisation">簡介・沿革・創辦人・團隊・組織</small></a>
+<a href="#spv" data-g="g2"><svg class="ti" viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg><span data-en="Partnership">合作與洽詢</span><small data-en="Project company · Partners · Letter of intent">專案公司・夥伴・意願書</small></a>
+<a href="#visit" data-g="g3"><svg class="ti" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg><span data-en="Manufacturer">原廠合作</span><small data-en="Site visit · Press · Concept proposal">參訪・報導・概念提案</small></a>
+</div>
+</nav>
+<section class="wrap sec" id="intro" data-grp="g1">
 <p class="eyebrow">COMPANY</p>
 <h2 class="h" data-en="Who we are">公司簡介</h2>
 <div class="ab-intro">
@@ -206,7 +224,7 @@
 </div>
 </section>
 
-<section class="pale" id="history">
+<section class="pale" id="history" data-grp="g1">
 <div class="wrap">
 <p class="eyebrow">MILESTONES</p>
 <h2 class="h" data-en="Our history">發展沿革</h2>
@@ -228,7 +246,7 @@
 </div>
 </section>
 
-<section class="wrap sec" id="founder">
+<section class="wrap sec" id="founder" data-grp="g1">
 <p class="eyebrow">FOUNDER</p>
 <h2 class="h" data-en="Founder">創辦人</h2>
 <div class="fnd">
@@ -244,14 +262,14 @@
 <div class="fgs"><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><b data-en="Vision">理念</b></div><ul><li>將低擾動的弦線纜車帶進臺灣風景區與城市節點</li><li>把纜車當作可長期營運的公共建設</li></ul></div><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><b data-en="Experience">經歷</b></div><ul><li>美國 JPods 公司中國區總經理</li><li>17 年全系統研發與營運實務</li><li>臺南虎頭埤纜車促參自行規劃案提案人</li><li>擘劃 T1「新化之門」站體與站旅共構營運模式</li></ul></div><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><b data-en="Education">學歷</b></div><ul><li>美國紐約市立大學 MBA（項目管理）</li><li>美國陸戰隊指揮參謀學院 戰爭藝術碩士</li><li>美國同盟國聯合兩棲作戰班</li><li>美國國防大學</li><li>美國海軍陸戰隊指揮與參謀學院</li><li>美國陸軍步兵學校 高級班</li><li>陸軍官校 72 年班 電機系</li><li>陸軍兵工學校 比敘班機工科 15 期</li></ul></div><div class="fg"><div class="fh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h8M9 17h6"/></svg><b data-en="Patents">發明專利</b></div><ul><li>中華民國發明專利 第 I577590 號<small class="pn">太陽能與水動力之空中捷運系統</small></li><li>中國大陸發明專利 <span style="white-space:nowrap">ZL 2015 1 0509643.3</span><small class="pn">太陽能與水動力之空中捷運系統</small></li></ul></div></div>
 </div>
 </section>
-<section class="wrap sec" id="team" style="padding-top:24px">
+<section class="wrap sec" id="team" data-grp="g1" style="padding-top:24px">
 <p class="eyebrow">CORE TEAM</p>
 <h2 class="h" data-en="Core team">核心團隊</h2>
 <div class="team"><div><img src="img/team-li.jpg?v=10" alt="李國銘" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span class="ro" data-en="Chief Technology Officer">技術長</span><b>李國銘</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>高雄科技大學 工程科學博士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>金屬工業研究發展中心 自動化模組長</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>富士康 iPEG 自動化工程顧問</span></li></ul></div><div><img src="img/team-liu.jpg" alt="劉琦" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="ro" data-en="Finance Director">財務總監</span><b>劉琦</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>哥倫比亞大學 財務工程碩士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>美國執業會計師（CPA）</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>澳洲會計師</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>中華民國精算學會 普通會員</span></li></ul></div><div><img src="img/team-hsu.jpg?v=2" alt="徐嘉鴻" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="ro" data-en="Programme Director">計畫總監</span><b>徐嘉鴻</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>元智大學資訊管理研究所 碩士、博士班</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>太禾建設股份有限公司 副董事長兼總經理</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>財團法人農漁會聯合資訊中心 執行長</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h8M9 17h6"/></svg><span>主持農業資訊化、電商與產銷履歷計畫近 40 項</span></li></ul></div><div><img src="img/team-zhu.jpg" alt="朱挺珊" loading="lazy"><span class="rbadge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="ro" data-en="Director of International Affairs">國際事務部主任</span><b>朱挺珊</b><ul><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg><span>波士頓大學 法學碩士</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg><span>高雄市第六屆市議員</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>匯永實業 國際市場部主任</span></li><li><svg class="li-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>2009 高雄世運基金會 國際新聞總監</span></li></ul></div></div>
 </section>
 
 
-<section class="pale" id="org">
+<section class="pale" id="org" data-grp="g1">
 <div class="wrap">
 <p class="eyebrow">ORGANISATION</p>
 <h2 class="h" data-en="Company organisation">組織架構</h2>
@@ -273,7 +291,7 @@
 </div>
 </section>
 
-<section class="wrap sec" id="spv">
+<section class="wrap sec" id="spv" data-grp="g2">
 <p class="eyebrow">PROJECT COMPANY</p>
 <h2 class="h" data-en="Hutoupi Cable Car project company">虎頭埤纜車專案公司組織架構</h2>
 <p class="spv-lead" data-en="Skytaxi, as applicant and lead shareholder, forms a project company under the Company Act. It is the single contracting party for the investment contract, construction, operation and transfer; shareholder funding, bank credit and every contract below are signed by it. Construction-phase task groups hand over to operating divisions at opening.">由本公司以申請人暨主導股東身分籌組專案公司（依公司法設立之股份有限公司），為投資契約簽約、興建、營運及移轉之單一履約主體；股東出資、銀行授信與各協力契約均以專案公司為締約方。興建期由任務編組推動，開業後轉為營運部門。</p>
@@ -297,7 +315,7 @@
 <div class="legend"><span class="ph ph-c">興建期主導</span><span class="ph ph-o">營運期主導</span><span class="ph ph-a">全期</span><span class="lg-t" data-en="TG01–TG08: construction-phase task groups">TG01–TG08：興建期任務編組，開業後併入對應營運部門</span></div>
 </section>
 
-<section class="pale" id="partners">
+<section class="pale" id="partners" data-grp="g2">
 <div class="wrap">
 <p class="eyebrow">PARTNERS</p>
 <h2 class="h" data-en="How we work with partners">合作夥伴架構</h2>
@@ -323,14 +341,14 @@
 </div>
 </section>
 
-<section class="wrap cta" id="contact">
+<section class="wrap cta" id="contact" data-grp="g2">
 <div class="box">
 <div><h2 data-en="Work with us">與我們合作</h2><p data-en="Investment, engineering and supply chain, hotel and commercial operation, local partnerships">投資與融資、工程與供應鏈、旅宿與商業營運、地方合作洽詢</p></div>
 <div class="acts"><a class="btn gold" href="#company" data-en="Contact details">聯絡方式</a><a class="btn line" href="/v2/hutoupi/" data-en="Hutoupi project">虎頭埤專案</a></div>
 </div>
 </section>
 
-<section class="wrap visit" id="visit">
+<section class="wrap visit" id="visit" data-grp="g3">
 <p class="eyebrow">SITE VISIT</p>
 <h2 class="h" data-en="We rode the cabin and sat at the control desk<br>before choosing the system.">選定系統之前，<br>我們親自試乘、坐上行控台。</h2>
 <p class="lead" data-en="In August 2024 our founder visited the uSky Test &amp; Certification Center in Sharjah, rode the U4-431-01 and went through its power, door and camera monitoring with the operations team.">113 年 8 月，創辦人前往阿聯酋夏迦 uSky 測試與認證中心，試乘 U4-431-01，並與原廠營運團隊逐項檢視動力、車門與全線影像監控。</p>
@@ -342,7 +360,7 @@
 </div>
 </section>
 
-<section class="wrap press" id="press">
+<section class="wrap press" id="press" data-grp="g3">
 <p class="eyebrow">FROM THE MANUFACTURER</p>
 <h2 class="h" data-en="Reported by the system manufacturer">原廠報導雙方合作</h2>
 <p class="lead" data-en="Unitsky String Technologies Inc. (UST Inc.), the uST system manufacturer, has reported on the Hutoupi project and our partnership on its website and social channels.">uST 系統原廠 Unitsky String Technologies Inc.（UST Inc.）在官網與社群帳號報導虎頭埤計畫與雙方合作進度。</p>
@@ -372,7 +390,7 @@
 <p class="src" data-en="Reports and photographs: Unitsky String Technologies Inc. (ust.inc).">報導與照片來源：Unitsky String Technologies Inc.（ust.inc）。</p>
 </section>
 
-<section class="wrap concept" id="concept">
+<section class="wrap concept" id="concept" data-grp="g3">
 <p class="eyebrow">ORIGINAL PROPOSAL</p>
 <h2 class="h" data-en="The manufacturer's concept proposal (2025)">原廠概念提案（2025）</h2>
 <p class="lead" data-en="Concept images prepared by UST Inc. when it presented the Tainan route: the string rail crossing the lake and the tree canopy, and a station with the platform above and shops below. The final design follows the investment plan.">UST Inc. 發表臺南路線時繪製的概念圖：弦線跨越湖面與林冠，車站上層月台、下層商業共構。定案設計以投資計畫書為準。</p>
@@ -384,7 +402,7 @@
 <p class="src" data-en="Concept images: Unitsky String Technologies Inc. (UST Inc.), 2025, used with permission.">概念圖來源：Unitsky String Technologies Inc.（UST Inc.），2025 年提案，經授權使用。</p>
 </section>
 
-<section class="wrap concept stc" id="station-concept">
+<section class="wrap concept stc" id="station-concept" data-grp="g3">
 <p class="eyebrow">STATION &amp; SHOPS</p>
 <h2 class="h" data-en="Station and shopping street (manufacturer's concept)">車站與商店街形象（原廠概念）</h2>
 <p class="lead" data-en="How UST Inc. pictures life inside a station: platform doors and countdown displays, accessible gates, shops beside the concourse and a hotel joined to the station. Signage has been localised to Chinese; the final design follows the investment plan.">原廠設想的站內體驗：月台門與倒數顯示、無障礙閘門、大廳旁的商店街，以及與旅館共構的站體。指標已改為中文；定案設計以投資計畫書為準。</p>
@@ -416,6 +434,12 @@
 <script src="/v2/ja.js?v=1"></script>
 <script src="/v2/v2.js?v=4"></script>
 <script src="/v3/site.js?v=1"></script>
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.abtabs a'));if(!tabs.length)return;
+function upd(){var g='g1';document.querySelectorAll('[data-grp]').forEach(function(s){if(s.getBoundingClientRect().top<=320)g=s.dataset.grp});tabs.forEach(function(a){a.classList.toggle('on',a.dataset.g===g)})}
+addEventListener('scroll',upd,{passive:true});tabs.forEach(function(a){a.addEventListener('click',function(){setTimeout(upd,900)})});upd();})();
+</script>
+
 <!--sk-home--><style>#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.55;transition:opacity .2s,box-shadow .2s}#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}#sk-nav a:hover,#sk-nav .tg:hover{background-color:#eef2ef}#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}</style><nav id="sk-nav" aria-label="網站導覽"><button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="ot" href="https://www.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>官網首頁</a><span class="ot cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>官網</span><a class="ot" href="https://www.skytaxi.com.tw/media/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>展示中心</a><a class="ot" href="https://review.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>審查資料區</a><a class="ot" href="https://review.skytaxi.com.tw/pm/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>專案管理</a></nav><script>(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script><!--/sk-home-->
 </body>
 </html>
