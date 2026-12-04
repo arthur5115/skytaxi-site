@@ -105,7 +105,7 @@ window.SKY_DICT = {
 "商店街、旅宿、停車等連帶收入沒有算進去，所以牌價建議維持 480 元。": ["Related income from shops, hotels and parking is not included, so the published fare should stay at NT$480.", "商店街・宿泊・駐車場などの関連収入は含めていないため、公示運賃は480台湾ドルの維持を推奨します。"],
 "維修時段改為每線 4.5 小時，前提是每晚例行維修能在 4.5 小時內完成。": ["Cutting the maintenance window to 4.5 h per line assumes routine nightly maintenance can be finished within 4.5 h.", "保守時間を各線4.5時間にする前提は、毎晩の定例保守を4.5時間以内に終えられることです。"],
 "居民票與尖峰加價屬費率結構變更，須報主管機關核定。": ["Resident fares and peak surcharges change the fare structure and need approval from the competent authority.", "住民運賃とピーク割増は運賃体系の変更にあたり、主管機関の承認が必要です。"],
-"本頁為內部決策參考，投資計畫書定稿未改。": ["This page is an internal decision aid; the final investment plan is unchanged.", "このページは社内の意思決定用参考資料で、投資計画書の確定版は変更していません。"],
+"本頁為營運階段的調度優化分析；投資計畫書所載的財務與營運數值，仍以計畫書為準。": ["This page analyses dispatch optimisation for the operating stage; the financial and operating figures in the investment plan remain those of the plan.", "このページは運営段階の配車最適化の分析です。投資計画書に記載の財務・運営数値は、計画書の記載が基準となります。"],
 "運行圖": ["Train graph", "運行図"],
 "逐時平均候車": ["Hourly average wait", "時間帯別平均待ち時間"],
 "計算中…（約 2～4 秒）": ["Calculating… (about 2–4 s)", "計算中…（約2〜4秒）"],
