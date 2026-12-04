@@ -48,14 +48,14 @@
 /* 公司介紹：原廠報導 */
 .press{padding-top:64px;padding-bottom:72px}
 .press .lead{max-width:46em;margin:14px 0 0;font-size:17px;line-height:1.8;color:var(--sub)}
-.press-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
 .press-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 22px;transition:transform .2s,box-shadow .2s}
 .press-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(23,48,42,.12)}
 .press-card .vph{aspect-ratio:16/9}
 .press-card .meta{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);padding:4px 6px 0}
 .press-card .tag{font-size:12.5px;font-weight:700;color:var(--forest);background:var(--pale);border-radius:999px;padding:3px 10px}
-.press-card b{font-size:19px;line-height:1.4;padding:0 6px}
-.press-card p{margin:0;font-size:15.5px;line-height:1.75;color:var(--sub);padding:0 6px}
+.press-card b{font-size:17.5px;line-height:1.4;padding:0 6px}
+.press-card p{margin:0;font-size:15px;line-height:1.75;color:var(--sub);padding:0 6px}
 .press-card .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--lake);padding:6px 6px 0}
 .press-card .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .press .src{margin:18px 0 0;font-size:13px;color:var(--sub)}
