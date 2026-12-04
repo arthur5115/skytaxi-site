@@ -13,7 +13,8 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     exit: { zh: '結束（Esc）', en: 'Exit (Esc)', ja: '終了（Esc）' },
     close: { zh: '關閉全螢幕（Esc）', en: 'Close full screen (Esc)', ja: '全画面を閉じる（Esc）' },
     hint: { zh: '點畫面或按 → 到下一節', en: 'Click or press → for the next section', ja: 'クリックまたは → で次へ' },
-    back: { zh: '展示中心', en: 'Showroom', ja: 'ショールーム' },
+    back: { zh: '返回', en: 'Back', ja: '戻る' },
+    backTo: { zh: '返回上一頁（無上一頁時回展示中心）', en: 'Back (or to the Showroom)', ja: '前のページへ（なければショールームへ）' },
     home: { zh: '首頁', en: 'Home', ja: 'ホーム' },
     tech: { zh: '技術', en: 'Technology', ja: '技術' },
     proj: { zh: '專案', en: 'Projects', ja: 'プロジェクト' },
@@ -208,6 +209,8 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
       '<button class="fsb" type="button">' + IC.fs + '<span></span></button>';
     b.querySelector('.lg small').textContent = { zh: '雲天新能源科技', en: 'Skytaxi New Energy', ja: '雲天新能源科技' }[l];
     b.querySelector('.bk span').textContent = t('back');
+    var bk = b.querySelector('.bk'); bk.title = t('backTo');
+    bk.onclick = function (e) { var pv = null; try { pv = sessionStorage.getItem('sk-prev'); } catch (_) {} if (pv && pv !== location.href && history.length > 1) { e.preventDefault(); history.back(); } };
     var nav = b.querySelector('nav');
     items.forEach(function (it) { var a = document.createElement('a'); a.href = it[0]; a.textContent = t(it[1]); if (it[0] === '/media/' && here.indexOf('/media/') === 0) a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
     b.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.l === l); x.onclick = function () { window.SKY.setLang(x.dataset.l); }; });
