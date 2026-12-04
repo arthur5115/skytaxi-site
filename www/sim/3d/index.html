@@ -79,7 +79,7 @@ table.pt th{background:#eef3f4;font-weight:500}
     <h1 id="ttl"></h1>
     <p id="subt"></p>
   </div>
-  <button class="lang" id="langBtn">English</button>
+  <button class="lang" id="fsBtn" title="全螢幕 Full screen">⛶ 全螢幕</button> <button class="lang" id="langBtn">English</button>
 </header>
 
 <div class="bar">
@@ -159,6 +159,7 @@ table.pt th{background:#eef3f4;font-weight:500}
 </div>
 <div class="src" id="src"></div>
 
+<script src="../ja.js?v=1"></script>
 <script>
 "use strict";
 /* ================= 語言 ================= */
@@ -269,7 +270,9 @@ en:{
  tsNow:'now', min:'min', stNames:['Xinhua Gate','Lakeside Hotel','Lakeside Hill Town','Xinhua Forest Farm'],
  ph2Only:'Phase 2'
 }};
-let LANG='zh';
+let LANG=(()=>{try{const l=localStorage.getItem('sky-lang');return l==='en'||l==='ja'?l:'zh'}catch(e){return 'zh'}})();
+I18N.ja=Object.assign({},I18N.en,window.SIM_JA||{});
+const JJ=s=>LANG==='ja'?SIM_J(s):s;
 const T=k=>I18N[LANG][k];
 
 /* ================= 定案參數 ================= */
@@ -500,7 +503,7 @@ function dispatch(){
     const tr=boardingTrain(s); if(tr) board2(tr,s,d); }
   // 後車位載客列被前車位空列擋住：前車位列先行發車讓出車位
   for(const tr of trains){ if(tr.state!=='idle'||!tr.pax.length) continue; const o=other(tr);
-    if(o&&o.state==='idle'&&o.term===tr.term&&o.berth==='exit'&&tr.berth==='inner'&&now>=o.arrivedAt+TURN){ o.pax.length||depart(o,LANG==='zh'?'讓出前車位':'clear front berth'); } }
+    if(o&&o.state==='idle'&&o.term===tr.term&&o.berth==='exit'&&tr.berth==='inner'&&now>=o.arrivedAt+TURN){ o.pax.length||depart(o,LANG==='zh'?'讓出前車位':JJ('clear front berth')); } }
   // 已有乘客之待命列：折返完成即發車
   for(const tr of trains){ if(tr.state==='idle'&&tr.pax.length&&canDepart(tr)) depart(tr,T('whyCall')({st:ST[tr.term].id,dir:T(tr.dirOut>0?'east':'west'),n:tr.pax.length})); }
   if(SCEN==='cap'){
@@ -560,7 +563,7 @@ function rebalance(){ // 日間待命：兩線分置兩端站
   const endOf=t=>t.state==='idle'?t.term:(t.dir>0?LAST:0);
   if(endOf(a)!==endOf(b)) return;
   const idle=[a,b].filter(t=>t.state==='idle'&&canDepart(t)).sort((x,y)=>x.arrivedAt-y.arrivedAt);
-  if(idle.length) depart(idle[0],LANG==='zh'?'回送待命':'reposition to standby');
+  if(idle.length) depart(idle[0],LANG==='zh'?'回送待命':JJ('reposition to standby'));
 }
 /* ================= 主迴圈 ================= */
 function addEv(k,p){events.unshift({t:now,k,p});if(events.length>60)events.pop();}
@@ -635,7 +638,7 @@ function drawLine(){
     c.strokeStyle=off?'#c5cacd':COL[L];c.lineWidth=3;c.setLineDash(off?[6,5]:[]);
     c.beginPath();c.moveTo(X(-90),yy);c.lineTo(X(ST[LAST].ch+(LAST===3?80:0)),yy);c.stroke();c.setLineDash([]);
     c.fillStyle=off?'#9aa3a8':COL[L];c.font='bold 13px "Noto Sans TC",sans-serif';
-    c.fillText((LANG==='zh'?L+' 線':'Line '+L)+(off?(LANG==='zh'?'（維修時段）':' (maintenance)'):''),X(300),L==='A'?yy-10:yy+20);
+    c.fillText((LANG==='zh'?L+' 線':JJ('Line '+L))+(off?(LANG==='zh'?'（維修時段）':JJ(' (maintenance)')):''),X(300),L==='A'?yy-10:yy+20);
     c.font='12px "Noto Sans TC",sans-serif';
   }
   for(let i=0;i<=LAST;i++){const x=X(ST[i].ch);
@@ -732,18 +735,20 @@ function updateUI(){
 }
 function evText(e){const p={...e.p};if(p.dir)p.dir=T(p.dir);return T(e.k)(p);}
 function renderStatic(){
-  document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
+  document.documentElement.lang=LANG==='zh'?'zh-Hant':LANG;
   $('ttl').innerHTML=T('ttl');$('subt').textContent=T('subt');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
-  $('langBtn').textContent=LANG==='zh'?'English':'中文';
+  $('langBtn').textContent=({zh:'English',en:'日本語',ja:'中文'})[LANG];$('fsBtn').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[LANG];
   $('rules').innerHTML=T('rules').map(r=>`<li>${r}</li>`).join('');
   const H=T('ptHead');$('ptab').innerHTML=`<tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>`+T('ptRows').map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
   $('src').textContent=T('src');
   $('lg1').innerHTML=`<span><span class="dot" style="background:${COL.A}"></span>${T('lgA')}</span><span><span class="dot" style="background:${COL.B}"></span>${T('lgB')}</span><span><span class="dot" style="background:#cfe3ef"></span>${T('lgW')}</span><span>${T('lgQ')}</span>`;
-  document.title=LANG==='zh'?'虎頭埤纜車 全天候隨需發車 營運動態模擬（三維實景）':'Hutoupi Cable Car — On-Demand Dispatch Simulation (3D)';
+  document.title=LANG==='zh'?'虎頭埤纜車 全天候隨需發車 營運動態模擬（三維實景）':JJ('Hutoupi Cable Car — On-Demand Dispatch Simulation (3D)');
   updateUI();
 }
-$('langBtn').onclick=()=>{LANG=LANG==='zh'?'en':'zh';renderStatic();};
+$('langBtn').onclick=()=>{LANG=({zh:'en',en:'ja',ja:'zh'})[LANG];try{localStorage.setItem('sky-lang',LANG)}catch(e){}renderStatic();};
+addEventListener('storage',e=>{if(e.key==='sky-lang'&&I18N[e.newValue]){LANG=e.newValue;renderStatic();}});
+$('fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});};
 $('btnRun').onclick=()=>{running=!running;updateUI();};
 $('btnReset').onclick=()=>reset(8*3600);
 $('selPhase').onchange=e=>{PH=+e.target.value;reset(now-now%60);};
@@ -768,8 +773,8 @@ import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js';
 
 const S=window.__sim, box=document.getElementById('v3d'), msg=document.getElementById('v3dMsg');
-const TXT=k=>{const L=S.lang;const d={zh:{all:'全線鳥瞰',fol:'跟隨',lake:'水域視角',car:'車',mt:'維修'},en:{all:'Whole line',fol:'Follow',lake:'Reservoir',car:'cars',mt:'maint.'}};return d[L][k];};
-const STN=()=>S.lang==='zh'?['T1 新化之門站','T2 湖濱旅館站','T3 湖濱山城站','T4 新化林場站']:['T1 Xinhua Gate','T2 Lakeside Hotel','T3 Lakeside Hill Town','T4 Xinhua Forest Farm'];
+const TXT=k=>{const L=S.lang;const d={zh:{all:'全線鳥瞰',fol:'跟隨',lake:'水域視角',car:'車',mt:'維修'},en:{all:'Whole line',fol:'Follow',lake:'Reservoir',car:'cars',mt:'maint.'},ja:{all:'全線',fol:'追従',lake:'湖の眺め',car:'両',mt:'保守'}};return d[L][k];};
+const STN=()=>S.lang==='zh'?['T1 新化之門站','T2 湖濱旅館站','T3 湖濱山城站','T4 新化林場站']:S.lang==='ja'?['T1 新化之門駅','T2 湖畔ホテル駅','T3 湖畔の山の町駅','T4 新化林場駅']:['T1 Xinhua Gate','T2 Lakeside Hotel','T3 Lakeside Hill Town','T4 Xinhua Forest Farm'];
 
 /* ---------- 路線幾何（TWD97，FACTS V3.1） ---------- */
 const E0=182800,N0=2547650;
@@ -824,7 +829,7 @@ function terrainH(x,z){
 
 /* ---------- 場景 ---------- */
 let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(e){msg.textContent=document.querySelector('[data-i="camFail"]')?'':'';msg.textContent=S.lang==='zh'?'此瀏覽器無法顯示三維場景（需 WebGL）':'WebGL is required for the 3D view';throw e;}
+try{renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(e){msg.textContent=document.querySelector('[data-i="camFail"]')?'':'';msg.textContent=({zh:'此瀏覽器無法顯示三維場景（需 WebGL）',en:'WebGL is required for the 3D view',ja:'3D表示にはWebGLが必要です'})[S.lang];throw e;}
 renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.5;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;

@@ -47,7 +47,7 @@ html,body{margin:0;background:#0f2236;color:#fff;font-family:"Noto Sans TC","Mic
 <section class="stage" id="stage">
   <svg id="scene" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice" aria-label="虎頭埤纜車側立面動態示意"></svg>
   <div class="ttl"><h1 id="tH"></h1><p id="tP"></p></div>
-  <div class="ctl"><button id="bNight"></button><button id="bPlay"></button><button id="bLang">English</button></div>
+  <div class="ctl"><button id="bNight"></button><button id="bPlay"></button><button id="bFs">⛶</button><button id="bLang">English</button></div>
   <div id="hsLayer"></div>
   <div class="badge" id="badge"></div>
   <div class="stats" id="stats"></div>
@@ -91,8 +91,25 @@ en:{h:'How does it work?',p:'Hutoupi Cable Car | String cable car system | 24-ho
  bDay:(a,b)=>`<i></i>Day | both lines on standby　Line A ${a}　Line B ${b}`,
  bNight:(b)=>`<i></i>Night | Line A in maintenance, one consist on demand on Line B　Line B ${b}`,
  sIdle:'standby',sRun:(d)=>d>0?'to T4':'to T1',sDw:(s)=>`at ${s}`,cars:'cars',
- note:'Schematic, not to scale; vertical scale exaggerated. Figures from Investment Plan Chapter 3 §3.3 Cable Car System, Chapter 4 Operations Plan (24-hour on-demand dispatch) and FACTS V3.1 interface control values; animation time is compressed.'}};
-let L='zh',NIGHT=false,PLAY=true,LIVE=false;
+ note:'Schematic, not to scale; vertical scale exaggerated. Figures from Investment Plan Chapter 3 §3.3 Cable Car System, Chapter 4 Operations Plan (24-hour on-demand dispatch) and FACTS V3.1 interface control values; animation time is compressed.'},
+ja:{h:'ロープウェイはどう動く？',p:'虎頭埤ロープウェイ｜ストリング式ロープウェイ｜24時間<b>オンデマンド運行</b>',night:'夜間',day:'昼間',play:'一時停止',pause:'再生',
+ st:['T1 新化之門','T2 湖畔ホテル','T3 湖畔の山の町','T4 新化林場'],
+ span1:'第1径間　446.0 m',h21:'21.0 m',
+ hs:[
+  ['駅にアンカーを内蔵','T1 新化之門は4,000 tfのストリング・アンカーを駅舎の構造で受け、改札を出るとすぐ階段商店街。'],
+  ['中間支柱は2基だけ','P1・P2は鉛直荷重を受ける拡幅型の門型支柱で、ストリングはR100の曲面サドルの上を通ります。'],
+  ['虎頭埤を横断、水中に橋脚なし','第1径間446.0 m、第2径間350.0 m（節点間）、水中に支持点はありません。'],
+  ['途中停車、乗り換えなし','T2・T3で30秒停車。A線・B線はそれぞれ全線を往復し、終端駅の折り返しは60秒。'],
+  ['オンデマンド運行','呼び出しで発車し時刻表はなし。終日運行、1編成1〜5両、1両6席。'],
+  ['門型支柱の高さ約21.0 m','本線40 km/h。全線1,874.6 mを停車込み282.1秒。'],
+  ['片方向 最大536人/時','昼間は両線待機、需要が多いときは1線2編成まで。夜間は片方の線を保守し、もう片方の1編成で運行。']],
+ stats:[['1,874.6 m','路線長'],['4駅','5径間、T1–T4直通'],['2','中間門型支柱'],['40 km/h','本線速度'],['536','片方向 最大乗客数／時'],['24 h','終日オンデマンド']],
+ call:'呼び出し',maint:'保守',
+ bDay:(a,b)=>`<i></i>昼間｜両線待機　A線 ${a}　B線 ${b}`,
+ bNight:(b)=>`<i></i>夜間｜A線保守、B線1編成でオンデマンド　B線 ${b}`,
+ sIdle:'待機',sRun:(d)=>d>0?'T4へ':'T1へ',sDw:(s)=>`${s} 停車中`,cars:'両',
+ note:'模式図・縮尺不同、縦方向を誇張。数値は投資計画書 第3章 3.3 ロープウェイシステム、第4章 営業計画（24時間オンデマンド運行）、インターフェース管理値 FACTS V3.1 による。アニメーションの時間は圧縮表示。'}};
+let L=(()=>{try{const l=localStorage.getItem('sky-lang');return l==='en'||l==='ja'?l:'zh'}catch(e){return 'zh'}})(),NIGHT=false,PLAY=true,LIVE=false;
 const t=k=>TX[L][k];
 
 /* ============ 幾何 ============ */
@@ -346,9 +363,9 @@ function cycleHS(){if(!hsHold&&PLAY)setHS((hsIdx+1)%HS.length);}
 
 /* ============ 文字套用 ============ */
 function applyText(){
-  document.documentElement.lang=L==='zh'?'zh-Hant':'en';
+  document.documentElement.lang=L==='zh'?'zh-Hant':L;
   document.getElementById('tH').textContent=t('h');document.getElementById('tP').innerHTML=t('p');
-  document.getElementById('bLang').textContent=L==='zh'?'English':'中文';
+  document.getElementById('bLang').textContent=({zh:'English',en:'日本語',ja:'中文'})[L];document.getElementById('bFs').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[L];
   document.getElementById('bNight').textContent=NIGHT?t('day'):t('night');
   document.getElementById('bPlay').textContent=PLAY?t('play'):t('pause');
   if(G.stLab) G.stLab.forEach((e,i)=>e.textContent=t('st')[i]);
@@ -357,14 +374,16 @@ function applyText(){
   hsEls.forEach((d,i)=>{const [a,b]=t('hs')[i];d.querySelector('.txt').innerHTML=`<b>${a}</b>${b}`;});
   document.getElementById('stats').innerHTML=t('stats').map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
   document.getElementById('note').textContent=t('note');
-  document.title=L==='zh'?'虎頭埤纜車 如何運行｜全天候隨需發車動態模擬':'Hutoupi Cable Car — How does it work?';
+  document.title=({zh:'虎頭埤纜車 如何運行｜全天候隨需發車動態模擬',en:'Hutoupi Cable Car — How does it work?',ja:'虎頭埤ロープウェイ　どう動く？'})[L];
 }
 
 /* ============ 主迴圈 ============ */
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(PLAY&&LIVE)trains.forEach(c=>update(c,dt));render();requestAnimationFrame(loop);}
 function init(){build();resetTrains();buildHS();render();}
-document.getElementById('bLang').onclick=()=>{L=L==='zh'?'en':'zh';applyText();render();};
+document.getElementById('bLang').onclick=()=>{L=({zh:'en',en:'ja',ja:'zh'})[L];try{localStorage.setItem('sky-lang',L)}catch(e){}applyText();render();};
+addEventListener('storage',e=>{if(e.key==='sky-lang'&&TX[e.newValue]){L=e.newValue;applyText();render();}});
+document.getElementById('bFs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});};
 document.getElementById('bPlay').onclick=()=>{PLAY=!PLAY;applyText();};
 document.getElementById('bNight').onclick=()=>{NIGHT=!NIGHT;const keep=hsIdx;build();resetTrains();buildHS();setHS(keep);};
 window.addEventListener('resize',growLeads);

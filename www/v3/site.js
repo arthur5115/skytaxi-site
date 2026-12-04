@@ -60,7 +60,7 @@
 
   // ── 0b. 動態頁面翻譯器：以中文原文為鍵（window.SKY_DICT = {中文:[英文,日文]}；window.SKY_PAT = [[正規式, 英文, 日文]]）
   //     監看 DOM 變動，將文字節點與 title / aria-label / placeholder 依語言替換；切回中文即還原 ──
-  var ORIG = new WeakMap(), ATTR = ['title', 'aria-label', 'placeholder'], busy = false, mo = null;
+  var ORIG = new WeakMap(), ATTR = ['title', 'aria-label', 'placeholder', 'alt'], busy = false, mo = null;
   function dictTr(z, l) {
     var D = window.SKY_DICT || {}, k = z.trim(); if (!k) return null;
     var i = l === 'en' ? 0 : 1, lead = z.slice(0, z.indexOf(k)), tail = z.slice(z.indexOf(k) + k.length);
@@ -115,9 +115,12 @@
   function swapImg() {
     var l = lang();
     document.querySelectorAll('img[data-src-en],img[data-src-ja]').forEach(function (im) {
-      if (im.dataset.srcZh === undefined) im.dataset.srcZh = im.getAttribute('src');
+      if (im.dataset.srcZh === undefined) { im.dataset.srcZh = im.getAttribute('src'); im.dataset.setZh = im.getAttribute('srcset') || ''; }
       var u = l === 'zh' ? im.dataset.srcZh : (im.dataset['src' + (l === 'en' ? 'En' : 'Ja')] || im.dataset.srcEn || im.dataset.srcZh);
-      if (im.getAttribute('src') !== u) { im.removeAttribute('srcset'); im.src = u; }
+      if (im.getAttribute('src') !== u) {
+        if (u === im.dataset.srcZh && im.dataset.setZh) im.setAttribute('srcset', im.dataset.setZh); else im.removeAttribute('srcset');
+        im.src = u;
+      }
     });
   }
   var css = document.createElement('style');

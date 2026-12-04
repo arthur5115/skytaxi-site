@@ -503,7 +503,8 @@ const SPAN_IMG=['aerial.jpg','t2-r2.jpg','t3-r1.jpg','t4-r4.jpg','t4-r1.jpg'];
 const ST_IMG={t1:['aerial.jpg'],t2:['t2-r1.jpg','t2-r2.jpg','t2-r3.jpg','t2-r4.jpg'],t3:['t3-r1.jpg','t3-r2.jpg','t3-r3.jpg','t3-r4.jpg'],t4:['t4-r1.jpg','t4-r2.jpg','t4-r3.jpg','t4-r4.jpg']};
 const CARD_IMG={t1:'t1-street.jpg',t2:'t2-r1.jpg',t3:'t3-r3.jpg',t4:'t4-r1.jpg'};
 let lang='zh', time=autoTime(), plan={len:'half',who:'family',like:'lake'}, calc={type:0,adult:2,reduced:0,child:0,adds:{},park:0};
-try{const s=localStorage.getItem('htp-lang'); if(s&&T[s]) lang=s;}catch(e){}
+try{const s=localStorage.getItem('sky-lang')||localStorage.getItem('htp-lang'); if(s&&T[s]) lang=s;}catch(e){}
+addEventListener('storage',e=>{if(e.key==='sky-lang'&&T[e.newValue]&&e.newValue!==lang){lang=e.newValue;render(true);}});
 function autoTime(){const h=new Date().getHours(); return h>=5&&h<8?'dawn':h>=8&&h<16?'day':h>=16&&h<19?'dusk':'night';}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const L=()=>T[lang];
@@ -741,7 +742,7 @@ function copy(text,msgSel){
   function fallback(){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}
 }
 document.addEventListener('click',e=>{
-  const lb=e.target.closest('#langs button'); if(lb){lang=lb.dataset.lang; try{localStorage.setItem('htp-lang',lang)}catch(_){} render(true); return;}
+  const lb=e.target.closest('#langs button'); if(lb){lang=lb.dataset.lang; try{localStorage.setItem('htp-lang',lang);localStorage.setItem('sky-lang',lang)}catch(_){} render(true); return;}
   const tb=e.target.closest('[data-time]'); if(tb){time=tb.dataset.time; const hero=$('.hero'); if(hero){hero.outerHTML=heroHome();} return;}
   const ob=e.target.closest('.opts button'); if(ob){plan[ob.parentElement.dataset.q]=ob.dataset.v; ob.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===ob)); $('#planOut').innerHTML=planOut(); return;}
   if(e.target.closest('#copyPlan')){const txt=[...$$('#planOut .tl li')].map(li=>li.querySelector('.t').textContent+'  '+li.querySelector('b').textContent+'｜'+li.querySelector('.x span').textContent).join('\n'); copy($('#planOut h3').textContent+'\n'+txt,'#planMsg'); return;}

@@ -1,5 +1,6 @@
 /* 動態簡報：英、日文對照（以中文原文為鍵） */
 window.SKY_DICT = {
+"虎頭埤纜車｜雲上的新化｜簡報": ["Hutoupi Cable Car | Xinhua above the clouds | Presentation", "虎頭埤ロープウェイ｜雲の上の新化｜プレゼン"],
 "虎頭埤纜車｜雲上的新化": ["Hutoupi Cable Car | Xinhua above the clouds", "虎頭埤ロープウェイ｜雲の上の新化"],
 "虎頭埤纜車": ["Hutoupi Cable Car", "虎頭埤ロープウェイ"],
 "雲上的新化": ["Xinhua above the clouds", "雲の上の新化"],
@@ -82,7 +83,7 @@ window.SKY_DICT = {
 "林場驛站": ["Forest lodge", "林場の駅舎"], "整面玻璃看進樹林，等車也像在散步。": ["Glass walls onto the trees — waiting feels like a walk.", "全面ガラス越しに森を眺め、待つ時間も散歩のよう。"],
 "林冠觀景平台": ["Canopy viewing deck", "樹冠の展望デッキ"], "無障礙平台到林冠高度，輪椅也看得到森林。": ["A step-free deck at canopy height, so wheelchair users see the forest too.", "樹冠の高さまでバリアフリーのデッキ。車いすでも森を眺められます。"],
 "從桁架、驛站到觀景平台，T4 的主角是森林。": ["From the truss to the lodge to the deck, the star of T4 is the forest.", "トラス、駅舎、展望デッキ。T4の主役は森です。"],
-"A day in Hsinhua · 一日遊程": ["A day in Xinhua", "A day in Xinhua・1日の旅"],
+"A day in Xinhua · 一日遊程": ["A day in Xinhua", "A day in Xinhua・1日の旅"],
 "一天，五種風景": ["One day, five views", "1日で、5つの風景"],
 "老街早點": ["Breakfast in the old street", "老街の朝ごはん"], "從老街吃一碗早餐開始。": ["Start with a bowl of breakfast in the old street.", "老街で朝ごはんから。"],
 "跨湖纜車": ["Across the lake", "湖を渡るロープウェイ"], "五車串聯，滑過虎頭埤。": ["Five cabins coupled, gliding across Hutoupi.", "5両連結で虎頭埤をすべるように。"],

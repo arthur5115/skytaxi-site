@@ -63,7 +63,7 @@ table.pt th{background:#eef3f4;font-weight:500}
     <h1 id="ttl"></h1>
     <p id="subt"></p>
   </div>
-  <button class="lang" id="langBtn">English</button>
+  <button class="lang" id="fsBtn" title="全螢幕 Full screen">⛶ 全螢幕</button> <button class="lang" id="langBtn">English</button>
 </header>
 
 <div class="bar">
@@ -136,6 +136,7 @@ table.pt th{background:#eef3f4;font-weight:500}
 </div>
 <div class="src" id="src"></div>
 
+<script src="../ja.js?v=1"></script>
 <script>
 "use strict";
 /* ================= 語言 ================= */
@@ -244,7 +245,9 @@ en:{
  tsNow:'now', min:'min', stNames:['Xinhua Gate','Lakeside Hotel','Lakeside Hill Town','Xinhua Forest Farm'],
  ph2Only:'Phase 2'
 }};
-let LANG='zh';
+let LANG=(()=>{try{const l=localStorage.getItem('sky-lang');return l==='en'||l==='ja'?l:'zh'}catch(e){return 'zh'}})();
+I18N.ja=Object.assign({},I18N.en,window.SIM_JA||{},window.SIM_JA_CLASSIC||{});
+const JJ=s=>LANG==='ja'?SIM_J(s):s;
 const T=k=>I18N[LANG][k];
 
 /* ================= 定案參數 ================= */
@@ -477,7 +480,7 @@ function dispatch(){
     const tr=boardingTrain(s); if(tr) board2(tr,s,d); }
   // 後車位載客列被前車位空列擋住：前車位列先行發車讓出車位
   for(const tr of trains){ if(tr.state!=='idle'||!tr.pax.length) continue; const o=other(tr);
-    if(o&&o.state==='idle'&&o.term===tr.term&&o.berth==='exit'&&tr.berth==='inner'&&now>=o.arrivedAt+TURN){ o.pax.length||depart(o,LANG==='zh'?'讓出前車位':'clear front berth'); } }
+    if(o&&o.state==='idle'&&o.term===tr.term&&o.berth==='exit'&&tr.berth==='inner'&&now>=o.arrivedAt+TURN){ o.pax.length||depart(o,LANG==='zh'?'讓出前車位':JJ('clear front berth')); } }
   // 已有乘客之待命列：折返完成即發車
   for(const tr of trains){ if(tr.state==='idle'&&tr.pax.length&&canDepart(tr)) depart(tr,T('whyCall')({st:ST[tr.term].id,dir:T(tr.dirOut>0?'east':'west'),n:tr.pax.length})); }
   if(SCEN==='cap'){
@@ -549,7 +552,7 @@ function rebalance(){ // 日間待命：兩線分置兩端站
   const endOf=t=>t.state==='idle'?t.term:(t.dir>0?LAST:0);
   if(endOf(a)!==endOf(b)) return;
   const idle=[a,b].filter(t=>t.state==='idle'&&canDepart(t)).sort((x,y)=>x.arrivedAt-y.arrivedAt);
-  if(idle.length) depart(idle[0],LANG==='zh'?'回送待命':'reposition to standby');
+  if(idle.length) depart(idle[0],LANG==='zh'?'回送待命':JJ('reposition to standby'));
 }
 /* ================= 主迴圈 ================= */
 function addEv(k,p){events.unshift({t:now,k,p});if(events.length>60)events.pop();}
@@ -689,7 +692,7 @@ function drawLine(){
     if(!off){c.strokeStyle=COL[L];c.globalAlpha=0.25;c.lineWidth=1;for(let x=x0+((rt*30)%16);x<x1;x+=16){c.beginPath();c.moveTo(x,yy-2.5);c.lineTo(x,yy+2.5);c.stroke();}c.globalAlpha=1;}
     else{c.fillStyle='rgba(192,57,43,.06)';c.fillRect(x0,yy-10,x1-x0,20);}
     c.fillStyle=off?'#9aa3a8':COL[L];c.font='bold 13px "Noto Sans TC",sans-serif';
-    c.fillText((LANG==='zh'?L+' 線':'Line '+L)+(off?(LANG==='zh'?'（維修時段）':' (maintenance)'):''),X(300),L==='A'?yy-14:yy+24);
+    c.fillText((LANG==='zh'?L+' 線':JJ('Line '+L))+(off?(LANG==='zh'?'（維修時段）':JJ(' (maintenance)')):''),X(300),L==='A'?yy-14:yy+24);
     c.font='12px "Noto Sans TC",sans-serif';
   }
   for(let i=0;i<=LAST;i++){const x=X(ST[i].ch),bx=x-34,by=ya+14,bw=68,bh=yb-ya-28;
@@ -745,7 +748,7 @@ function drawTS(){
   const pl=46,pr=18,pt=14,pb=22,X=ch=>pl+(ch-CHMIN)/(CHMAX-CHMIN)*(w-pl-pr),WIN=2700,Y=t=>pt+(now-t)/WIN*(h-pt-pb);
   // 維修／夜間時段陰影
   for(let t=now-WIN;t<now;t+=60){const m=maintLine(t);if(!m)continue;c.fillStyle=m==='A'?'rgba(31,111,178,.07)':'rgba(217,130,43,.08)';c.fillRect(pl,Y(t+60),w-pl-pr,Y(t)-Y(t+60)+0.5);}
-  { let prev=maintLine(now-WIN); for(let t=now-WIN+60;t<=now;t+=60){const m=maintLine(t); if(m!==prev){c.fillStyle='#2c3a6b';c.fillText(m?(LANG==='zh'?`${m} 線維修開始`:`Line ${m} maint. starts`):(LANG==='zh'?'維修結束':'maint. ends'),w-pr-110,Y(t)-3);c.strokeStyle='#2c3a6b';c.setLineDash([3,3]);c.beginPath();c.moveTo(pl,Y(t));c.lineTo(w-pr,Y(t));c.stroke();c.setLineDash([]);} prev=m; } }
+  { let prev=maintLine(now-WIN); for(let t=now-WIN+60;t<=now;t+=60){const m=maintLine(t); if(m!==prev){c.fillStyle='#2c3a6b';c.fillText(m?(LANG==='zh'?`${m} 線維修開始`:JJ(`Line ${m} maint. starts`)):(LANG==='zh'?'維修結束':JJ('maint. ends')),w-pr-110,Y(t)-3);c.strokeStyle='#2c3a6b';c.setLineDash([3,3]);c.beginPath();c.moveTo(pl,Y(t));c.lineTo(w-pr,Y(t));c.stroke();c.setLineDash([]);} prev=m; } }
   c.strokeStyle='#eef0f1';c.fillStyle='#8a949b';
   for(let m=0;m<=45;m+=5){const y=Y(now-m*60);c.beginPath();c.moveTo(pl,y);c.lineTo(w-pr,y);c.stroke();c.fillText(m===0?T('tsNow'):'-'+m+T('min'),4,y+4);}
   for(let i=0;i<=LAST;i++){const x=X(ST[i].ch);c.strokeStyle='#c9d3d8';c.beginPath();c.moveTo(x,pt);c.lineTo(x,h-pb);c.stroke();c.fillStyle='#1d2a33';c.fillText(ST[i].id,x-7,h-6);}
@@ -784,7 +787,7 @@ function drawHr(){
   c.stroke();c.fillStyle='#d9822b';for(const [x,y] of pts){c.beginPath();c.arc(x,y,2.5,0,6.28);c.fill();}c.lineWidth=1;
   c.fillStyle='#8fb3be';c.fillRect(pl,3,10,10);c.fillStyle='#5d6b75';c.fillText(T('hrCalls'),pl+14,12);
   c.fillStyle='#d9822b';c.fillRect(pl+110,7,14,3);c.fillStyle='#5d6b75';c.fillText(T('hrWait'),pl+128,12);
-  c.strokeStyle='#c0392b';c.setLineDash([4,3]);c.beginPath();c.moveTo(pl+240,8.5);c.lineTo(pl+256,8.5);c.stroke();c.setLineDash([]);c.fillText(LANG==='zh'?'隨需候車上限':'Wait ceiling',pl+260,12);
+  c.strokeStyle='#c0392b';c.setLineDash([4,3]);c.beginPath();c.moveTo(pl+240,8.5);c.lineTo(pl+256,8.5);c.stroke();c.setLineDash([]);c.fillText(LANG==='zh'?'隨需候車上限':JJ('Wait ceiling'),pl+260,12);
 }
 /* ================= 介面 ================= */
 const fmtT=t=>{const s=Math.floor(((t%86400)+86400)%86400);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');};
@@ -819,18 +822,20 @@ function updateUI(){
 }
 function evText(e){const p={...e.p};if(p.dir)p.dir=T(p.dir);return T(e.k)(p);}
 function renderStatic(){
-  document.documentElement.lang=LANG==='zh'?'zh-Hant':'en';
+  document.documentElement.lang=LANG==='zh'?'zh-Hant':LANG;
   $('ttl').innerHTML=T('ttl');$('subt').textContent=T('subt');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
-  $('langBtn').textContent=LANG==='zh'?'English':'中文';
+  $('langBtn').textContent=({zh:'English',en:'日本語',ja:'中文'})[LANG];$('fsBtn').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[LANG];
   $('rules').innerHTML=T('rules').map(r=>`<li>${r}</li>`).join('');
   const H=T('ptHead');$('ptab').innerHTML=`<tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>`+T('ptRows').map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
   $('src').textContent=T('src');
   $('lg1').innerHTML=`<span><span class="dot" style="background:${COL.A}"></span>${T('lgA')}</span><span><span class="dot" style="background:${COL.B}"></span>${T('lgB')}</span><span><span class="dot" style="background:#cfe3ef"></span>${T('lgW')}</span><span>${T('lgQ')}</span>`;
-  document.title=LANG==='zh'?'虎頭埤纜車 全天候隨需發車 營運動態模擬':'Hutoupi Cable Car — On-Demand Dispatch Simulation';
+  document.title=LANG==='zh'?'虎頭埤纜車 全天候隨需發車 營運動態模擬':JJ('Hutoupi Cable Car — On-Demand Dispatch Simulation');
   updateUI();
 }
-$('langBtn').onclick=()=>{LANG=LANG==='zh'?'en':'zh';renderStatic();};
+$('langBtn').onclick=()=>{LANG=({zh:'en',en:'ja',ja:'zh'})[LANG];try{localStorage.setItem('sky-lang',LANG)}catch(e){}renderStatic();};
+addEventListener('storage',e=>{if(e.key==='sky-lang'&&I18N[e.newValue]){LANG=e.newValue;renderStatic();}});
+$('fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});};
 $('btnRun').onclick=()=>{running=!running;updateUI();};
 $('btnReset').onclick=()=>reset(8*3600);
 $('selPhase').onchange=e=>{PH=+e.target.value;reset(now-now%60);};
