@@ -63,3 +63,12 @@
 .news a.ext:hover{color:var(--forest)}
 @media (prefers-reduced-motion:reduce){.press-card{transition:none}.press-card:hover{transform:none}}
 .news div{padding:14px 0}.news .t{font-size:17px}
+
+/* 公司介紹：原廠概念提案 */
+.concept{padding-top:24px;padding-bottom:88px}
+.concept .lead{max-width:48em;margin:14px 0 0;font-size:17px;line-height:1.8;color:var(--sub)}
+.concept-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:230px 230px;gap:20px;margin-top:34px}
+.concept-grid .vph:first-child{grid-row:1 / span 2}
+.concept-grid .vph.diag{background:#fff;border:1px solid var(--line)}
+.concept-grid .vph.diag img{object-fit:contain;padding:8px}
+.concept .src{margin:16px 0 0;font-size:13px;color:var(--sub)}
