@@ -15,6 +15,7 @@ ICON = {  # 24 格線性圖示，與審查站圖示系統一致
     'pm': '<rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/>',
     'back': '<path d="M15 5l-7 7 7 7"/>',
     'menu': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    'fs': '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 }
 CSS = ('#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;'
        'display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;'
@@ -27,7 +28,7 @@ CSS = ('#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:m
        '#sk-nav .cur{background:#17302a;color:#fff}'
        '#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}'
        '#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}'
-       '#sk-nav a:hover,#sk-nav .tg:hover{background-color:#eef2ef}'
+       '#sk-nav a:hover,#sk-nav .tg:hover,#sk-nav .fs:hover{background-color:#eef2ef}#sk-nav .fs{cursor:pointer;border-left:1px solid rgba(0,0,0,.1)}#sk-nav .fs i{font-style:normal}'
        '#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}'
        '@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}')
 
@@ -55,10 +56,15 @@ def block(rel):
     name = next(n for k, n, _ in LINKS if k == cur)
     h += f'<span class="ot cur" aria-current="page">{svg(cur)}{name}</span>'
     h += ''.join(f'<a class="ot" href="{u}">{svg(k)}{n}</a>' for k, n, u in LINKS if k != cur)
+    h += f'<button type="button" class="ot fs" title="全螢幕觀看本頁（Esc 離開）">{svg("fs")}<i>全螢幕</i></button>'
     extra = '<style>body.prt #sk-nav,body:has(.show,.pv,.ov,.blk) #sk-nav{display:none}</style>' if rel == 'review/brief/index.html' else ''
     js = ('(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}'
           'document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});'
-          'document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();')
+          'document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});'
+          'var f=n.querySelector(".fs"),d=document,de=d.documentElement;function fe(){return d.fullscreenElement||d.webkitFullscreenElement}'
+          'if(!(de.requestFullscreen||de.webkitRequestFullscreen)){f.remove()}else{'
+          'f.addEventListener("click",function(){if(fe()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{var r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);r&&r.catch&&r.catch(function(){})}});'
+          'function lb(){f.querySelector("i").textContent=fe()?"離開全螢幕":"全螢幕"}d.addEventListener("fullscreenchange",lb);d.addEventListener("webkitfullscreenchange",lb)}})();')
     return f'<!--sk-home--><style>{CSS}</style>{extra}<nav id="sk-nav" aria-label="網站導覽">{h}</nav><script>{js}</script><!--/sk-home-->'
 
 
