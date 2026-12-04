@@ -1,0 +1,7 @@
+﻿節點 Node,名稱,Name,里程 CH (m),"E (TWD97 TM2, m)","N (TWD97 TM2, m)","路線方位角 Azimuth (°, from N)",地面高程 Ground EL (m),弦線頂或 PVI 高程 String top / PVI EL (m)
+T1,T1 新化之門站,T1 Xinhua Gate Station,0.0,181971.5,2547457.9,69.2,32.5,52.6
+P1,P1 門架,P1 Portal,446.0,182388.421,2547616.308,69.2,43.41,67.7
+T2,T2 湖濱旅館站,T2 Lakeside Hotel Station,796.0,182715.441,2547740.892,60.3,40.0,68.6
+T3,T3 湖濱山城站,T3 Lakeside Hill Station,1095.2,182949.525,2547927.239,87.08,43.0,69.0
+P2,P2 門架,P2 Portal,1424.7,183226.714,2547749.091,122.72,69.9,85.7
+T4,T4 新化林場站,T4 Xinhua Forest Farm Station,1874.6,183605.244,2547505.936,122.72,46.85,66.0

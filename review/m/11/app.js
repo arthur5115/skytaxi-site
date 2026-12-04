@@ -2,12 +2,12 @@
 // Geographic positions are reference points retained from the user's original website.
 // Yellow overlays are source-traced approximate geographic polygons; not survey vectors.
 const STATIONS = [
- {id:'T1',name:'虎頭埤站',subtitle:'湖畔門戶 · 西側起點',lat:23.02712,lng:120.33603,area:21510,section:'新化段王公廟小段',fig:2,aerial:3,page:5,zoom:18,intro:'從風景區正門出發。基地分布於北側停車場與南側商業、廣場用地。',note:'北側 1105 地號為 7,118 m²；南側其餘 10 筆合計 14,392 m²，兩區分開呈現於公告圖 2。',parcels:[['1105',7118,'停車場用地'],['1106-1',185,'商業區'],['1106-2',7,'商業區'],['1107',1494,'商業區'],['1107-7',4233,'廣場用地'],['1107-1',497,'部分商業區、部分廣場用地'],['1107-8',708,'部分商業區、部分廣場用地'],['1107-9',1103,'廣場用地'],['1107-13',665,'部分商業區、廣場及道路用地'],['1107-15',821,'廣場用地'],['1090-12',4679,'廣場用地']]},
- {id:'T2',name:'湖濱旅館站',subtitle:'湖灣半島 · 旅遊服務基地',lat:23.02975,lng:120.34330,area:13654,section:'礁坑子段',fig:4,aerial:5,page:6,zoom:18,intro:'湖灣半島上的旅遊服務基地，位於原青年活動中心一帶。公告以一筆土地界定範圍。',note:'公告僅包含 589-174。西側凹口的 590、589-173、589-175 不在公告表 2 的土地清單內。',parcels:[['589-174',13654,'旅遊服務區']]},
- {id:'T3',name:'湖濱山城站',subtitle:'山城節點 · 第一種旅館區',lat:23.03185,lng:120.34615,area:26000,section:'礁坑子段',fig:6,aerial:7,page:8,zoom:18,intro:'沿湖畔進入北側山城，基地由東、西兩筆旅館區土地組成。',note:'公告表 3 與圖 6 為 589-165、589-168 兩筆。正文重複列出 589-168，本頁依表格及圖示整理。',parcels:[['589-165',8362,'第一種旅館區 · 圖中②'],['589-168',17638,'第一種旅館區 · 圖中①']]},
- {id:'T4',name:'新化林場站',subtitle:'山林入口 · 東側終點',lat:23.02735,lng:120.35225,area:195153,section:'礁坑子段',fig:8,aerial:9,page:9,zoom:17,intro:'串聯新化林場周邊，基地包含南側農業區與北側大面積公園用地。',note:'589-2 公園用地達 184,555 m²。公告圖 8 北側與西側超出圖幅；589-2 依公開地籍圖補繪完整約略範圍，以黃色虛線區別。',parcels:[['589-145',10598,'農業區 · 圖中①'],['589-2',184555,'公園用地 · 圖中②']]}
+ {id:'T1',name:'虎頭埤站',subtitle:'湖畔門戶 · 西側起點',lat:23.027279,lng:120.336264,area:21510,section:'新化段王公廟小段',fig:2,aerial:3,page:5,zoom:18,intro:'從風景區正門出發。基地分布於北側停車場與南側商業、廣場用地。',note:'北側 1105 地號為 7,118 m²；南側其餘 10 筆合計 14,392 m²，兩區分開呈現於公告圖 2。',parcels:[['1105',7118,'停車場用地'],['1106-1',185,'商業區'],['1106-2',7,'商業區'],['1107',1494,'商業區'],['1107-7',4233,'廣場用地'],['1107-1',497,'部分商業區、部分廣場用地'],['1107-8',708,'部分商業區、部分廣場用地'],['1107-9',1103,'廣場用地'],['1107-13',665,'部分商業區、廣場及道路用地'],['1107-15',821,'廣場用地'],['1090-12',4679,'廣場用地']]},
+ {id:'T2',name:'湖濱旅館站',subtitle:'湖灣半島 · 旅遊服務基地',lat:23.029864,lng:120.343509,area:13654,section:'礁坑子段',fig:4,aerial:5,page:6,zoom:18,intro:'湖灣半島上的旅遊服務基地，位於原青年活動中心一帶。公告以一筆土地界定範圍。',note:'公告僅包含 589-174。西側凹口的 590、589-173、589-175 不在公告表 2 的土地清單內。',parcels:[['589-174',13654,'旅遊服務區']]},
+ {id:'T3',name:'湖濱山城站',subtitle:'山城節點 · 第一種旅館區',lat:23.031556,lng:120.345785,area:26000,section:'礁坑子段',fig:6,aerial:7,page:8,zoom:18,intro:'沿湖畔進入北側山城，基地由東、西兩筆旅館區土地組成。',note:'公告表 3 與圖 6 為 589-165、589-168 兩筆。正文重複列出 589-168，本頁依表格及圖示整理。',parcels:[['589-165',8362,'第一種旅館區 · 圖中②'],['589-168',17638,'第一種旅館區 · 圖中①']]},
+ {id:'T4',name:'新化林場站',subtitle:'山林入口 · 東側終點',lat:23.027778,lng:120.352201,area:195153,section:'礁坑子段',fig:8,aerial:9,page:9,zoom:17,intro:'串聯新化林場周邊，基地包含南側農業區與北側大面積公園用地。',note:'589-2 公園用地達 184,555 m²。公告圖 8 北側與西側超出圖幅；589-2 依公開地籍圖補繪完整約略範圍，以黃色虛線區別。',parcels:[['589-145',10598,'農業區 · 圖中①'],['589-2',184555,'公園用地 · 圖中②']]}
 ];
-const NODES = [{id:'T1',lat:23.02712,lng:120.33603},{id:'P1',lat:23.02865,lng:120.33995},{id:'T2',lat:23.02975,lng:120.34330},{id:'T3',lat:23.03185,lng:120.34615},{id:'P2',lat:23.02955,lng:120.34925},{id:'T4',lat:23.02735,lng:120.35225}];
+const NODES = [{id:'T1',lat:23.027279,lng:120.336264},{id:'P1',lat:23.028726,lng:120.340324},{id:'T2',lat:23.029864,lng:120.343509},{id:'T3',lat:23.031556,lng:120.345785},{id:'P2',lat:23.029959,lng:120.348497},{id:'T4',lat:23.027778,lng:120.352201}];
 const FIGURES = {1:[2032,1418,3],2:[2033,1353,5],3:[2033,1261,5],4:[2033,1308,6],5:[2033,1352,7],6:[2024,1331,8],7:[2033,1359,8],8:[2033,1345,9],9:[2033,1339,10]};
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('zh-TW');
@@ -53,8 +53,8 @@ function updateBoundaries(){
 const route = L.layerGroup().addTo(liveMap);
 const coordinates = NODES.map(s=>[s.lat,s.lng]);
 L.polyline(coordinates,{color:'#0a2d24',weight:8,opacity:.65,interactive:false}).addTo(route);
-L.polyline(coordinates,{color:'#62e3c4',weight:3,opacity:1,dashArray:'9 9',lineCap:'round'}).bindPopup('<strong>六節點參考連線</strong><p>沿用原網站參考位置，折線約 1,973 m。<br>興建計畫里程為 1,947 m；正式工程線形待測量套合。</p>').addTo(route);
-NODES.filter(s=>s.id.startsWith('P')).forEach(s=>L.circleMarker([s.lat,s.lng],{radius:5,color:'#fff',weight:2,fillColor:'#173d31',fillOpacity:1}).bindTooltip(s.id+' 參考',{permanent:true,direction:'bottom',offset:[0,7],className:'support-label'}).bindPopup(`<strong>${s.id} 參考位置</strong><p>原網站座標：${s.lat.toFixed(6)}, ${s.lng.toFixed(6)}<br>尚未確認為正式工程控制點。</p>`).addTo(route));
+L.polyline(coordinates,{color:'#62e3c4',weight:3,opacity:1,dashArray:'9 9',lineCap:'round'}).bindPopup('<strong>六節點路線中心線</strong><p>依工程圖 V1.6 與 11-20 隨函節點座標（TWD97，T3 已更正）換算，全長 1,874.6 m。<br>五跨 446.0＋350.0＋299.2＋329.4＋450.0 m。</p>').addTo(route);
+NODES.filter(s=>s.id.startsWith('P')).forEach(s=>L.circleMarker([s.lat,s.lng],{radius:5,color:'#fff',weight:2,fillColor:'#173d31',fillOpacity:1}).bindTooltip(s.id+' 門架',{permanent:true,direction:'bottom',offset:[0,7],className:'support-label'}).bindPopup(`<strong>${s.id} 參考位置</strong><p>原網站座標：${s.lat.toFixed(6)}, ${s.lng.toFixed(6)}<br>尚未確認為正式工程控制點。</p>`).addTo(route));
 const markers={};
 function pinIcon(s,active=false){return L.divIcon({className:'station-marker',html:`<div class="station-pin${active?' selected':''}"><span class="pin-circle">${s.id}</span><span class="pin-name">${s.name}</span></div>`,iconSize:[36,36],iconAnchor:[18,18]});}
 STATIONS.forEach(s=>{markers[s.id]=L.marker([s.lat,s.lng],{icon:pinIcon(s),title:`${s.id} ${s.name}（參考位置）`,alt:`切換至 ${s.name}`,riseOnHover:true}).addTo(liveMap).on('click',()=>selectStation(s.id));});
