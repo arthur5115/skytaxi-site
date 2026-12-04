@@ -84,6 +84,17 @@
 .ptn h3{margin:14px 0 6px;font-size:19px}.ptn>div>p{margin:0 0 14px;font-size:14.5px;line-height:1.7;color:var(--mute)}
 .ptn ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.6}
 .ptn li{padding:9px 0;border-top:1px solid var(--line);color:var(--ink)}
+.loi{margin-top:24px;background:#fff;border-radius:14px;padding:26px 28px;display:grid;grid-template-columns:150px 1fr auto;gap:28px;align-items:center;border-left:4px solid var(--wood)}
+.loi .doc{width:150px;aspect-ratio:210/297;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.08);display:block}
+.loi .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--forest);color:#fff}
+.loi h3{margin:12px 0 6px;font-size:21px}
+.loi p{margin:0;font-size:15px;line-height:1.75;color:var(--sub)}
+.loi .ok{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px;color:var(--forest);font-weight:600}
+.loi .ok a{color:inherit}
+.loi .dl{display:flex;flex-direction:column;gap:10px}
+.loi .dl a{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-width:190px;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--forest);color:var(--forest);transition:background .2s,color .2s,transform .15s}
+.loi .dl a.pri{background:var(--forest);color:#fff}
+.loi .dl a:hover{transform:translateY(-1px);background:var(--forest);color:#fff}
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .team>div{background:#fff;border-radius:16px;padding:28px 24px 26px;text-align:center;border-bottom:4px solid var(--wood)}
 .team img{width:132px;height:132px;border-radius:50%;object-fit:cover;transform:scale(1);display:block;margin:0 auto 16px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--wood);clip-path:circle(47% at 50% 50%)}
@@ -365,6 +376,19 @@
 <div><span class="tag" data-en="Advisers">專業顧問</span><h3 data-en="Professional advisers">規劃與審查支援</h3><p data-en="Independent professional services for planning, approvals and finance.">提供規劃、送審與融資所需的專業服務。</p><ul><li>促參與契約法律</li><li>財務、會計與稅務</li><li>聯貸銀行與保險</li><li>都計、地政、大地、水保、環評、交通技師</li></ul></div>
 <div><span class="tag" data-en="Contractors">工程承攬</span><h3 data-en="Construction">興建與安裝</h3><p data-en="Build the line and stations under two works packages: the cable car system and the four stations.">依纜車系統統包與四站建築承攬兩大工程包完成全線與站體興建。</p><ul><li>纜車系統統包（兩階段工程包）</li><li>四站建築承攬（T1～T4）</li><li>基樁與特殊地工</li><li>機電、消防與垂直運輸</li></ul></div>
 <div><span class="tag" data-en="Independent">獨立查核</span><h3 data-en="Independent assurance">第三方把關</h3><p data-en="Independent of design and construction, reporting on safety and quality.">獨立於設計與施工之外，對安全與品質把關。</p><ul><li>獨立監造與設計審查</li><li>獨立安全評估（ISA／IV&amp;V）</li><li>材料試驗與檢測實驗室</li><li>耐風、耐震與防雷專項驗證</li></ul></div>
+</div>
+<div class="loi" id="loi">
+<img class="doc" src="img/loi-template-p1.webp" alt="協力廠商合作意願書空白格式第 1 頁" loading="lazy" width="150" height="212">
+<div>
+<span class="tag"><svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-en="Partner letter of intent">協力廠商合作意願書</span></span>
+<h3 data-en="Joining as a partner">加入協力廠商</h3>
+<p data-en="Partners sign a letter of intent in the format required by the Tainan City Government. Download the blank form, complete it and return it to us with your company seal.">協力廠商依臺南市政府規定格式簽署合作意願書。請下載空白格式填寫、用印後回傳本公司。</p>
+<div class="ok"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><a href="#history" data-en="Signed with the original manufacturer uScovery DMCC on 30 August 2024">系統原廠 uScovery DMCC 已於 2024 年 8 月 30 日簽署</a></div>
+</div>
+<div class="dl">
+<a class="pri" href="files/協力廠商合作意願書_空白格式.docx" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span data-en="Word form">下載 Word 格式</span></a>
+<a href="files/協力廠商合作意願書_空白格式.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span data-en="PDF form">下載 PDF 格式</span></a>
+</div>
 </div>
 </div>
 </section>
