@@ -38,7 +38,7 @@ def footer(here):
                ('/#green', '永續', 'Sustainability'), ('/#news', '新聞', 'News'),
                ('/hutoupi/', '遊客版纜車網站', 'Visitor site')]
     show = [('/media/', '展示中心總覽', 'Showroom overview'), ('/deck/', '動態簡報', 'Presentation'),
-            ('/films/', '宣傳影片', 'Films'), ('/gallery/', '效果圖庫', 'Renderings'),
+            ('/films/', '宣傳影片', 'Films'), ('/build/', '四站組裝動畫', 'Station assembly films'), ('/gallery/', '效果圖庫', 'Renderings'),
             ('/sim/3d/', '三維營運模擬', '3D operations'), ('/sim/how/', '纜車如何運行', 'How it runs'),
             ('/ops/', '營運儀表板', 'Operations dashboard'), ('/opt/', '營運最優解', 'Operations optimiser'),
             ('/media/#design', 'BIM 與規劃圖冊', 'BIM and planning drawings')]

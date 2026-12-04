@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四站構件組裝動畫｜虎頭埤纜車｜Skytaxi 雲天新能源科技</title>
+<meta name="title-en" content="Station assembly films | Hutoupi Cable Car | Skytaxi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2622;--sub:#4a5652;--mute:#5d6b66;--line:#d5ddd9;--bg:#f4f6f3;--forest:#17302a;--deep:#0f201b;--lake:#2f6f78;--wood:#d9a441;--mist:#a9b8b2}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.screen{background:var(--deep);color:#eef2f0;padding:56px 0 64px}
+.kicker{color:var(--wood);font-family:"Barlow Condensed",sans-serif;letter-spacing:.2em;font-size:14px;text-transform:uppercase;margin-bottom:8px}
+.screen h1{font-size:44px;font-weight:900;line-height:1.25;margin-bottom:10px}
+.lead{color:var(--mist);max-width:46em;margin-bottom:40px;font-size:16.5px}
+.film{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:36px;align-items:start}
+.player{border-radius:14px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#e9e7e1}
+.meta .tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--wood);margin-bottom:6px}
+.meta .tag svg,.facts svg,.pd svg,.note svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.meta h2{font-size:30px;font-weight:900;line-height:1.3}
+.meta h2 b{color:#7fc1c9;font-family:"Barlow Condensed",sans-serif;font-size:34px;margin-right:10px;letter-spacing:.04em}
+.meta .en{color:var(--mist);font-size:14px;margin-bottom:16px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.facts div{background:rgba(255,255,255,.06);border:1px solid rgba(169,184,178,.22);border-radius:10px;padding:10px 12px}
+.facts b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.facts small{display:flex;align-items:center;gap:5px;color:var(--mist);font-size:12.5px}
+.ch{list-style:none;border-top:1px solid rgba(169,184,178,.28);max-height:340px;overflow:auto}
+.ch li{border-bottom:1px solid rgba(169,184,178,.2)}
+.ch button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;width:100%;min-height:38px;padding:7px 4px;cursor:pointer;font-size:14.5px;line-height:1.45}
+.ch button:focus-visible{outline:2px solid var(--wood);outline-offset:2px;border-radius:4px}
+.ch .t{font-variant-numeric:tabular-nums;color:var(--mist)}
+.ch button:hover .t,.ch button.on .t{color:var(--wood)}
+.ch button.on{font-weight:700}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.pick{all:unset;box-sizing:border-box;position:relative;display:block;border-radius:12px;overflow:hidden;cursor:pointer;background:#e9e7e1;outline:2px solid transparent;transition:transform .2s,outline-color .2s}
+.pick:hover{transform:translateY(-2px)}
+.pick.on{outline-color:var(--wood)}
+.pick:focus-visible{outline-color:#fff}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.pick:hover img{transform:scale(1.03)}
+.pc{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(15,32,27,.85));color:#fff;font-weight:700;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.pc b{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:#9fd3d9;letter-spacing:.04em}
+.pd{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(15,32,27,.72);color:#fff;font-size:12.5px;font-variant-numeric:tabular-nums}
+.pd svg{fill:currentColor;stroke:none;width:12px;height:12px}
+.how{padding:72px 0}
+.how h2{font-size:30px;font-weight:900;margin-bottom:8px}
+.how>.wrap>p{color:var(--sub);max-width:46em;margin-bottom:30px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px}
+.steps .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e6efed;color:var(--lake);margin-bottom:14px}
+.steps .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font-size:18px;font-weight:900;margin-bottom:6px}
+.steps p{color:var(--sub);font-size:15px}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:26px;color:var(--mute);font-size:14px}
+.note svg{margin-top:4px}
+footer{background:var(--forest);color:#c9d3cf;padding:32px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="虎頭埤纜車四站構件組裝動畫：以 BIM 模型逐件依施工順序就位，完成後搭乘纜車進站。">
+<meta property="og:title" content="四站構件組裝動畫｜虎頭埤纜車｜Skytaxi 雲天新能源科技"><meta property="og:description" content="虎頭埤纜車四站構件組裝動畫：以 BIM 模型逐件依施工順序就位，完成後搭乘纜車進站。"><meta property="og:image" content="https://www.skytaxi.com.tw/build/t1.jpg"><meta property="og:type" content="website">
+<!--seo--><link rel="canonical" href="https://www.skytaxi.com.tw/build/"><link rel="alternate" hreflang="zh-Hant" href="https://www.skytaxi.com.tw/build/"><link rel="alternate" hreflang="en" href="https://www.skytaxi.com.tw/build/?lang=en"><link rel="alternate" hreflang="ja" href="https://www.skytaxi.com.tw/build/?lang=ja"><link rel="alternate" hreflang="x-default" href="https://www.skytaxi.com.tw/build/"><meta property="og:url" content="https://www.skytaxi.com.tw/build/"><meta property="og:site_name" content="Skytaxi 雲天新能源科技"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f201b"><!--/seo-->
+</head>
+<body data-skbar>
+
+<section class="screen">
+  <div class="wrap">
+    <div class="kicker">Assembly films</div>
+    <h1 data-en="Four stations, built piece by piece">四站構件組裝動畫</h1>
+    <p class="lead" data-en="Each station is taken apart from its BIM model and rebuilt in construction order: site, foundations, structure, floors, envelope and roof, then the cable rails and planting. Each film ends with a ride into the platform on the cable car.">每一站由 BIM 模型拆成獨立構件，依施工順序逐件就位：基地、基礎、結構、樓板、外殼到屋面，再鋪設纜車軌道與植栽。組裝完成後，鏡頭隨纜車進站，停靠月台。</p>
+    <div class="film">
+      <div class="player"><video id="v" src="t1.mp4" poster="t1.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="meta">
+        <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span data-en="Assembly and ride-in">構件組裝與搭乘進站</span></span>
+        <h2 id="mh"><b>T1</b><span data-en="Xinhua Gate Station">新化之門站</span></h2>
+        <p class="en" id="me">Xinhua Gate Station</p>
+        <div class="facts">
+          <div><b id="fd">0:48</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-en="Length">片長</span></small></div>
+          <div><b id="fg">0</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span data-en="Groups">構件組</span></small></div>
+          <div><b id="fp">0</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l8 4 8-4M4 12l8 4 8-4M12 3l8 4-8 4-8-4z"/></svg><span data-en="Objects">模型物件</span></small></div>
+        </div>
+        <ol class="ch" id="ch"></ol>
+      </div>
+    </div>
+    <div class="picks" role="group" aria-label="選擇車站">
+<button type="button" class="pick on" data-s="t1" aria-pressed="true">
+  <img src="t1.jpg" alt="" width="640" height="360" loading="lazy">
+  <span class="pc"><b>T1</b><span data-en="Xinhua Gate Station">新化之門站</span></span>
+  <span class="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>0:48</span>
+</button>
+<button type="button" class="pick" data-s="t2" aria-pressed="false">
+  <img src="t2.jpg" alt="" width="640" height="360" loading="lazy">
+  <span class="pc"><b>T2</b><span data-en="Lakeside Hotel Station">湖濱旅館站</span></span>
+  <span class="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>0:48</span>
+</button>
+<button type="button" class="pick" data-s="t3" aria-pressed="false">
+  <img src="t3.jpg" alt="" width="640" height="360" loading="lazy">
+  <span class="pc"><b>T3</b><span data-en="Lakeside Hill Town Station">湖濱山城站</span></span>
+  <span class="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>0:48</span>
+</button>
+<button type="button" class="pick" data-s="t4" aria-pressed="false">
+  <img src="t4.jpg" alt="" width="640" height="360" loading="lazy">
+  <span class="pc"><b>T4</b><span data-en="Xinhua Forest Station">新化林場站</span></span>
+  <span class="pd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>0:46</span>
+</button>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2 data-en="How the films are made">影片怎麼做</h2>
+    <p data-en="The geometry comes straight from the station models used for review. Nothing is redrawn for the film.">幾何全部取自審查用的車站模型，影片不另外重畫站體。</p>
+    <ol class="steps">
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="17" r="3"/></svg></span><h3 data-en="Read the model">讀取模型</h3><p data-en="Every floor and material layer of the station model is read, then split into its separate parts.">讀入車站模型的各樓層與材料圖層，拆成彼此獨立的構件。</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 20V10M12 20V6M18 20v-7"/></svg></span><h3 data-en="Order the work">排定工序</h3><p data-en="Parts are ordered by construction logic: site, foundations, structure, floors, envelope, roof, rails, planting.">依施工邏輯排序：基地、基礎、結構、樓板、外殼、屋面、軌道、植栽。</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><h3 data-en="Set each part">逐件就位</h3><p data-en="Each group drops into place with its own sound: a thud for concrete, a ring for glass and metal.">每組構件落位時配一聲音效：混凝土低沉、玻璃與金屬清脆。</p></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="12" rx="3"/><path d="M8 20l2-4M16 20l-2-4M5 11h14"/></svg></span><h3 data-en="Ride in">搭乘進站</h3><p data-en="The camera follows the cable rails at passenger eye level and stops at the platform.">鏡頭沿纜車軌道以乘客視線高度前進，停靠月台。</p></li>
+    </ol>
+    <p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-en="Models: T1 to T3 station positioning models V1.6; T4 revised model V1.2 with the corrected cantilever. Films are planning illustrations; the approved design governs.">模型版本：T1～T3 採車站定位模型 V1.6，T4 採懸臂修正版 V1.2。影片為規劃示意，以核定設計為準。</span></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-en="© 2026 Skytaxi New Energy Technology Co., Ltd. · Skytaxi.com.tw">© 2026 雲天新能源科技股份有限公司　Skytaxi.com.tw</span>
+    <span data-en="Footage is planning illustration; the approved design governs.">影片畫面為規劃示意，實際以核定設計為準。</span>
+  </div>
+</footer>
+<script>
+{
+const D = {"t1": {"ch": [[0.0, "基地整地", "Site preparation"], [2.67, "基礎・V 形柱・錨碇核心", "Foundations, V-columns & anchor core"], [9.25, "階梯商店街 2F", "Stepped shopping street, L2"], [13.38, "階梯商店街 3F", "Stepped shopping street, L3"], [17.25, "階梯商店街 4F", "Stepped shopping street, L4"], [20.0, "站層・月台", "Station level & platforms"], [23.58, "光舟網殼・天空步道", "Light-boat gridshell & sky walk"], [25.29, "纜車軌道系統", "Cable rail system"], [31.75, "搭乘進站", "Riding into the station"], [43.38, "完成模型", "Completed model"]], "dur": 48.4, "groups": 296, "pieces": 329}, "t2": {"ch": [[0.0, "基地整地", "Site preparation"], [2.67, "基礎・B1 停車層", "Foundations & B1 parking"], [3.25, "1F 基座・公共翼", "1F podium & public wing"], [5.5, "客房 2F", "Guest rooms, 2F"], [8.62, "客房 3F", "Guest rooms, 3F"], [12.42, "客房 4F", "Guest rooms, 4F"], [15.58, "客房 5F", "Guest rooms, 5F"], [18.83, "客房 6F", "Guest rooms, 6F"], [22.04, "旅館屋頂", "Hotel roof"], [22.46, "月台層", "Platform level"], [24.42, "站體摺板屋面", "Station folded-plate roof"], [25.08, "纜車軌道系統", "Cable rail system"], [27.75, "植栽與景觀", "Planting & landscape"], [31.54, "搭乘進站", "Riding into the station"], [43.17, "完成模型", "Completed model"]], "dur": 48.2, "groups": 318, "pieces": 354}, "t3": {"ch": [[0.0, "基地整地", "Site preparation"], [2.62, "B2 宴會層・擋土", "B2 banquet level & retaining walls"], [4.92, "B1 會議層", "B1 conference level"], [6.17, "站廳館・客房 1F", "Concourse & guest wings, 1F"], [8.54, "站廳館・客房 2F", "Concourse & guest wings, 2F"], [11.79, "站廳館・客房 3F", "Concourse & guest wings, 3F"], [14.54, "站廳館・客房 4F", "Concourse & guest wings, 4F"], [18.04, "5F 轉乘廳", "5F transfer hall"], [21.21, "6F 雲端餐廳", "6F sky restaurant"], [23.46, "月台層・接站樓", "Platform level & arrival hall"], [24.38, "摺板屋面", "Folded-plate roof"], [25.62, "纜車軌道系統", "Cable rail system"], [28.29, "植栽與景觀", "Planting & landscape"], [32.08, "搭乘進站", "Riding into the station"], [43.71, "完成模型", "Completed model"]], "dur": 48.7, "groups": 286, "pieces": 331}, "t4": {"ch": [[0.0, "基地整地", "Site preparation"], [2.54, "基礎・門形剛架・梯核", "Foundations, portal frames & stair core"], [11.88, "地面驛站・林間平台", "Forest lodge & ground deck"], [14.62, "月台箱體・月台", "Platform box & platforms"], [22.54, "屋面・屋頂植栽", "Roof & green roof"], [23.54, "纜車軌道系統", "Cable rail system"], [26.21, "植栽與景觀", "Planting & landscape"], [30.0, "搭乘進站", "Riding into the station"], [41.62, "完成模型", "Completed model"]], "dur": 46.6, "groups": 148, "pieces": 280}};
+const N = {"t1": ["新化之門站", "Xinhua Gate Station", "新化之門駅"], "t2": ["湖濱旅館站", "Lakeside Hotel Station", "湖濱ホテル駅"], "t3": ["湖濱山城站", "Lakeside Hill Town Station", "湖濱山城駅"], "t4": ["新化林場站", "Xinhua Forest Station", "新化林場駅"]};
+const v = document.getElementById('v'), ol = document.getElementById('ch');
+const lang = () => { try { return localStorage.getItem('sky-lang') || 'zh'; } catch (_) { return 'zh'; } };
+const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+let cur = 't1', btns = [];
+function label(zh, en) { const l = lang(); return l === 'en' ? en : l === 'ja' ? ((window.SKY_JA||{})[en] || en) : zh; }
+function show(st, play) {
+  cur = st; const d = D[st], n = N[st];
+  if (v.getAttribute('src') !== st + '.mp4') { v.src = st + '.mp4'; v.poster = st + '.jpg'; }
+  document.getElementById('mh').innerHTML = '<b>' + st.toUpperCase() + '</b>' + label(n[0], n[1]);
+  document.getElementById('me').textContent = lang() === 'en' ? '' : n[1];
+  document.getElementById('fd').textContent = fmt(d.dur);
+  document.getElementById('fg').textContent = d.groups;
+  document.getElementById('fp').textContent = d.pieces;
+  ol.innerHTML = ''; btns = [];
+  for (const [s, zh, en] of d.ch) {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    const t = document.createElement('span'); t.className = 't'; t.textContent = fmt(s);
+    const x = document.createElement('span'); x.textContent = label(zh, en);
+    b.append(t, x); li.append(b); ol.append(li); btns.push(b);
+    b.addEventListener('click', () => { v.currentTime = s + 0.05; v.play().catch(() => {}); });
+  }
+  document.querySelectorAll('.pick').forEach(p => { const on = p.dataset.s === st; p.classList.toggle('on', on); p.setAttribute('aria-pressed', on); });
+  if (play) v.play().catch(() => {});
+}
+v.addEventListener('timeupdate', () => {
+  const list = D[cur].ch; let k = 0; list.forEach(([s], i) => { if (v.currentTime >= s) k = i; });
+  btns.forEach((b, i) => b.classList.toggle('on', i === k));
+});
+v.addEventListener('ended', () => { const i = ['t1','t2','t3','t4'].indexOf(cur); if (i < 3) show(['t1','t2','t3','t4'][i+1], true); });
+document.querySelectorAll('.pick').forEach(p => p.addEventListener('click', () => { show(p.dataset.s, true); document.querySelector('.player').scrollIntoView({behavior:'smooth', block:'center'}); }));
+const h = (location.hash || '').slice(1); show(['t1','t2','t3','t4'].includes(h) ? h : 't1', false);
+document.addEventListener('skylang', () => show(cur, false));
+}
+</script>
+<script src="/v2/ja.js?v=9"></script>
+<script src="/v3/site.js?v=4"></script>
+<!--sk-home--><style>#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.82;transition:opacity .2s,box-shadow .2s}#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}#sk-nav .bk{border-left:1px solid rgba(0,0,0,.1);padding:0 16px 0 12px}#sk-nav .bk b{font-weight:700}#sk-nav .hm{width:40px;padding:0;justify-content:center;border-left:1px solid rgba(0,0,0,.1)}body:has(#sk-bar) #sk-nav .bk,body:has(#sk-bar) #sk-nav .hm{display:none}#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}#sk-nav a:hover,#sk-nav .tg:hover,#sk-nav .fs:hover,#sk-nav .bk:hover,#sk-nav .hm:hover{background-color:#eef2ef}#sk-nav .fs{cursor:pointer;border-left:1px solid rgba(0,0,0,.1)}#sk-nav .fs i{font-style:normal}#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}</style><nav id="sk-nav" aria-label="網站導覽"><button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="hm" href="/" title="回本站首頁" aria-label="回本站首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></a><a class="bk" href="/media/" title="返回上一頁（無上一頁時回展示中心）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>返回</b></a><span class="ot cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>展示中心</span><a class="ot" href="https://www.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>官網</a><a class="ot" href="https://review.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>審查資料區</a><a class="ot" href="https://review.skytaxi.com.tw/pm/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>專案管理</a><button type="button" class="ot fs" title="全螢幕觀看本頁（Esc 離開）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><i>全螢幕</i></button></nav><script>(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});var k=n.querySelector(".bk");function lg(){try{var l=localStorage.getItem("sky-lang")}catch(_){}var T={zh:["返回","網站導覽","回本站首頁"],en:["Back","Site menu","Home"],ja:["戻る","サイトメニュー","ホーム"]}[l==="en"||l==="ja"?l:"zh"];if(k)k.querySelector("b").textContent=T[0];b.setAttribute("aria-label",T[1]);var hm=n.querySelector(".hm");if(hm){hm.title=T[2];hm.setAttribute("aria-label",T[2])}}lg();document.addEventListener("skylang",lg);addEventListener("storage",lg);var pv=null;try{pv=sessionStorage.getItem("sk-prev")}catch(_){}addEventListener("pagehide",function(){try{sessionStorage.setItem("sk-prev",location.href)}catch(_){}});if(k)k.addEventListener("click",function(e){var ok=pv&&pv!==location.href;try{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\.)skytaxi\.com\.tw$/.test(r.hostname)&&r.href!==location.href)ok=true}catch(_){}if(ok&&history.length>1){e.preventDefault();history.back()}});var f=n.querySelector(".fs"),d=document,de=d.documentElement;function fe(){return d.fullscreenElement||d.webkitFullscreenElement}if(!(de.requestFullscreen||de.webkitRequestFullscreen)){f.remove()}else{f.addEventListener("click",function(){if(fe()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{var r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);r&&r.catch&&r.catch(function(){})}});function lb(){f.querySelector("i").textContent=fe()?"離開全螢幕":"全螢幕"}d.addEventListener("fullscreenchange",lb);d.addEventListener("webkitfullscreenchange",lb)}})();</script><!--/sk-home-->
+</body>
+</html>

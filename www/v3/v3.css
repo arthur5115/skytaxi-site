@@ -148,6 +148,7 @@ select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-
 .st .sth{margin:18px 0 0;font-size:18px;color:var(--ink)}
 .st .stmore{display:inline-block;margin-top:14px;font-weight:700;font-size:15px;color:var(--forest,#1f4a3d);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
 .st .stmore:hover{color:#b98a3b}
+.st .stmore.stbuild{margin-left:22px}
 .hs-poem{max-width:52em;margin:-4px 0 28px;font-size:16.5px;line-height:1.9;color:var(--sub)}
 .hs-poem b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 @media print{.ops-now{display:none}}
@@ -162,8 +163,8 @@ select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-
 .photo .ways b{font-size:17px}
 .photo .ways p{margin:6px 0 0;font-size:15px;line-height:1.7;opacity:.88}
 .tl-lead{margin:0 0 34px;max-width:52em;font-size:16px;line-height:1.8;opacity:.85}
-#design .mcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-#design .mcard .b{padding:20px 20px 22px}
-#design .mcard h3{font-size:19px}
-#design .mcard .act a,#design .mcard .act button{padding:10px 13px}
-#design .mcard .act a,#design .mcard .act button{white-space:nowrap;font-size:14px}
+#design .mcards,#watch .mcards{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+#design .mcard .b,#watch .mcard .b{padding:20px 20px 22px}
+#design .mcard h3,#watch .mcard h3{font-size:19px}
+#design .mcard .act a,#design .mcard .act button,#watch .mcard .act a,#watch .mcard .act button{padding:10px 13px}
+#design .mcard .act a,#design .mcard .act button,#watch .mcard .act a,#watch .mcard .act button{white-space:nowrap;font-size:14px}
