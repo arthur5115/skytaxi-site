@@ -66,7 +66,7 @@
     var i = l === 'en' ? 0 : 1, lead = z.slice(0, z.indexOf(k)), tail = z.slice(z.indexOf(k) + k.length);
     if (D[k]) return lead + (D[k][i] || D[k][0]) + tail;
     var P = window.SKY_PAT || [];
-    for (var j = 0; j < P.length; j++) { var m = k.match(P[j][0]); if (m) { var r = l === 'en' ? P[j][1] : (P[j][2] || P[j][1]); return lead + (typeof r === 'function' ? r(m, l) : k.replace(P[j][0], r)) + tail; } }
+    for (var j = 0; j < P.length; j++) { var m = k.match(P[j][0]); if (m) { var r = l === 'en' ? P[j][1] : (P[j][2] || P[j][1]); var o2 = typeof r === 'function' ? r(m, l) : k.replace(P[j][0], r); if (o2 != null) return lead + o2 + tail; } }
     var F = window.SKY_FRAG; if (F) { var o = k, hit = false; F.forEach(function (f) { if (o.indexOf(f[0]) >= 0) { o = o.split(f[0]).join(l === 'en' ? f[1] : (f[2] || f[1])); hit = true; } }); if (hit) return lead + o + tail; }
     return null;
   }
