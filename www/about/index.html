@@ -37,7 +37,8 @@
 .tlx p{margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--sub)}
 .fnd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .fnd .card-f{background:var(--forest);color:#fff;border-radius:18px;padding:0;position:relative;overflow:hidden}
-.fnd .card-f .fp{display:block;width:100%;height:440px;object-fit:cover;object-position:50% 12%}
+.fnd .card-f .fpw{background:#fff;padding:44px 0 36px;display:flex;justify-content:center}
+.fnd .card-f .fp{width:220px;height:220px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--wood);clip-path:circle(47% at 50% 50%)}
 .fnd .card-f .in{padding:34px 40px 40px}
 .fnd .card-f .r{font-size:13px;letter-spacing:.2em;color:#f0c674}
 .fnd .card-f .nm{font-family:"Noto Serif TC",serif;font-size:46px;font-weight:900;margin:10px 0 4px}
@@ -291,7 +292,7 @@
 <h2 class="h" data-en="Founder">創辦人</h2>
 <div class="fnd">
 <div class="card-f">
-<img class="fp" src="img/founder-uniform.jpg" alt="創辦人穆齊亨" data-en-alt="Founder Mu Chi-Henge">
+<div class="fpw"><img class="fp" src="img/founder.jpg?v=1" alt="創辦人穆齊亨" data-en-alt="Founder Mu Chi-Henge" width="220" height="220"></div>
 <div class="in">
 <div class="r">FOUNDER ・ SKYTAXI</div>
 <div class="nm">穆齊亨</div><div class="en">MU CHI-HENGE</div>
