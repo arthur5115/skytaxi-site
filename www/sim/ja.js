@@ -1,4 +1,6 @@
 /* 營運模擬（3D／經典）日文字串；鍵與 I18N.en 相同 */
+/* 網址 ?lang=en|ja 指定語言（供搜尋引擎多語索引與分享連結） */
+try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='en'||_q==='ja')localStorage.setItem('sky-lang',_q)}catch(e){}
 window.SIM_JA = {
  ttl:'虎頭埤ロープウェイ　24時間<span class="od">オンデマンド運行</span>シミュレーション',
  subt:'ストリング式ロープウェイ｜A線・B線がそれぞれ独立して往復｜1編成1〜5両、1両6席｜時刻表なし：呼び出しで発車、T1の運行管理センターが待ち人数に応じて配車',

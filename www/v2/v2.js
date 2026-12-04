@@ -1,4 +1,6 @@
 /* Skytaxi 官網 V2：頁首捲動底色、中／英／日 三語切換 */
+/* 網址 ?lang=en|ja 指定語言（供搜尋引擎多語索引與分享連結） */
+try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='en'||_q==='ja')localStorage.setItem('sky-lang',_q)}catch(e){}
 (function(){
   var top=document.querySelector('.top');
   function f(){top&&top.classList.toggle('solid',window.scrollY>40)}

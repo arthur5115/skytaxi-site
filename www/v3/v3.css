@@ -99,3 +99,28 @@
 .top .menu small{display:none}
 .top .tools{display:flex;align-items:center;gap:12px}
 .sk-tourbtn{padding:7px 12px!important;font-size:13.5px!important}
+/* 英、日文頁首較長：收緊選單、導覽鍵只留圖示，維持單列 */
+html:not([lang^="zh"]) .top .menu{gap:4px 16px}
+html:not([lang^="zh"]) .top .menu a{font-size:15px}
+html:not([lang^="zh"]) .top .sk-tourbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html:not([lang^="zh"]) .top .sk-tourbtn{padding:8px 10px}
+html:not([lang^="zh"]) .top .logo span{display:none}
+/* 鍵盤操作：所有可互動元素一致的焦點框 */
+select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #f2a93b;outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* 列印：只留內容，深色區塊改白底黑字，圖片不跨頁 */
+@media print{
+  @page{size:A4;margin:14mm}
+  .top,.foot .cols nav,#sk-nav,.sk-tourbtn,.sk-hud,.abtabs,.skip,video,iframe,.btn,.act{display:none!important}
+  html,body{background:#fff!important;color:#111!important}
+  .hero,.hero.short{display:block!important;min-height:0!important;height:auto!important;color:#111!important;padding:0!important;background:none!important}
+  .hero::before,.hero::after{display:none!important}
+  .hero .wrap{position:static!important;transform:none!important}
+  .hero>img{position:static!important;width:100%!important;height:auto!important;max-height:90mm;object-fit:cover;filter:none!important}
+  .hero .wrap{padding:6mm 0!important}.hero h1,.hero p,.hero .tag{color:#111!important;text-shadow:none!important}
+  section,.sec{padding-top:6mm!important;padding-bottom:6mm!important}
+  img,figure,table,.card,.mcard,tr{break-inside:avoid}
+  h1,h2,h3{break-after:avoid;color:#111!important}
+  a{color:#111!important;text-decoration:none}
+  main a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+}

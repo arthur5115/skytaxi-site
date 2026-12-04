@@ -76,6 +76,7 @@ window.SKY_JA={
 "Passengers enjoying the view inside a cabin": "キャビンの中で景色を楽しむ乗客",
 "Skytaxi | Cable cars above the canopy": "Skytaxi｜樹上を走るロープウェイ",
 "Home": "ホーム",
+"Showroom": "ショールーム",
 "From Xinhua Gate to Xinhua Forest — one line linking the lakeside, the hill town and the forest.": "新化之門から新化林場へ。湖畔・山の町・森を1路線で結びます。",
 "spans": "径間",
 "Only two pylons, P1 and P2": "支柱はP1・P2の2基のみ",
@@ -414,5 +415,13 @@ window.SKY_JA={
 "Hutoupi Cable Car · Photoreal renderings": "虎頭埤ロープウェイ・フォトリアル完成予想図",
 "Exteriors, public spaces and services at T1 Xinhua Gate, T2 Lakeside Hotel, T3 Lakeside Hill Town, T4 Xinhua Forest and along the line. Click any image to enlarge, browse left and right, and download the full-size file.": "T1 新化之門駅、T2 湖畔ホテル駅、T3 湖畔の山の町駅、T4 新化林場駅と路線の外観・公共空間・サービス。画像をクリックすると拡大し、左右に切り替えて原寸ファイルをダウンロードできます。",
 "Download original": "原寸をダウンロード",
-"Photoreal renderings | Hutoupi Cable Car | Skytaxi": "フォトリアル完成予想図｜虎頭埤ロープウェイ｜Skytaxi"
+"Photoreal renderings | Hutoupi Cable Car | Skytaxi": "フォトリアル完成予想図｜虎頭埤ロープウェイ｜Skytaxi",
+"This page is off the line": "このページは路線にありません",
+"The address may have changed or been mistyped. Pick up again from one of the main pages below.": "アドレスが変更されたか、入力に誤りがある可能性があります。下のメインページからお進みください。",
+"Go back": "前のページへ戻る",
+"Technology, projects and news": "技術・プロジェクト・ニュース",
+"Four stations, one line, on demand around the clock": "4駅1路線、24時間オンデマンド運行",
+"Presentations, films, renderings and simulations": "プレゼン・映像・完成予想図・シミュレーション",
+"Team, history and partnerships": "チーム・沿革・提携のご相談",
+"Page not found | Skytaxi": "ページが見つかりません｜Skytaxi"
 };

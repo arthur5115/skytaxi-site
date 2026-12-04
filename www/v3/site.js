@@ -1,4 +1,6 @@
 /* Skytaxi 官網共用：全螢幕播放（展示中心）、整頁全螢幕導覽、工具頁統一頁首、語言同步 */
+/* 網址 ?lang=en|ja 指定語言（供搜尋引擎多語索引與分享連結） */
+try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='en'||_q==='ja')localStorage.setItem('sky-lang',_q)}catch(e){}
 (function () {
   'use strict';
   var KEY = 'sky-lang';
