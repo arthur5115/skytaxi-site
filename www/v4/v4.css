@@ -494,3 +494,6 @@ img{display:block;max-width:100%}
 .fsb2:active{transform:none}
 .fnote{margin:22px 0 0;font-size:13px;color:var(--dim)}
 .opsn .lv{flex-direction:row!important;align-items:center;justify-content:flex-start!important}
+
+.vstrip{display:flex;gap:0;background:#0f1517}
+.vstrip img{min-width:0;width:100%;height:auto;display:block;object-fit:contain;aspect-ratio:auto}
