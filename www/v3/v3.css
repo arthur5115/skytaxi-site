@@ -153,9 +153,10 @@ select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-
 .hs-poem b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 @media print{.ops-now{display:none}}
 /* 首頁：車廂規格、低擾動做法 */
-.spec{list-style:none;margin:22px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px}
-.spec li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(16,40,34,.12);font-size:14.5px;font-weight:600;color:var(--ink)}
-.spec li::before{content:"";width:7px;height:7px;border-radius:50%;background:#b98a3b}
+/* 規格清單：純資訊，不做成按鈕外觀 */
+.spec{list-style:none;margin:24px 0 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;max-width:600px;border-bottom:1px solid rgba(16,40,34,.14)}
+.spec li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(16,40,34,.14);font-size:15px;font-weight:500;color:var(--ink);cursor:default}
+.spec li::before{content:"";flex:none;width:12px;height:2px;background:#b98a3b}
 .photo .glead{max-width:46em;margin:-8px 0 36px;font-size:18px;line-height:1.85;opacity:.92}
 .photo .ways-h{margin:44px 0 16px;font-size:20px;color:#f0c674}
 .photo .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}

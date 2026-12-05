@@ -125,7 +125,7 @@ input[type=range] { display: block; width: 100%; min-width: 0; height: 21px; acc
 .op-heading small { display: inline-block; margin-top: 4px }
 .settings { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; color: var(--muted); font-size: .77rem }
 .settings select { margin-right: 2px; font-size: .79rem }
-.route-scope { display: inline-flex; align-items: center; margin-right: 2px; padding: .35rem .54rem; border: 1px solid var(--line); border-radius: .4rem; color: var(--text); line-height: 1.25 }
+.route-scope { display: inline-flex; align-items: center; margin-right: 10px; padding: .35rem 12px .35rem 0; border: 0; border-right: 1px solid var(--line); border-radius: 0; cursor: default; color: var(--text); line-height: 1.25 }
 .transport {
   display: grid; grid-template-areas: "play restart timeline clock speed";
   grid-template-columns: auto auto minmax(0,1fr) auto auto;

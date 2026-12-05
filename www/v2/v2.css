@@ -47,7 +47,7 @@ html[lang=en] .zh-only,html[lang=ja] .zh-only{display:none!important}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,20,.38) 0%,rgba(10,24,20,.05) 30%,rgba(10,24,20,.55) 62%,rgba(10,24,20,.85) 100%)}
 .hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:72px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .hero .btn{text-shadow:none}
-.hero .kicker{display:inline-block;margin:0 0 16px;padding:7px 14px;border-radius:999px;background:rgba(10,24,20,.66);font-size:14px;letter-spacing:.2em;color:#f0c674;text-shadow:none}
+.hero .kicker{display:inline-flex;align-items:center;gap:14px;margin:0 0 16px;padding:0;background:none;border-radius:0;font-size:14px;letter-spacing:.2em;color:#f0c674;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.45)}.hero .kicker::before{content:"";width:36px;height:1px;background:currentColor;opacity:.85;flex:none}
 .hero h1{margin:0;font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(38px,5.2vw,76px);line-height:1.18;max-width:15em}
 .hero .sub{margin:18px 0 0;font-size:18px;max-width:40em;opacity:.92}
 .hero .tag{margin:14px 0 0;font-family:"Noto Serif TC",serif;font-size:clamp(20px,2vw,26px);max-width:28em}

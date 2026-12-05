@@ -136,8 +136,8 @@ table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--rule);text-
 table.t th{background:#e6ece9;font-weight:700;font-size:13.5px}
 table.t td.n{text-align:right}
 table.t tr.hi td{background:#fbefe6}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
-.tag.pend{background:#e3eef0;color:#2f6f78}.tag.blk{background:#f6dfd3;color:#a2471f}.tag.todo{background:#eceae2;color:#6b6450}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;white-space:nowrap}.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.bar .tag{font-weight:500;opacity:.85}.bar .tag::before{display:none}
+.tag.pend{color:#2f6f78}.tag.blk{color:#a2471f}.tag.todo{color:#6b6450}
 .tw{overflow:auto;max-height:520px;border:1px solid var(--rule);border-radius:4px}
 .tw thead th{position:sticky;top:0}
 .m3d{position:relative;height:560px;background:#dfe7e3;border:1px solid var(--rule);border-radius:6px;overflow:hidden}

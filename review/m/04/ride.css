@@ -1,7 +1,7 @@
 .ride-section{background:#e9f0e4;scroll-margin-top:1rem}
 .ride-frame{background:#fcfdf8;border:1px solid #c9dbcb;border-radius:16px;overflow:hidden}
 .ride-topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;padding:.8rem 1.1rem;background:#183c31;color:#fbfff7;font-weight:800}
-.ride-badge{border-radius:5rem;border:1px solid #ffffff55;padding:.15rem .62rem;color:#f4e6b5;font-size:.875rem}
+.ride-badge{display:inline-flex;align-items:center;gap:.45rem;color:#f4e6b5;font-size:.875rem;cursor:default}.ride-badge::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:currentColor;opacity:.75}
 .ride-stage{position:relative;aspect-ratio:1000/420;background:#deebe2;overflow:hidden}
 .ride-stage>img,.ride-overlay{position:absolute;inset:0;width:100%;height:100%}
 #ride-markers circle{fill:#fcfff9;stroke:#204e40;stroke-width:2.7}
