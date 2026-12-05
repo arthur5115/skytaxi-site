@@ -1,9 +1,9 @@
 import { bindModelDrag } from "./model-drag.js?v=1.5";
-import { getLanguage, text as tr, sectionUrl, onLanguageChange } from "./site-language.js?v=1.4";
+import { getLanguage, text as tr, sectionUrl, onLanguageChange } from "./site-language.js?v=1.6";
 import { nodes, spans, total, firstSpan, water, clearancePoints, groundPoints, parts, lineColor,
   railElevation, chainage, decimal, range } from "./model.js?v=1.4";
 import { inputs, schedule, trainState, timeAt } from "./operation.js?v=1.4";
-import { clockTime, renderEvents, renderOperation, renderRun, renderStation } from "./operation-view.js?v=1.4";
+import { clockTime, renderEvents, renderOperation, renderRun, renderStation } from "./operation-view.js?v=1.4k";
 import { canvasContext, paintScene } from "./scene.js?v=1.4";
 
 const byId = id => document.getElementById(id);

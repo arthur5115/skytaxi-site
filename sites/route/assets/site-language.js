@@ -1,3 +1,4 @@
+import { JA } from "./ja.js?v=2";
 const storageKey = "hutoupi-language";
 
 function savedLanguage() {
@@ -6,11 +7,28 @@ function savedLanguage() {
 }
 
 const query = new URLSearchParams(location.search).get("lang");
-let language = (query === "en" || query === "zh" ? query : savedLanguage()) === "en" ? "en" : "zh";
+const norm = l => l === "en" || l === "ja" ? l : "zh";
+let language = norm(query === "en" || query === "zh" || query === "ja" ? query : savedLanguage());
 const listeners = new Set();
 
 export const getLanguage = () => language;
-export const text = (zh, en) => language === "en" ? en : zh;
+const jaRules = [
+  [/^Span (\d+)$/, "第$1径間"], [/^Train (\S+)$/, "$1 列車"],
+  [/^(\S+) portal$/, "$1 門型支柱区間"], [/^(\S+) station zone$/, "$1 駅区間"]
+];
+const NUM = /\d[\d,]*(?:\.\d+)?/g;
+export const ja = en => {
+  if (typeof en !== "string" || !en) return en;
+  if (en in JA) return JA[en];
+  const m = en.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2];
+  if (core in JA) return m[1] + JA[core] + m[3];
+  for (const [re, to] of jaRules) if (re.test(core)) return m[1] + core.replace(re, to) + m[3];
+  const nums = core.match(NUM);
+  if (nums) { let i = 0; const key = core.replace(NUM, () => "{" + i++ + "}");
+    if (key in JA) return m[1] + JA[key].replace(/\{(\d+)\}/g, (_, k) => nums[+k]) + m[3]; }
+  return en;
+};
+export const text = (zh, en) => language === "en" ? en : language === "ja" ? ja(en) : zh;
 
 export function sectionUrl(path, parameters = {}) {
   const url = new URL(path, location.origin);
@@ -38,7 +56,7 @@ const sectionLinks = [...document.querySelectorAll("[data-project-link]")].map(l
 }));
 
 function renderLanguage() {
-  document.documentElement.lang = text("zh-Hant", "en");
+  document.documentElement.lang = language === "en" ? "en" : language === "ja" ? "ja" : "zh-Hant";
   for (const {element, attribute, zh, en} of translations) {
     const value = text(zh, en);
     if (attribute === "textContent") element.textContent = value;
@@ -53,7 +71,7 @@ function renderLanguage() {
 function changeLanguage(next) {
   if (next === language) return;
   language = next;
-  try { localStorage.setItem(storageKey, language); }
+  try { localStorage.setItem(storageKey, language); localStorage.setItem("sky-lang", language); }
   catch { /* The URL carries the selection between pages even without storage. */ }
   const url = new URL(location.href);
   url.searchParams.set("lang",language);

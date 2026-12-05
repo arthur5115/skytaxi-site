@@ -18,6 +18,7 @@ html,body{margin:0;background:#0f2236;color:#fff;font-family:"Noto Sans TC","Mic
 .ctl{position:absolute;right:2%;top:3.2%;display:flex;gap:8px;z-index:20}
 .ctl button{font:inherit;font-size:clamp(11px,.8vw,14px);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:.4em 1.1em;cursor:pointer;backdrop-filter:blur(4px)}
 .ctl button:hover{background:rgba(255,255,255,.2)}
+.lsw{display:inline-flex}.lsw button{border-radius:0!important;margin-left:-1px}.lsw button:first-child{border-radius:20px 0 0 20px!important;margin-left:0}.lsw button:last-child{border-radius:0 20px 20px 0!important}.lsw button.on{background:#fff;color:#0f2b33;font-weight:700}
 /* 熱點 */
 .hs{position:absolute;transform:translate(-50%,-50%);z-index:10}
 .hs .dot{width:clamp(22px,1.75vw,34px);height:clamp(22px,1.75vw,34px);border-radius:50%;background:#fff;cursor:pointer;position:relative;transition:transform .35s ease;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:pulse 2.6s infinite}
@@ -52,7 +53,7 @@ html,body{margin:0;background:#0f2236;color:#fff;font-family:"Noto Sans TC","Mic
 <section class="stage" id="stage">
   <svg id="scene" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice" aria-label="虎頭埤纜車側立面動態示意"></svg>
   <div class="ttl"><h1 id="tH"></h1><p id="tP"></p></div>
-  <div class="ctl"><button id="bNight"></button><button id="bPlay"></button><button id="bFs">⛶</button><button id="bLang">English</button></div>
+  <div class="ctl"><button id="bNight"></button><button id="bPlay"></button><button id="bFs">⛶</button><span class="lsw" id="bLang" role="group" aria-label="語言 Language"><button data-l="zh" lang="zh-Hant">中文</button><button data-l="en" lang="en">EN</button><button data-l="ja" lang="ja">日本語</button></span></div>
   <div id="hsLayer"></div>
   <div class="badge" id="badge"></div>
   <div class="stats" id="stats"></div>
@@ -370,7 +371,7 @@ function cycleHS(){if(!hsHold&&PLAY)setHS((hsIdx+1)%HS.length);}
 function applyText(){
   document.documentElement.lang=L==='zh'?'zh-Hant':L;
   document.getElementById('tH').textContent=t('h');document.getElementById('tP').innerHTML=t('p');
-  document.getElementById('bLang').textContent=({zh:'English',en:'日本語',ja:'中文'})[L];document.getElementById('scene').setAttribute('aria-label',({zh:'虎頭埤纜車側立面動態示意',en:'Animated side elevation of the Hutoupi Cable Car',ja:'虎頭埤ロープウェイ側面図アニメーション'})[L]);document.getElementById('bFs').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[L];
+  document.getElementById('bLang').querySelectorAll('button').forEach(b=>{const on=b.dataset.l===L;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.getElementById('scene').setAttribute('aria-label',({zh:'虎頭埤纜車側立面動態示意',en:'Animated side elevation of the Hutoupi Cable Car',ja:'虎頭埤ロープウェイ側面図アニメーション'})[L]);document.getElementById('bFs').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[L];
   document.getElementById('bNight').textContent=NIGHT?t('day'):t('night');
   document.getElementById('bPlay').textContent=PLAY?t('play'):t('pause');
   if(G.stLab) G.stLab.forEach((e,i)=>e.textContent=t('st')[i]);
@@ -386,7 +387,7 @@ function applyText(){
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(PLAY&&LIVE)trains.forEach(c=>update(c,dt));render();requestAnimationFrame(loop);}
 function init(){build();resetTrains();buildHS();render();}
-document.getElementById('bLang').onclick=()=>{L=({zh:'en',en:'ja',ja:'zh'})[L];try{localStorage.setItem('sky-lang',L)}catch(e){}applyText();render();};
+document.getElementById('bLang').querySelectorAll('button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('sky-lang',L)}catch(e){}applyText();render();});
 addEventListener('storage',e=>{if(e.key==='sky-lang'&&TX[e.newValue]){L=e.newValue;applyText();render();}});
 document.getElementById('bFs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});};
 document.getElementById('bPlay').onclick=()=>{PLAY=!PLAY;applyText();};

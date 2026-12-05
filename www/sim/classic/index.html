@@ -23,6 +23,7 @@ header h1 .od{background:#f2c14e;color:#3b2a00;padding:1px 10px;border-radius:4p
 header p{margin:4px 0 0;font-size:13px;opacity:.88}
 .lang{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:16px;padding:5px 14px;cursor:pointer;font:inherit;font-size:13px}
 .lang:hover{background:rgba(255,255,255,.15)}
+.lsw{display:inline-flex;gap:0}.lsw .lang{border-radius:0;margin-left:-1px}.lsw .lang:first-child{border-radius:16px 0 0 16px;margin-left:0}.lsw .lang:last-child{border-radius:0 16px 16px 0}.lsw .lang.on{background:#fff;color:#0f4c5c;font-weight:700}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
 .bar label{color:var(--sub);font-size:13px;margin-right:4px}
 .bar select,.bar button{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px 8px;color:var(--ink);cursor:pointer}
@@ -68,7 +69,7 @@ table.pt th{background:#eef3f4;font-weight:500}
     <h1 id="ttl"></h1>
     <p id="subt"></p>
   </div>
-  <button class="lang" id="fsBtn" title="全螢幕 Full screen">⛶ 全螢幕</button> <button class="lang" id="langBtn">English</button>
+  <button class="lang" id="fsBtn" title="全螢幕 Full screen">⛶ 全螢幕</button> <span class="lsw" id="langBtn" role="group" aria-label="語言 Language"><button class="lang" data-l="zh" lang="zh-Hant">中文</button><button class="lang" data-l="en" lang="en">EN</button><button class="lang" data-l="ja" lang="ja">日本語</button></span>
 </header>
 
 <div class="bar">
@@ -830,7 +831,7 @@ function renderStatic(){
   document.documentElement.lang=LANG==='zh'?'zh-Hant':LANG;
   $('ttl').innerHTML=T('ttl');$('subt').textContent=T('subt');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
-  $('langBtn').textContent=({zh:'English',en:'日本語',ja:'中文'})[LANG];$('fsBtn').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[LANG];
+  $('langBtn').querySelectorAll('button').forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('fsBtn').textContent='⛶ '+({zh:'全螢幕',en:'Full screen',ja:'全画面'})[LANG];
   $('rules').innerHTML=T('rules').map(r=>`<li>${r}</li>`).join('');
   const H=T('ptHead');$('ptab').innerHTML=`<tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr>`+T('ptRows').map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
   $('src').textContent=T('src');
@@ -838,7 +839,7 @@ function renderStatic(){
   document.title=LANG==='zh'?'虎頭埤纜車 全天候隨需發車 營運動態模擬':JJ('Hutoupi Cable Car — On-Demand Dispatch Simulation');
   updateUI();
 }
-$('langBtn').onclick=()=>{LANG=({zh:'en',en:'ja',ja:'zh'})[LANG];try{localStorage.setItem('sky-lang',LANG)}catch(e){}renderStatic();};
+$('langBtn').querySelectorAll('button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem('sky-lang',LANG)}catch(e){}renderStatic();});
 addEventListener('storage',e=>{if(e.key==='sky-lang'&&I18N[e.newValue]){LANG=e.newValue;renderStatic();}});
 $('fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});};
 $('btnRun').onclick=()=>{running=!running;updateUI();};

@@ -1,5 +1,5 @@
 import { bindModelDrag } from "../../assets/model-drag.js?v=1.5";
-import { getLanguage, onLanguageChange } from "../../assets/site-language.js?v=1.4";
+import { getLanguage, onLanguageChange, ja } from "../../assets/site-language.js?v=1.6";
 import { t1Native } from "./t1-geometry.js";
 
 const galleryAssets={"t1-aerial":"assets/t1-aerial.webp","t1-long":"assets/t1-long.webp","t1-section":"assets/t1-section.webp","t1-plan":"assets/t1-plan.webp","t1-platform":"assets/t1-platform.webp","t1-roof":"assets/t1-roof.webp","t1-structure":"assets/t1-structure.webp","t2-aerial":"assets/t2-aerial.webp","t2-basement":"assets/t2-basement.webp","t2-podium":"assets/t2-podium.webp","t2-level6":"assets/t2-level6.webp","t2-r5":"assets/t2-r5.webp","t2-north":"assets/t2-north.webp","t2-platform":"assets/t2-platform.webp","t2-structure":"assets/t2-structure.webp","t3-site":"assets/t3-site.webp","t3-aerial":"assets/t3-aerial.webp","t3-long":"assets/t3-long.webp","t3-cross":"assets/t3-cross.webp","t3-wing":"assets/t3-wing.webp","t3-platform":"assets/t3-platform.webp","t3-lake":"assets/t3-lake.webp","t3-structure":"assets/t3-structure.webp","t4-aerial":"assets/t4-aerial.webp","t4-forest":"assets/t4-forest.webp"};
@@ -1444,7 +1444,7 @@ const numbers = new Intl.NumberFormat("en-US", {maximumFractionDigits: 1});
 const escape = value => String(value).replace(/[&<>"']/g, c => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 })[c]);
-const text = value => state.lang === "en" ? value.en : value.zh;
+const text = value => state.lang === "en" ? value.en : state.lang === "ja" ? ja(value.en) : value.zh;
 const phrase = value => escape(text(value));
 const tr = key => phrase(ui[key]);
 const current = () => stations[state.station];

@@ -1,4 +1,4 @@
-import { text as tr } from "./site-language.js?v=1.4";
+import { text as tr } from "./site-language.js?v=1.6";
 import { chainage, decimal } from "./model.js?v=1.4";
 import { eventTime, inputs, timesAtStation } from "./operation.js?v=1.4";
 
