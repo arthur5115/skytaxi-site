@@ -56,6 +56,8 @@ def page0(rel):
     if rel.startswith('www/'):
         p = rel[4:]
         if p == 'index.html': return 'www', None
+        if p == 'v3/index.html': return 'www', (W + '/', '官網首頁')
+        if p.startswith('v3/'): return 'www', (W + '/v3/', '舊版首頁')
         if p.startswith('media/'): return 'media', (W + '/', '官網首頁')
         if p.split('/')[0] in ('deck', 'films', 'build', 'gallery', 'sim', 'ops', 'opt'): return 'media', (W + '/media/', '展示中心')
         return 'www', (W + '/', '官網首頁')

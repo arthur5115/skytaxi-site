@@ -5,7 +5,7 @@ import os, re, datetime
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'www')
 BASE = 'https://www.skytaxi.com.tw'
 PAGES = [  # 路徑, 優先度
-    ('/', '1.0'), ('/about/', '0.9'), ('/v2/hutoupi/', '0.9'), ('/media/', '0.8'),
+    ('/', '1.0'), ('/about/', '0.9'), ('/projects/hutoupi/', '0.9'), ('/media/', '0.8'),
     ('/deck/', '0.7'), ('/films/', '0.7'), ('/gallery/', '0.7'), ('/build/', '0.7'), ('/hutoupi/', '0.7'),
     ('/sim/3d/', '0.6'), ('/sim/how/', '0.6'), ('/sim/classic/', '0.5'), ('/ops/', '0.6'), ('/ops/board/', '0.6'), ('/opt/', '0.5'),
 ]
@@ -17,7 +17,7 @@ def block(path):
     h += [f'<meta property="og:url" content="{u}">', '<meta property="og:site_name" content="Skytaxi 雲天新能源科技">',
           '<meta property="og:locale" content="zh_TW">', '<meta property="og:locale:alternate" content="en_US">',
           '<meta property="og:locale:alternate" content="ja_JP">', '<meta name="twitter:card" content="summary_large_image">',
-          '<meta name="theme-color" content="#0f201b">', '<!--/seo-->']
+          '<meta name="theme-color" content="#141c1f">', '<!--/seo-->']
     return ''.join(h)
 for path, _ in PAGES:
     f = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/' else os.path.join(ROOT, 'index.html')

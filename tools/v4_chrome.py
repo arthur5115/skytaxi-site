@@ -1,14 +1,14 @@
 # 新版（v4）共用頁首與頁尾：寫入 www/v4/**/index.html 的 <!--v4hd-->…<!--/v4hd--> 與 <!--v4ft-->…<!--/v4ft-->
 # 用法：python3 tools/v4_chrome.py
-# 網址前綴 BASE：新版尚未切換時為 /v4，正式切換後改成空字串
+# 2026-12-05 已切換：新版在主網址，舊版在 /v3/
 import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'www'
-BASE = '/v4'
-OLD = ''  # 舊版網址前綴（切換後為 /v3）
+BASE = ''
+OLD = '/v3'  # 舊版網址前綴
 
 NAV = [('tech', BASE + '/#tech', 'Technology', '技術'),
-       ('hutoupi', BASE + '/hutoupi/', 'Hutoupi project', '虎頭埤專案'),
+       ('hutoupi', '/projects/hutoupi/', 'Hutoupi project', '虎頭埤專案'),
        ('media', BASE + '/media/', 'Showroom', '展示中心'),
        ('green', BASE + '/#green', 'Sustainability', '永續'),
        ('about', BASE + '/about/', 'Company', '公司')]
@@ -30,7 +30,7 @@ def footer():
             '<div class="co"><b>SKYTAXI</b><p data-en="SKYTAXI Limited Liability Company">雲天新能源科技股份有限公司</p>'
             '<p data-en="No. 80, Renyong E. Ln., Renwu Dist., Kaohsiung City 814<br>Tax ID 24983781">814 高雄市仁武區仁勇東巷 80 號<br>統一編號 24983781</p></div>'
             '<div><h4 data-en="Explore">探索</h4><ul>'
-            + li(BASE + '/#tech', 'Technology', '技術') + li(BASE + '/hutoupi/', 'Hutoupi Cable Car', '虎頭埤纜車')
+            + li(BASE + '/#tech', 'Technology', '技術') + li('/projects/hutoupi/', 'Hutoupi Cable Car', '虎頭埤纜車')
             + li(BASE + '/#green', 'Sustainability', '永續') + li(BASE + '/#news', 'News', '新聞') + li('/hutoupi/', 'Visitor site', '遊客版纜車網站')
             + '</ul></div><div><h4 data-en="Showroom">展示中心</h4><ul>'
             + li(BASE + '/media/', 'Showroom overview', '展示中心總覽') + li('/films/', 'Films', '宣傳影片') + li('/build/', 'Station assembly films', '四站組裝動畫')
@@ -42,10 +42,10 @@ def footer():
             '<span data-en="© 2026 Skytaxi. Renderings are for planning illustration; the approved design governs.">© 2026 Skytaxi. 效果圖為規劃示意，以核定設計為準。</span></div></footer><!--/v4ft-->')
 
 
+PAGES = {'index.html': '', 'about/index.html': 'about', 'media/index.html': 'media', 'projects/hutoupi/index.html': 'hutoupi'}
 n = 0
-for f in sorted(ROOT.glob('v4/**/index.html')):
-    rel = f.relative_to(ROOT / 'v4').parent.as_posix()
-    cur = '' if rel == '.' else rel.split('/')[0]
+for rel, cur in PAGES.items():
+    f = ROOT / rel
     s = f.read_text(encoding='utf-8')
     t = re.sub(r'<!--v4hd-->.*?<!--/v4hd-->', lambda m: header(cur), s, flags=re.S)
     t = re.sub(r'<!--v4ft-->.*?<!--/v4ft-->', lambda m: footer(), t, flags=re.S)

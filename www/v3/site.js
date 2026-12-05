@@ -219,11 +219,11 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
   // ── 2. 工具頁統一頁首（body[data-skbar]）──
   // 網站根目錄（由本檔位置推得，離線預覽也適用）；新版（v4）前綴：正式切換後改為 ''
   var ROOT = (function () { var c = document.currentScript || document.querySelector('script[src*="v3/site.js"]'); var u = c ? c.src : ''; return u ? u.replace(/v3\/site\.js.*$/, '') : '/'; })();
-  var V4P = 'v4';
+  var V4P = '';  // 2026-12-05 已切換：新版在主網址，舊版在 /v3/
   // 預覽包未收錄的頁面改連正式網站（由打包程式設定 window.SKY_OFF）
   function href(p) { var off = window.SKY_OFF; if (off && off.indexOf(p) >= 0) return 'https://www.skytaxi.com.tw' + p; var q = p.replace(/^\//, ''); if (window.SKY_IDX) q = q.replace(/(^|\/)(#|$)/, '$1index.html$2'); return ROOT + q; }
   var FT = [
-    ['explore', [['/#tech', '技術', 'Technology', '技術'], ['/hutoupi/', '虎頭埤纜車', 'Hutoupi Cable Car', '虎頭埤ロープウェイ'], ['/#green', '永續', 'Sustainability', 'サステナビリティ'], ['/#news', '新聞', 'News', 'ニュース'], ['=/hutoupi/', '遊客版纜車網站', 'Visitor site', '観光客向けサイト']]],
+    ['explore', [['/#tech', '技術', 'Technology', '技術'], ['/projects/hutoupi/', '虎頭埤纜車', 'Hutoupi Cable Car', '虎頭埤ロープウェイ'], ['/#green', '永續', 'Sustainability', 'サステナビリティ'], ['/#news', '新聞', 'News', 'ニュース'], ['=/hutoupi/', '遊客版纜車網站', 'Visitor site', '観光客向けサイト']]],
     ['show', [['/media/', '展示中心總覽', 'Showroom overview', 'ショールーム一覧'], ['=/films/', '宣傳影片', 'Films', 'プロモーション映像'], ['=/build/', '四站組裝動畫', 'Station assembly films', '4駅の組立アニメーション'], ['=/sim/3d/', '三維營運模擬', '3D operations', '3D運行シミュレーション'], ['=/ops/board/', '營運動態看板', 'Live operations board', '運行ダッシュボード']]],
     ['comp', [['/about/', '公司介紹', 'About us', '会社紹介'], ['/about/#history', '發展沿革', 'History', '沿革'], ['/about/#partners', '合作夥伴與意願書', 'Partners and letter of intent', 'パートナーと意向書']]]
   ];
@@ -233,7 +233,7 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     if (inFrame || !document.body.hasAttribute('data-skbar')) return;
     if (!document.getElementById('sk-font')) { var fl = document.createElement('link'); fl.id = 'sk-font'; fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap'; document.head.appendChild(fl); }
     var here = location.pathname, l = lang();
-    var items = [['/#tech', 'tech'], ['/hutoupi/', 'proj'], ['/media/', 'show'], ['/#green', 'green'], ['/about/', 'comp']];
+    var items = [['/#tech', 'tech'], ['/projects/hutoupi/', 'proj'], ['/media/', 'show'], ['/#green', 'green'], ['/about/', 'comp']];
     var b = document.getElementById('sk-bar') || document.createElement('header'); b.id = 'sk-bar'; b.setAttribute('data-sk-skip', '');
     b.innerHTML = '<a class="lg" href="' + u4('/') + '"><b>SKYTAXI</b><small></small></a><a class="bk" href="' + u4('/media/') + '">' + IC.l + '<span></span></a><span class="rule" aria-hidden="true"></span><nav aria-label="主選單"></nav>' +
       '<div class="lang" role="group" aria-label="Language"><button type="button" data-l="zh" lang="zh-Hant">中文</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ja" lang="ja">日本語</button></div>' +
@@ -263,9 +263,10 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
 
   // 舊版頁面：頂端提示「前往新版」（新舊版共存期間）
   function oldBar() {
-    if (inFrame || document.body.hasAttribute('data-skbar') || !document.querySelector('.top') || document.querySelector('header.hd')) return;
+    if (inFrame || !/\/v3\/(?:[a-z]+\/)?(?:index\.html)?$/.test(location.pathname) || document.querySelector('header.hd')) return;
     var l = lang(), b = document.getElementById('sk-old') || document.createElement('div'); b.id = 'sk-old'; b.setAttribute('data-sk-skip', '');
-    var nu = window.SKY_NEW || u4('/');
+    var m = location.pathname.match(/\/v3\/([a-z]+)\//), sec = m && m[1] ? m[1] : '';
+    var nu = window.SKY_NEW || href(sec === 'hutoupi' ? '/projects/hutoupi/' : sec ? '/' + sec + '/' : '/');
     b.innerHTML = '<span></span><a></a>';
     b.querySelector('span').textContent = L3(['這是舊版網站', 'You are viewing the previous site', '旧サイトを表示しています'], l);
     var a = b.querySelector('a'); a.href = nu; a.textContent = L3(['前往新版網站 →', 'Go to the new site →', '新しいサイトへ →'], l); if (window.SKY_NEW) a.target = '_top';
