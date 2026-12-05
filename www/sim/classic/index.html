@@ -7,19 +7,19 @@
 </head><body>
 <title>虎頭埤纜車 全天候隨需發車 營運動態模擬</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
   --bg:#f4f5f2; --panel:#ffffff; --ink:#1d2a33; --sub:#5d6b75; --line:#d9dee2;
-  --A:#1f6fb2; --B:#d9822b; --water:#cfe3ef; --ground:#e7e1d3; --ok:#2f8f5b; --warn:#c0392b; --accent:#0f4c5c;
+  --A:#1f6fb2; --B:#d9822b; --water:#cfe3ef; --ground:#e7e1d3; --ok:#2f8f5b; --warn:#c0392b; --accent:#141c1f;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14px;line-height:1.5}
 header{background:var(--accent);color:#fff;padding:16px 24px 14px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-header .tt{flex:1;min-width:280px}
+header .tt{flex:1;min-width:280px}header .skb{align-self:center;color:#e9eeec;text-decoration:none;font:400 17px/1 Jost,"Noto Sans TC",sans-serif;letter-spacing:.28em;padding-right:20px;margin-right:4px;border-right:1px solid rgba(233,238,236,.2)}header .skb:hover{color:#c9a66b}
 header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.5px}
-header h1 .od{background:#f2c14e;color:#3b2a00;padding:1px 10px;border-radius:4px;margin:0 6px}
+header h1 .od{color:#c9a66b;margin:0 4px}
 header p{margin:4px 0 0;font-size:13px;opacity:.88}
 .lang{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:16px;padding:5px 14px;cursor:pointer;font:inherit;font-size:13px}
 .lang:hover{background:rgba(255,255,255,.15)}
@@ -65,6 +65,7 @@ table.pt th{background:#eef3f4;font-weight:500}
 .src{font-size:12px;color:var(--sub);padding:0 24px 24px}
 </style>
 <header>
+  <a class="skb" href="/v4/" aria-label="Skytaxi 首頁">SKYTAXI</a>
   <div class="tt">
     <h1 id="ttl"></h1>
     <p id="subt"></p>

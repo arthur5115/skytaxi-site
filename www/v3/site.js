@@ -17,11 +17,13 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     backTo: { zh: '返回上一頁（無上一頁時回展示中心）', en: 'Back (or to the Showroom)', ja: '前のページへ（なければショールームへ）' },
     home: { zh: '首頁', en: 'Home', ja: 'ホーム' },
     tech: { zh: '技術', en: 'Technology', ja: '技術' },
-    proj: { zh: '專案', en: 'Projects', ja: 'プロジェクト' },
+    proj: { zh: '虎頭埤專案', en: 'Hutoupi project', ja: '虎頭埤プロジェクト' },
     show: { zh: '展示中心', en: 'Showroom', ja: 'ショールーム' },
     news: { zh: '新聞', en: 'News', ja: 'ニュース' },
     comp: { zh: '公司', en: 'Company', ja: '会社情報' },
-    fs: { zh: '全螢幕', en: 'Full screen', ja: '全画面' }
+    fs: { zh: '全螢幕', en: 'Full screen', ja: '全画面' },
+    green: { zh: '永續', en: 'Sustainability', ja: 'サステナビリティ' },
+    cta: { zh: '洽詢合作', en: 'Contact us', ja: 'お問い合わせ' }
   };
   function lang() { try { return localStorage.getItem(KEY) || 'zh'; } catch (e) { return 'zh'; } }
   function t(k) { var l = lang(); return (T[k] && (T[k][l] || T[k].zh)) || k; }
@@ -145,7 +147,7 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     '.sk-tourbtn:hover{background:rgba(255,255,255,.12)}' +
     '.sk-tourbtn svg,.sk-hud svg,.sk-fsov svg,#sk-bar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}' +
     'html.sk-tour{scroll-snap-type:y proximity}' +
-    'html.sk-tour .top,html.sk-tour #sk-nav,html.sk-tour #sk-bar{display:none!important}' +
+    'html.sk-tour .top,html.sk-tour #sk-nav,html.sk-tour #sk-bar,html.sk-tour #sk-ft{display:none!important}' +
     'html.sk-tour .sk-slide{scroll-snap-align:start;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}' +
     'html.sk-tour .hero{min-height:100vh}' +
     '.sk-hud{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483641;display:none;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(15,32,27,.88);color:#fff;font:600 14px/1 "Noto Sans TC",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);opacity:.8;transition:opacity .2s}' +
@@ -155,18 +157,31 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     '.sk-hud button:hover{background:rgba(255,255,255,.14)}' +
     '.sk-hud .n{padding:0 10px;font-family:Inter,sans-serif;letter-spacing:.04em;min-width:64px;text-align:center}' +
     '.sk-hud .on{background:#c8a064;color:#13221d}' +
-    '#sk-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:22px;padding:0 28px;height:60px;background:#0f201b;color:#fff;font:500 14.5px/1 "Noto Sans TC",sans-serif}' +
-    '#sk-bar a{color:#fff;text-decoration:none}#sk-bar a:hover{color:#c8a064}' +
-    '#sk-bar .lg{display:flex;align-items:baseline;gap:10px;font-family:Inter,sans-serif;font-weight:700;letter-spacing:.18em;font-size:17px}' +
-    '#sk-bar .lg small{font:500 13px "Noto Sans TC",sans-serif;letter-spacing:.02em;opacity:.8}' +
-    '#sk-bar .bk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1)}' +
-    '#sk-bar nav{display:flex;gap:20px;margin-left:auto}' +
-    '#sk-bar nav a[aria-current]{color:#c8a064;font-weight:700}' +
-    '#sk-bar .lang{display:flex;gap:2px;align-items:center}' +
-    '#sk-bar .lang button{border:0;background:none;color:rgba(255,255,255,.65);font:600 13.5px "Noto Sans TC",sans-serif;padding:6px 8px;cursor:pointer;border-radius:6px}' +
-    '#sk-bar .lang button[aria-pressed=true]{color:#fff;background:rgba(255,255,255,.14)}' +
-    '#sk-bar .fsb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:999px;padding:7px 12px;font:600 13.5px "Noto Sans TC",sans-serif;cursor:pointer}' +
-    '@media print{.sk-hud,.sk-tourbtn,#sk-bar{display:none!important}}';
+    '#sk-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:26px;padding:0 clamp(32px,3.4vw,56px);height:72px;background:#141c1f;color:#e9eeec;font:400 14.5px/1 Jost,"Noto Sans TC","Noto Sans JP",sans-serif;border-bottom:1px solid rgba(233,238,236,.12)}' +
+    '#sk-bar a{color:inherit;text-decoration:none}#sk-bar a,#sk-bar button{white-space:nowrap}' +
+    'html[lang=en] #sk-bar .lg small,html[lang=ja] #sk-bar .lg small{display:none}html[lang=ja] #sk-bar nav{gap:20px}' +
+    '#sk-bar .lg{display:flex;align-items:baseline;gap:14px;white-space:nowrap}' +
+    '#sk-bar .lg b{font:400 20px/1 Jost,sans-serif;letter-spacing:.28em}' +
+    '#sk-bar .lg small{font-size:13.5px;color:#aab6b4;letter-spacing:.08em}' +
+    '#sk-bar .bk{display:inline-flex;align-items:center;gap:6px;color:#aab6b4;padding:6px 0;transition:color .2s}#sk-bar .bk:hover{color:#e9eeec}' +
+    '#sk-bar .rule{flex:1;height:1px;background:rgba(233,238,236,.16);min-width:32px}' +
+    '#sk-bar nav{display:flex;gap:24px;letter-spacing:.06em}' +
+    '#sk-bar nav a{position:relative;color:#aab6b4;padding:6px 0;transition:color .2s}' +
+    '#sk-bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#c9a66b;transform:scaleX(0);transform-origin:left;transition:transform .3s}' +
+    '#sk-bar nav a:hover,#sk-bar nav a[aria-current]{color:#e9eeec}#sk-bar nav a:hover::after,#sk-bar nav a[aria-current]::after{transform:scaleX(1)}' +
+    '#sk-bar .lang{display:flex;gap:2px;align-items:center;border-left:1px solid rgba(233,238,236,.16);padding-left:18px}' +
+    '#sk-bar .lang button{border:0;background:none;color:#7f8d8c;font:400 13.5px Jost,"Noto Sans TC","Noto Sans JP",sans-serif;padding:6px 8px;cursor:pointer;letter-spacing:.04em;transition:color .2s}' +
+    '#sk-bar .lang button:hover{color:#e9eeec}#sk-bar .lang button[aria-pressed=true]{color:#e9eeec;box-shadow:inset 0 -1px 0 #c9a66b}' +
+    '#sk-bar .fsb{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(233,238,236,.35);background:none;color:#e9eeec;padding:8px 14px;font:400 13.5px Jost,"Noto Sans TC",sans-serif;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s}' +
+    '#sk-bar .fsb:hover{border-color:#c9a66b;color:#c9a66b}' +
+    '#sk-bar .cta{border:1px solid rgba(201,166,107,.7);color:#c9a66b;padding:8px 16px;font-size:13.5px;letter-spacing:.08em;white-space:nowrap;transition:background .2s,color .2s}#sk-bar .cta:hover{background:#c9a66b;color:#141c1f}' +
+    '#sk-ft{background:#141c1f;color:#aab6b4;font:400 14px/1.6 Jost,"Noto Sans TC","Noto Sans JP",sans-serif;padding:56px clamp(32px,3.4vw,56px) 84px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;border-top:1px solid rgba(233,238,236,.12)}' +
+    '#sk-ft a{color:inherit;text-decoration:none;transition:color .2s}#sk-ft a:hover{color:#e9eeec}' +
+    '#sk-ft h4{font:400 12.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#7f8d8c;margin:0 0 16px}' +
+    '#sk-ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}' +
+    '#sk-ft .co b{display:block;font:400 19px/1 Jost,sans-serif;letter-spacing:.28em;color:#e9eeec;margin-bottom:14px}#sk-ft .co p{margin:0 0 6px}' +
+    '#sk-ft .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;border-top:1px solid rgba(233,238,236,.16);padding-top:20px;font-size:12.5px;color:#7f8d8c}' +
+    '@media print{.sk-hud,.sk-tourbtn,#sk-bar,#sk-ft{display:none!important}}';
   document.head.appendChild(css);
 
   var IC = {
@@ -199,24 +214,45 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
   });
 
   // ── 2. 工具頁統一頁首（body[data-skbar]）──
+  // 新版（v4）網址前綴：正式切換後改為 ''
+  var V4 = '/v4';
+  var FT = [
+    ['explore', [['/#tech', '技術', 'Technology', '技術'], ['/hutoupi/', '虎頭埤纜車', 'Hutoupi Cable Car', '虎頭埤ロープウェイ'], ['/#green', '永續', 'Sustainability', 'サステナビリティ'], ['/#news', '新聞', 'News', 'ニュース'], ['=/hutoupi/', '遊客版纜車網站', 'Visitor site', '観光客向けサイト']]],
+    ['show', [['/media/', '展示中心總覽', 'Showroom overview', 'ショールーム一覧'], ['=/films/', '宣傳影片', 'Films', 'プロモーション映像'], ['=/build/', '四站組裝動畫', 'Station assembly films', '4駅の組立アニメーション'], ['=/sim/3d/', '三維營運模擬', '3D operations', '3D運行シミュレーション'], ['=/ops/board/', '營運動態看板', 'Live operations board', '運行ダッシュボード']]],
+    ['comp', [['/about/', '公司介紹', 'About us', '会社紹介'], ['/about/#history', '發展沿革', 'History', '沿革'], ['/about/#partners', '合作夥伴與意願書', 'Partners and letter of intent', 'パートナーと意向書']]]
+  ];
+  function L3(a, l) { return l === 'en' ? a[1] : l === 'ja' ? a[2] : a[0]; }
+  function u4(h) { return h.charAt(0) === '=' ? h.slice(1) : V4 + h; }
   function bar() {
     if (inFrame || !document.body.hasAttribute('data-skbar')) return;
+    if (!document.getElementById('sk-font')) { var fl = document.createElement('link'); fl.id = 'sk-font'; fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap'; document.head.appendChild(fl); }
     var here = location.pathname, l = lang();
-    var items = [['/#tech', 'tech'], ['/v2/hutoupi/', 'proj'], ['/media/', 'show'], ['/#news', 'news'], ['/about/', 'comp']];
-    var b = document.getElementById('sk-bar') || document.createElement('div'); b.id = 'sk-bar';
-    b.innerHTML = '<a class="lg" href="/">SKYTAXI<small></small></a><a class="bk" href="/media/">' + IC.l + '<span></span></a><nav aria-label="主選單"></nav>' +
-      '<div class="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="en">EN</button><button data-l="ja">日本語</button></div>' +
-      '<button class="fsb" type="button">' + IC.fs + '<span></span></button>';
+    var items = [['/#tech', 'tech'], ['/hutoupi/', 'proj'], ['/media/', 'show'], ['/#green', 'green'], ['/about/', 'comp']];
+    var b = document.getElementById('sk-bar') || document.createElement('header'); b.id = 'sk-bar'; b.setAttribute('data-sk-skip', '');
+    b.innerHTML = '<a class="lg" href="' + V4 + '/"><b>SKYTAXI</b><small></small></a><a class="bk" href="' + V4 + '/media/">' + IC.l + '<span></span></a><span class="rule" aria-hidden="true"></span><nav aria-label="主選單"></nav>' +
+      '<div class="lang" role="group" aria-label="Language"><button type="button" data-l="zh" lang="zh-Hant">中文</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ja" lang="ja">日本語</button></div>' +
+      '<button class="fsb" type="button">' + IC.fs + '<span></span></button><a class="cta" href="' + V4 + '/#contact"></a>';
     b.querySelector('.lg small').textContent = { zh: '雲天新能源科技', en: 'Skytaxi New Energy', ja: '雲天新能源科技' }[l];
     b.querySelector('.bk span').textContent = t('back');
+    b.querySelector('.cta').textContent = t('cta');
     var bk = b.querySelector('.bk'); bk.title = t('backTo');
     bk.onclick = function (e) { var pv = null; try { pv = sessionStorage.getItem('sk-prev'); } catch (_) {} if (pv && pv !== location.href && history.length > 1) { e.preventDefault(); history.back(); } };
     var nav = b.querySelector('nav');
-    items.forEach(function (it) { var a = document.createElement('a'); a.href = it[0]; a.textContent = t(it[1]); if (it[0] === '/media/' && here.indexOf('/media/') === 0) a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
+    items.forEach(function (it) { var a = document.createElement('a'); a.href = V4 + it[0]; a.textContent = t(it[1]); if (it[1] === 'show') a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
     b.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.l === l); x.onclick = function () { window.SKY.setLang(x.dataset.l); }; });
     b.querySelector('.fsb span').textContent = t('fs');
     b.querySelector('.fsb').onclick = function () { fsEl() ? fsExit() : fsReq(document.documentElement); };
     if (!b.parentNode) document.body.insertBefore(b, document.body.firstChild);
+    if (document.body.hasAttribute('data-noft')) return;
+    var f = document.getElementById('sk-ft') || document.createElement('footer'); f.id = 'sk-ft'; f.setAttribute('data-sk-skip', '');
+    var H = { explore: ['探索', 'Explore', '探索'], show: ['展示中心', 'Showroom', 'ショールーム'], comp: ['公司', 'Company', '会社情報'] };
+    var h = '<div class="co"><b>SKYTAXI</b><p>' + L3(['雲天新能源科技股份有限公司', 'SKYTAXI Limited Liability Company', '雲天新能源科技股份有限公司'], l) + '</p><p>' +
+      L3(['814 高雄市仁武區仁勇東巷 80 號<br>統一編號 24983781', 'No. 80, Renyong E. Ln., Renwu Dist., Kaohsiung City 814<br>Tax ID 24983781', '〒814 高雄市仁武区仁勇東巷80号<br>統一編號 24983781'], l) + '</p></div>';
+    FT.forEach(function (g) { h += '<div><h4>' + L3(H[g[0]], l) + '</h4><ul>' + g[1].map(function (x) { return '<li><a href="' + u4(x[0]) + '">' + L3(x.slice(1), l) + '</a></li>'; }).join('') + '</ul></div>'; });
+    h += '<div class="legal"><span>' + L3(['車輛與測試中心實拍照片：uSky Transport（UST Inc.），經授權使用。', 'Vehicle and test-centre photographs: uSky Transport (UST Inc.), used with permission.', '車両と試験センターの写真：uSky Transport（UST Inc.）、許諾を得て使用。'], l) +
+      '</span><span>' + L3(['© 2026 Skytaxi. 效果圖為規劃示意，以核定設計為準。', '© 2026 Skytaxi. Renderings are for planning illustration; the approved design governs.', '© 2026 Skytaxi. 完成予想図は計画段階のイメージであり、承認された設計が優先します。'], l) + '</span></div>';
+    f.innerHTML = h; f.setAttribute('translate', 'no');
+    if (!f.parentNode) document.body.appendChild(f);
   }
 
   // ── 3. 整頁全螢幕導覽（有 .top 頁首的內容頁）──

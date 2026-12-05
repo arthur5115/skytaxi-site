@@ -1,6 +1,6 @@
 :root{
-  --ink:#0f1e2b;--muted:#5b6b78;--faint:#8a96a0;--line:#dfe5ea;--paper:#f2f5f4;--panel:#fff;
-  --teal:#0e6e8c;--jade:#1f9e78;--A:#1f6fb2;--B:#d9822b;
+  --ink:#141c1f;--muted:#5b6b78;--faint:#8a96a0;--line:#dfe5ea;--paper:#f2f5f4;--panel:#fff;
+  --teal:#4a585b;--jade:#1f9e78;--A:#1f6fb2;--B:#d9822b;
   --good:#2f8f5b;--warn:#b7791f;--bad:#c0392b;
   --num:"Barlow Condensed","Noto Sans TC",sans-serif;
 }
