@@ -1,5 +1,6 @@
 /* Skytaxi 官網：日本語字典（以英文原文為鍵） */
 window.SKY_JA={
+"T1 Xinhua Gate from the front: the Light Ark and the north and south stepped streets": "T1 新化之門駅 正面：光舟と南北の階段商店街",
 "T2 Lakeside Hotel from above": "T2 湖畔ホテル駅 鳥瞰",
 "The string line over the forest canopy to T4 Xinhua Forest": "林冠の上を T4 新化林場へ向かうストリングライン",
 "Hutoupi lake by moonlight": "月明かりの虎頭埤",
