@@ -48,13 +48,14 @@ img{display:block;max-width:100%}
 .orn{position:absolute;pointer-events:none;opacity:.32;width:420px;height:420px;background:url(img/contour.svg) center/contain no-repeat}
 .ph{position:relative;overflow:hidden;background:#0f1517}
 .ph img{width:100%;height:100%;object-fit:cover}
-.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,20,.55) 0%,rgba(12,18,20,.1) 38%,rgba(12,18,20,.15) 62%,rgba(12,18,20,.72) 100%);pointer-events:none}
+.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,16,18,.42) 0%,rgba(10,16,18,0) 32%);pointer-events:none}
+.ov{text-shadow:0 1px 3px rgba(0,0,0,.35),0 0 22px rgba(0,0,0,.28)}
 
 /* ── 1. 首屏 ── */
 .hero{position:relative;height:calc(100vh - 96px - 28px);min-height:660px;max-height:980px;margin:0 var(--m) var(--gap);overflow:hidden;display:grid;grid-template-rows:56px 1fr auto}
 .hero>.bgimg{position:absolute;inset:0;z-index:0}
 .hero>.bgimg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.04);animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) forwards}
-.hero>.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,24,.35),rgba(14,22,24,.18) 40%,rgba(14,22,24,.55))}
+.hero>.bgimg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 30% at 50% 48%,rgba(10,16,18,.16),rgba(10,16,18,0) 100%)}
 @keyframes heroIn{to{transform:scale(1)}}
 .tabs{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs a{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,244,242,.92);backdrop-filter:blur(6px);transition:background .3s,color .3s}
@@ -65,14 +66,14 @@ img{display:block;max-width:100%}
 .tabs a:hover{background:rgba(233,238,236,.9);color:#141c1f}
 .tabs a span{opacity:.7;font-size:11.5px;letter-spacing:.1em}
 .hcenter{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px}
-.word{display:flex;align-items:center;gap:clamp(14px,1.6vw,28px);font:200 clamp(84px,9.2vw,150px)/1 "Jost",sans-serif;color:rgba(236,241,239,.86);letter-spacing:0;margin:0 0 34px;user-select:none}
+.word{text-shadow:0 2px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:clamp(14px,1.6vw,28px);font:200 clamp(84px,9.2vw,150px)/1 "Jost",sans-serif;color:rgba(236,241,239,.86);letter-spacing:0;margin:0 0 34px;user-select:none}
 .word i{font-style:normal;display:inline-block;opacity:0;transform:translateY(18px);animation:lt .9s cubic-bezier(.2,.7,.2,1) forwards}
 .word b{font-weight:200;width:.12em;height:.12em;border-radius:50%;background:currentColor;opacity:0;animation:lt .9s forwards;flex:none}
 @keyframes lt{to{opacity:1;transform:none}}
-.hero h1{font:300 clamp(19px,1.5vw,24px)/1.6 var(--sans);letter-spacing:.18em;margin:0;color:rgba(240,244,242,.94);text-shadow:0 1px 16px rgba(0,0,0,.35);opacity:0;animation:lt 1s 1.1s forwards}
+.hero h1{font:300 clamp(19px,1.5vw,24px)/1.6 var(--sans);letter-spacing:.18em;margin:0;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4),0 0 20px rgba(0,0,0,.35);opacity:0;animation:lt 1s 1.1s forwards}
 .hero h1 em{font-style:normal;color:var(--brass)}
-.hero .sub{margin:14px 0 0;font-size:15px;letter-spacing:.1em;color:rgba(232,238,236,.8);opacity:0;animation:lt 1s 1.3s forwards}
-.facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,rgba(16,24,26,.55),rgba(16,24,26,.82));backdrop-filter:blur(8px)}
+.hero .sub{margin:14px 0 0;font-size:15px;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 16px rgba(0,0,0,.35);opacity:0;animation:lt 1s 1.3s forwards}
+.facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(22,32,35,.62);backdrop-filter:blur(10px)}
 .facts div{padding:22px 32px 24px;border-left:1px solid var(--line);cursor:default}
 .facts div:first-child{border-left:0}
 .facts strong{display:block;font:300 34px/1.1 "Jost",var(--sans);letter-spacing:.02em}
@@ -82,7 +83,7 @@ img{display:block;max-width:100%}
 /* ── 2. 我們做什麼 ── */
 .what .banner{height:clamp(260px,32vh,330px)}
 .what .banner img{object-position:50% 45%}
-.what .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,22,24,.7) 0%,rgba(14,22,24,.25) 48%,rgba(14,22,24,0) 70%)}
+.what .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,18,.38) 0%,rgba(10,16,18,0) 42%)}
 .what .banner h2{position:absolute;left:48px;bottom:44px;z-index:2;max-width:620px}
 .grid3{display:grid;grid-template-columns:1.25fr 1fr 1fr;min-height:clamp(320px,40vh,380px)}
 .cell{position:relative;overflow:hidden;padding:40px 44px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel)}
@@ -111,38 +112,41 @@ img{display:block;max-width:100%}
 /* ── 4. 四季實測 ── */
 .sechd{display:grid;grid-template-columns:1.55fr 1fr;gap:64px;align-items:end;padding:72px 0 40px}
 .seasons{display:grid;grid-template-columns:repeat(4,1fr);height:clamp(420px,54vh,500px)}
-.seasons .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,20,.62),rgba(12,18,20,0) 34%,rgba(12,18,20,0) 66%,rgba(12,18,20,.5))}
-.seasons .t{position:absolute;left:30px;top:26px;z-index:2;font:300 28px/1.2 var(--sans)}
+
+.seasons .t{position:absolute;left:30px;top:26px;z-index:2;font:300 28px/1.2 var(--sans);text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.35)}
 .seasons .t small{display:block;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(233,238,236,.75);margin-top:6px}
+.sealbl{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.sealbl div{padding:16px 0 18px;font:300 24px/1.2 var(--sans);cursor:default}
+.sealbl small{margin-left:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 .vert{position:absolute;left:30px;bottom:30px;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:rgba(233,238,236,.72)}
 
 /* ── 5. 四座車站（滑過展開） ── */
 .stations{display:flex;height:clamp(520px,66vh,600px);gap:0}
 .st{position:relative;flex:1;overflow:hidden;transition:flex .6s cubic-bezier(.2,.7,.2,1);background:#0f1517}
-.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.78);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
-.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,20,.7),rgba(12,18,20,.05) 40%,rgba(12,18,20,.1) 60%,rgba(12,18,20,.75))}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,18,.42),rgba(10,16,18,0) 30%)}
 .stations:hover .st{flex:.8}
 .stations .st:hover{flex:1.75}
-.st:hover img{transform:scale(1.03);filter:saturate(1) brightness(.92)}
+.st:hover img{transform:scale(1.03)}
 .st .nm{position:absolute;left:32px;top:30px;right:32px;z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.55)}
 .st .nm b{display:block;font:400 13px/1 "Jost",sans-serif;letter-spacing:.3em;color:var(--brass);margin-bottom:12px}
 .st .nm strong{display:block;font:300 26px/1.3 var(--sans);letter-spacing:.04em}
 .st .nm span{display:block;margin-top:8px;font-size:14px;color:rgba(233,238,236,.8);max-width:22em;opacity:0;transform:translateY(6px);transition:opacity .4s .1s,transform .4s .1s}
 .st:hover .nm span,.st:focus-visible .nm span{opacity:1;transform:none}
-.st .go{position:absolute;right:30px;bottom:30px;z-index:2;width:46px;height:46px;border:1px solid rgba(233,238,236,.55);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}
+.st .go{position:absolute;right:30px;bottom:30px;z-index:2;width:46px;height:46px;background:rgba(20,28,31,.45);backdrop-filter:blur(4px);border:1px solid rgba(233,238,236,.7);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}
 .st .go svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 .st:hover .go{background:var(--brass);border-color:var(--brass);color:#141c1f;transform:rotate(-45deg)}
 
 /* ── 6. 永續（大照片四角文字） ── */
 .green{position:relative;height:clamp(600px,78vh,720px)}
 .green img{object-position:50% 12%}
-.green::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,20,.6),rgba(12,18,20,.1) 40%,rgba(12,18,20,.2) 60%,rgba(12,18,20,.78))}
-.green .c{position:absolute;z-index:2;max-width:400px}
+.green::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,18,.3),rgba(10,16,18,0) 30%,rgba(10,16,18,0) 70%,rgba(10,16,18,.38))}
+.green .c{position:absolute;z-index:2;max-width:400px;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 20px rgba(0,0,0,.35)}
 .green .gtl{left:56px;top:52px;max-width:560px}
 .green .gtr{right:56px;top:60px;max-width:340px}
 .green .gbl{left:56px;bottom:52px}
 .green .gbr{right:56px;bottom:52px}
-.green .c .small{color:rgba(233,238,236,.82)}
+.green .c .small{color:#fff}
 .green .big{display:block;margin-bottom:12px}
 
 /* ── 7. 最新進度 ── */
