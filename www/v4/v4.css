@@ -151,9 +151,9 @@ img{display:block;max-width:100%}
 
 /* ── 7. 最新進度 ── */
 .news{display:grid;grid-template-columns:.95fr 1.35fr;min-height:clamp(560px,72vh,640px)}
-.news .left{display:grid;grid-template-rows:auto 1fr}
-.news .left .ph img{object-position:50% 45%}
-.news .left .cell{min-height:250px}
+.news .left{display:grid;grid-template-rows:1fr auto}
+.news .left .ph img{height:auto;object-fit:contain}
+.news .left .cell{min-height:200px}
 .news .left .cell .orn{right:-150px;top:-130px}
 .news .right{position:relative;overflow:hidden;background:var(--panel);padding:48px 52px}
 .news .right .orn{right:-160px;bottom:-170px;opacity:.22}
