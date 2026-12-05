@@ -214,31 +214,34 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
   });
 
   // ── 2. 工具頁統一頁首（body[data-skbar]）──
-  // 新版（v4）網址前綴：正式切換後改為 ''
-  var V4 = '/v4';
+  // 網站根目錄（由本檔位置推得，離線預覽也適用）；新版（v4）前綴：正式切換後改為 ''
+  var ROOT = (function () { var c = document.currentScript || document.querySelector('script[src*="v3/site.js"]'); var u = c ? c.src : ''; return u ? u.replace(/v3\/site\.js.*$/, '') : '/'; })();
+  var V4P = 'v4';
+  // 預覽包未收錄的頁面改連正式網站（由打包程式設定 window.SKY_OFF）
+  function href(p) { var off = window.SKY_OFF; if (off && off.indexOf(p) >= 0) return 'https://www.skytaxi.com.tw' + p; var q = p.replace(/^\//, ''); if (window.SKY_IDX) q = q.replace(/(^|\/)(#|$)/, '$1index.html$2'); return ROOT + q; }
   var FT = [
     ['explore', [['/#tech', '技術', 'Technology', '技術'], ['/hutoupi/', '虎頭埤纜車', 'Hutoupi Cable Car', '虎頭埤ロープウェイ'], ['/#green', '永續', 'Sustainability', 'サステナビリティ'], ['/#news', '新聞', 'News', 'ニュース'], ['=/hutoupi/', '遊客版纜車網站', 'Visitor site', '観光客向けサイト']]],
     ['show', [['/media/', '展示中心總覽', 'Showroom overview', 'ショールーム一覧'], ['=/films/', '宣傳影片', 'Films', 'プロモーション映像'], ['=/build/', '四站組裝動畫', 'Station assembly films', '4駅の組立アニメーション'], ['=/sim/3d/', '三維營運模擬', '3D operations', '3D運行シミュレーション'], ['=/ops/board/', '營運動態看板', 'Live operations board', '運行ダッシュボード']]],
     ['comp', [['/about/', '公司介紹', 'About us', '会社紹介'], ['/about/#history', '發展沿革', 'History', '沿革'], ['/about/#partners', '合作夥伴與意願書', 'Partners and letter of intent', 'パートナーと意向書']]]
   ];
   function L3(a, l) { return l === 'en' ? a[1] : l === 'ja' ? a[2] : a[0]; }
-  function u4(h) { return h.charAt(0) === '=' ? h.slice(1) : V4 + h; }
+  function u4(h) { return h.charAt(0) === '=' ? href(h.slice(1)) : href((V4P ? '/' + V4P : '') + h); }
   function bar() {
     if (inFrame || !document.body.hasAttribute('data-skbar')) return;
     if (!document.getElementById('sk-font')) { var fl = document.createElement('link'); fl.id = 'sk-font'; fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap'; document.head.appendChild(fl); }
     var here = location.pathname, l = lang();
     var items = [['/#tech', 'tech'], ['/hutoupi/', 'proj'], ['/media/', 'show'], ['/#green', 'green'], ['/about/', 'comp']];
     var b = document.getElementById('sk-bar') || document.createElement('header'); b.id = 'sk-bar'; b.setAttribute('data-sk-skip', '');
-    b.innerHTML = '<a class="lg" href="' + V4 + '/"><b>SKYTAXI</b><small></small></a><a class="bk" href="' + V4 + '/media/">' + IC.l + '<span></span></a><span class="rule" aria-hidden="true"></span><nav aria-label="主選單"></nav>' +
+    b.innerHTML = '<a class="lg" href="' + u4('/') + '"><b>SKYTAXI</b><small></small></a><a class="bk" href="' + u4('/media/') + '">' + IC.l + '<span></span></a><span class="rule" aria-hidden="true"></span><nav aria-label="主選單"></nav>' +
       '<div class="lang" role="group" aria-label="Language"><button type="button" data-l="zh" lang="zh-Hant">中文</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ja" lang="ja">日本語</button></div>' +
-      '<button class="fsb" type="button">' + IC.fs + '<span></span></button><a class="cta" href="' + V4 + '/#contact"></a>';
+      '<button class="fsb" type="button">' + IC.fs + '<span></span></button><a class="cta" href="' + u4('/#contact') + '"></a>';
     b.querySelector('.lg small').textContent = { zh: '雲天新能源科技', en: 'Skytaxi New Energy', ja: '雲天新能源科技' }[l];
     b.querySelector('.bk span').textContent = t('back');
     b.querySelector('.cta').textContent = t('cta');
     var bk = b.querySelector('.bk'); bk.title = t('backTo');
     bk.onclick = function (e) { var pv = null; try { pv = sessionStorage.getItem('sk-prev'); } catch (_) {} if (pv && pv !== location.href && history.length > 1) { e.preventDefault(); history.back(); } };
     var nav = b.querySelector('nav');
-    items.forEach(function (it) { var a = document.createElement('a'); a.href = V4 + it[0]; a.textContent = t(it[1]); if (it[1] === 'show') a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
+    items.forEach(function (it) { var a = document.createElement('a'); a.href = u4(it[0]); a.textContent = t(it[1]); if (it[1] === 'show') a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
     b.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.l === l); x.onclick = function () { window.SKY.setLang(x.dataset.l); }; });
     b.querySelector('.fsb span').textContent = t('fs');
     b.querySelector('.fsb').onclick = function () { fsEl() ? fsExit() : fsReq(document.documentElement); };
