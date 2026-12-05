@@ -9,7 +9,7 @@
     '虎頭埤纜車 營運儀表板': E('Hutoupi Cable Car operations dashboard', '虎頭埤ロープウェイ 運行ダッシュボード'),
     '虎頭埤纜車 營運儀表板｜運量與服務水準': E('Operations dashboard | Hutoupi Cable Car', '運行ダッシュボード｜虎頭埤ロープウェイ'),
     '運量與服務水準｜24 小時隨需發車｜數值為依定案運轉參數之模擬值': E('Ridership and service level | 24-hour on-demand service | Figures are simulated from the approved operating parameters', '利用者数とサービス水準｜24時間オンデマンド運行｜数値は確定運転パラメータによるシミュレーション値'),
-    '平面模擬': E('2D simulation', '平面シミュレーション'), '3D 模擬': E('3D simulation', '3Dシミュレーション'),
+    '平面模擬': E('2D simulation', '平面シミュレーション'), '動態看板': E('Live board', 'ライブボード'), '3D 模擬': E('3D simulation', '3Dシミュレーション'),
     '年運量': E('Annual ridership', '年間利用者数'), '保守 65 萬': E('Low 650k', '保守 65万'), '主情境 75 萬': E('Base 750k', '基本 75万'), '壓力 85 萬': E('High 850k', '高負荷 85万'),
     '日型': E('Day type', '日タイプ'), '全年平均日': E('Annual average day', '年間平均日'), '平均日': E('Average day', '平均日'), '假日尖峰日': E('Holiday peak day', '休日ピーク日'), '運能檢核：連續派車': E('Capacity check: continuous dispatch', '輸送力検証：連続配車'),
     '營運階段': E('Phase', '運行段階'), '全線 T1–T4': E('Full line T1–T4', '全線 T1–T4'), '第一階段 T1–T3': E('Phase 1 T1–T3', '第1期 T1–T3'),

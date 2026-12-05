@@ -40,7 +40,7 @@ def footer(here):
     show = [('/media/', '展示中心總覽', 'Showroom overview'), ('/deck/', '動態簡報', 'Presentation'),
             ('/films/', '宣傳影片', 'Films'), ('/build/', '四站組裝動畫', 'Station assembly films'), ('/gallery/', '效果圖庫', 'Renderings'),
             ('/sim/3d/', '三維營運模擬', '3D operations'), ('/sim/how/', '纜車如何運行', 'How it runs'),
-            ('/ops/', '營運儀表板', 'Operations dashboard'), ('/opt/', '營運最優解', 'Operations optimiser'),
+            ('/ops/', '營運儀表板', 'Operations dashboard'), ('/ops/board/', '營運動態看板', 'Live operations board'), ('/opt/', '營運最優解', 'Operations optimiser'),
             ('/media/#design', 'BIM 與規劃圖冊', 'BIM and planning drawings')]
     comp = [('/about/', '公司介紹', 'About us'), ('/about/#history', '發展沿革', 'History'),
             ('/about/#partners', '合作夥伴與意願書', 'Partners and letter of intent'),

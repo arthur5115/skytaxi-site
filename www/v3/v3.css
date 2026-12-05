@@ -168,3 +168,5 @@ select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-
 #design .mcard h3,#watch .mcard h3{font-size:19px}
 #design .mcard .act a,#design .mcard .act button,#watch .mcard .act a,#watch .mcard .act button{padding:10px 13px}
 #design .mcard .act a,#design .mcard .act button,#watch .mcard .act a,#watch .mcard .act button{white-space:nowrap;font-size:14px}
+
+.mcard .inl{color:#2f6f78;font-weight:700;text-decoration:none;white-space:nowrap}.mcard .inl:hover{text-decoration:underline;text-underline-offset:3px}

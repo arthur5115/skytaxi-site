@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虎頭埤纜車 營運看板｜即時動態</title>
+<meta name="description" content="虎頭埤纜車營運看板：以點陣圖示即時呈現車廂位置、候車人數、隨需發車達成率與全線縱斷面，數值取自定案運轉參數之派車模擬。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="board.css?v=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="虎頭埤纜車 營運看板｜即時動態"><meta property="og:description" content="以點陣圖示即時呈現車廂位置、候車人數、隨需發車達成率與全線縱斷面。"><meta property="og:image" content="https://www.skytaxi.com.tw/img/board-thumb.jpg"><meta property="og:type" content="website">
+<!--seo--><link rel="canonical" href="https://www.skytaxi.com.tw/ops/board/"><link rel="alternate" hreflang="zh-Hant" href="https://www.skytaxi.com.tw/ops/board/"><link rel="alternate" hreflang="en" href="https://www.skytaxi.com.tw/ops/board/?lang=en"><link rel="alternate" hreflang="ja" href="https://www.skytaxi.com.tw/ops/board/?lang=ja"><link rel="alternate" hreflang="x-default" href="https://www.skytaxi.com.tw/ops/board/"><meta property="og:url" content="https://www.skytaxi.com.tw/ops/board/"><meta property="og:site_name" content="Skytaxi 雲天新能源科技"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0f201b"><!--/seo-->
+</head>
+<body data-skbar>
+<div class="glow" aria-hidden="true"></div>
+<header class="head wrap">
+  <div class="brand">
+    <h1><span class="dot-title">HUTOUPI</span><span class="dot-sub" data-en="Cable car operations board">纜車營運看板</span></h1>
+    <p class="sys"><i class="pulse" id="sysDot"></i><span id="sysTx">全線正常營運</span></p>
+  </div>
+  <div class="ctl" role="group" aria-label="播放與情境">
+    <span class="live" id="liveTag">LIVE</span>
+    <div class="seg" id="spd" role="radiogroup" aria-label="播放速度">
+      <button type="button" data-v="1" class="on" aria-checked="true" role="radio">1×</button>
+      <button type="button" data-v="30" role="radio" aria-checked="false">30×</button>
+      <button type="button" data-v="300" role="radio" aria-checked="false">300×</button>
+    </div>
+    <button type="button" class="now" id="btnNow" data-en="Now">回到此刻</button>
+    <div class="seg" id="ann" role="radiogroup" aria-label="年運量情境">
+      <button type="button" data-v="650000" role="radio" aria-checked="false"><span data-en="650k">65 萬</span></button>
+      <button type="button" data-v="750000" class="on" role="radio" aria-checked="true"><span data-en="750k">75 萬</span></button>
+      <button type="button" data-v="850000" role="radio" aria-checked="false"><span data-en="850k">85 萬</span></button>
+    </div>
+    <a class="alt" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span data-en="Analysis dashboard">分析版儀表板</span></a>
+  </div>
+</header>
+
+<main class="grid wrap">
+  <section class="card c-now">
+    <h2><b>01</b><span data-en="Now">此刻</span></h2>
+    <div class="ring-box"><canvas id="cvClock" aria-hidden="true"></canvas>
+      <div class="ring-mid"><b class="num xl" id="tNow">--:--</b><small id="tMode">日間｜兩線待命</small></div></div>
+    <dl class="stats"><div><dt data-en="Day type">日型</dt><dd id="tDay">12月平均日</dd></div><div><dt data-en="Scenario">情境</dt><dd id="tAnn">75 萬</dd></div><div><dt data-en="Line">路線</dt><dd>T1–T4</dd></div></dl>
+  </section>
+
+  <section class="card c-pax">
+    <h2><b>02</b><span data-en="Passengers today">今日載客</span></h2>
+    <p class="big"><b class="num xl" id="pTot">0</b><small data-en="trips">人次</small></p>
+    <canvas id="cvEq" aria-hidden="true"></canvas>
+    <dl class="stats"><div><dt data-en="Full-day forecast">全日預估</dt><dd id="pDay">0</dd></div><div><dt data-en="Progress">進度</dt><dd id="pPct">0%</dd></div><div><dt data-en="Busiest hour">最忙時段</dt><dd id="pPk">--</dd></div></dl>
+  </section>
+
+  <section class="card c-wait">
+    <h2><b>03</b><span data-en="Waiting on platforms">月台候車</span></h2>
+    <canvas id="cvWait" aria-hidden="true"></canvas>
+    <dl class="stats"><div><dt data-en="Waiting">候車</dt><dd><span id="wN">0</span><small data-en="people"> 人</small></dd></div><div><dt data-en="Longest">最長</dt><dd><span id="wMax">0</span><small data-en="s"> 秒</small></dd></div><div><dt data-en="Limit">上限</dt><dd><span id="wCeil">342</span><small data-en="s"> 秒</small></dd></div></dl>
+  </section>
+
+  <section class="card c-rate">
+    <h2><b>04</b><span data-en="On-demand success">隨需發車達成</span></h2>
+    <div class="ring-box"><canvas id="cvRate" aria-hidden="true"></canvas>
+      <div class="ring-mid"><b class="num xl" id="rPct">0</b><small data-en="% within limit">% 候車在上限內</small></div></div>
+    <dl class="stats"><div><dt data-en="Target">目標</dt><dd>98.0%</dd></div><div><dt data-en="Avg wait">平均候車</dt><dd><span id="rAvg">0</span><small data-en="s"> 秒</small></dd></div><div><dt data-en="Dispatches">發車</dt><dd id="rDep">0</dd></div></dl>
+  </section>
+
+  <section class="card c-map">
+    <h2><b>05</b><span data-en="Live route">全線即時位置</span><em class="hint" data-en="Plan, TWD97, north up">平面｜TWD97｜上為北</em></h2>
+    <canvas id="cvMap" aria-label="全線平面，車廂即時位置"></canvas>
+    <ul class="legend"><li><i class="lgd a"></i><span data-en="Line A">A 線</span></li><li><i class="lgd b"></i><span data-en="Line B">B 線</span></li><li><i class="lgd w"></i><span data-en="Reservoir">虎頭埤水面</span></li><li><i class="lgd p"></i><span data-en="Portal">門架</span></li></ul>
+  </section>
+
+  <section class="card c-cab">
+    <h2><b>06</b><span data-en="Cabin">車廂</span><em class="hint" id="cabId">A1</em></h2>
+    <canvas id="cvCab" aria-hidden="true"></canvas>
+    <p class="cab-st" id="cabSt">東行運行</p>
+    <dl class="stats"><div><dt data-en="Riders">乘客</dt><dd><span id="cabPax">0</span><small id="cabSeat">／18</small></dd></div><div><dt data-en="Speed">速度</dt><dd><span id="cabV">0</span><small> km/h</small></dd></div><div><dt data-en="Position">位置</dt><dd><span id="cabPos">0</span><small> km</small></dd></div></dl>
+  </section>
+
+  <section class="card c-prof">
+    <h2><b>07</b><span data-en="Longitudinal profile">全線縱斷面</span><em class="hint" data-en="Vertical scale exaggerated">高程比例放大</em></h2>
+    <canvas id="cvProf" aria-label="全線縱斷面，車廂即時高程"></canvas>
+  </section>
+
+  <section class="card c-wave">
+    <h2><b>08</b><span data-en="Speed trace">速度軌跡</span><em class="hint" id="waveId">A1</em></h2>
+    <canvas id="cvWave" aria-hidden="true"></canvas>
+    <dl class="stats"><div><dt data-en="Now">此刻</dt><dd><span id="wvNow">0</span><small> km/h</small></dd></div><div><dt data-en="Running">運行中</dt><dd><span id="wvRun">0</span><small id="wvTot">／22 輛</small></dd></div><div><dt data-en="Top speed">最高</dt><dd>40<small> km/h</small></dd></div></dl>
+  </section>
+
+  <section class="card c-od">
+    <h2><b>09</b><span data-en="Trips between stations">起訖流向</span></h2>
+    <canvas id="cvOD" aria-hidden="true"></canvas>
+    <dl class="stats"><div><dt data-en="Busiest pair">最大流向</dt><dd id="odTop">--</dd></div><div><dt data-en="Eastbound">東行</dt><dd id="odE">0</dd></div><div><dt data-en="Westbound">西行</dt><dd id="odW">0</dd></div></dl>
+  </section>
+
+  <section class="card c-fleet">
+    <h2><b>10</b><span data-en="Fleet">車隊</span></h2>
+    <canvas id="cvFleet" aria-hidden="true"></canvas>
+    <ul class="legend sm"><li><i class="lgd run"></i><span data-en="Running">運行</span> <b id="fRun">0</b></li><li><i class="lgd std"></i><span data-en="Standby">待命</span> <b id="fStd">0</b></li><li><i class="lgd mnt"></i><span data-en="Maintenance">維修</span> <b id="fMnt">0</b></li><li><i class="lgd spr"></i><span data-en="Spare / depot">備用與存車</span> <b id="fSpr">0</b></li></ul>
+  </section>
+
+  <section class="card c-seat">
+    <h2><b>11</b><span data-en="Seat use">座位利用</span></h2>
+    <p class="big"><b class="num xl" id="sPct">0</b><small>%</small></p>
+    <canvas id="cvSeat" aria-hidden="true"></canvas>
+    <p class="note" data-en="Passenger-km over seat-km, today so far">今日至此刻：人公里 ÷ 座位公里</p>
+  </section>
+
+  <section class="card c-year">
+    <h2><b>12</b><span data-en="Year by month">全年月別</span></h2>
+    <p class="big"><b class="num xl" id="yTot">75</b><small data-en="k trips / year">萬人次／年</small></p>
+    <canvas id="cvYear" aria-hidden="true"></canvas>
+    <p class="note" data-en="Split by Hutoupi visitor history, 2019–2024">依虎頭埤歷年遊客月別比例</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p data-en="All figures are dispatch-simulation results from the approved operating parameters; the same settings always give the same result.">所有數值皆為依定案運轉參數之派車模擬結果，同一設定結果相同。</p>
+  <p class="sig"><span class="dot-title sm">SKYTAXI</span></p>
+</footer>
+
+<script src="../engine.js?v=6"></script>
+<script src="board.js?v=1"></script>
+<script src="/v2/ja.js?v=10"></script>
+<script src="/v3/site.js?v=4"></script>
+<!--sk-home--><style>#sk-nav{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483646;display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;font:500 14px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.04em;background:#fff;border:1px solid rgba(0,0,0,.12);box-shadow:0 3px 12px rgba(0,0,0,.18);opacity:.82;transition:opacity .2s,box-shadow .2s}#sk-nav:hover,#sk-nav:focus-within,#sk-nav.open{opacity:1;box-shadow:0 4px 18px rgba(0,0,0,.25)}#sk-nav a,#sk-nav button,#sk-nav span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;color:#17302a;text-decoration:none;border:0;background:none;font:inherit;letter-spacing:inherit;white-space:nowrap}#sk-nav .tg{width:40px;padding:0;justify-content:center;cursor:pointer}#sk-nav .bk{border-left:1px solid rgba(0,0,0,.1);padding:0 16px 0 12px}#sk-nav .bk b{font-weight:700}#sk-nav .hm{width:40px;padding:0;justify-content:center;border-left:1px solid rgba(0,0,0,.1)}body:has(#sk-bar) #sk-nav .bk,body:has(#sk-bar) #sk-nav .hm{display:none}#sk-nav svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#sk-nav .cur{background:#17302a;color:#fff}#sk-nav .ot{max-width:0;padding-left:0;padding-right:0;overflow:hidden;transition:max-width .25s,padding .25s}#sk-nav:hover .ot,#sk-nav:focus-within .ot,#sk-nav.open .ot{max-width:12em;padding-left:14px;padding-right:14px}#sk-nav a:hover,#sk-nav .tg:hover,#sk-nav .fs:hover,#sk-nav .bk:hover,#sk-nav .hm:hover{background-color:#eef2ef}#sk-nav .fs{cursor:pointer;border-left:1px solid rgba(0,0,0,.1)}#sk-nav .fs i{font-style:normal}#sk-nav a:focus-visible,#sk-nav button:focus-visible{outline:3px solid #ff6f59;outline-offset:-3px}@media (prefers-reduced-motion:reduce){#sk-nav,#sk-nav .ot{transition:none}}@media print{#sk-nav{display:none}}</style><nav id="sk-nav" aria-label="網站導覽"><button type="button" class="tg" aria-expanded="false" aria-label="開啟網站導覽" title="網站導覽"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="hm" href="/" title="回本站首頁" aria-label="回本站首頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/></svg></a><a class="bk" href="/media/" title="返回上一頁（無上一頁時回展示中心）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>返回</b></a><span class="ot cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>展示中心</span><a class="ot" href="https://www.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>官網</a><a class="ot" href="https://review.skytaxi.com.tw/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>審查資料區</a><a class="ot" href="https://review.skytaxi.com.tw/pm/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg>專案管理</a><button type="button" class="ot fs" title="全螢幕觀看本頁（Esc 離開）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><i>全螢幕</i></button></nav><script>(function(){var n=document.getElementById("sk-nav");if(!n)return;if(self!==top){n.remove();return}document.body.appendChild(n);var b=n.querySelector(".tg");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});var k=n.querySelector(".bk");function lg(){try{var l=localStorage.getItem("sky-lang")}catch(_){}var T={zh:["返回","網站導覽","回本站首頁"],en:["Back","Site menu","Home"],ja:["戻る","サイトメニュー","ホーム"]}[l==="en"||l==="ja"?l:"zh"];if(k)k.querySelector("b").textContent=T[0];b.setAttribute("aria-label",T[1]);var hm=n.querySelector(".hm");if(hm){hm.title=T[2];hm.setAttribute("aria-label",T[2])}}lg();document.addEventListener("skylang",lg);addEventListener("storage",lg);var pv=null;try{pv=sessionStorage.getItem("sk-prev")}catch(_){}addEventListener("pagehide",function(){try{sessionStorage.setItem("sk-prev",location.href)}catch(_){}});if(k)k.addEventListener("click",function(e){var ok=pv&&pv!==location.href;try{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\.)skytaxi\.com\.tw$/.test(r.hostname)&&r.href!==location.href)ok=true}catch(_){}if(ok&&history.length>1){e.preventDefault();history.back()}});var f=n.querySelector(".fs"),d=document,de=d.documentElement;function fe(){return d.fullscreenElement||d.webkitFullscreenElement}if(!(de.requestFullscreen||de.webkitRequestFullscreen)){f.remove()}else{f.addEventListener("click",function(){if(fe()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{var r=(de.requestFullscreen||de.webkitRequestFullscreen).call(de);r&&r.catch&&r.catch(function(){})}});function lb(){f.querySelector("i").textContent=fe()?"離開全螢幕":"全螢幕"}d.addEventListener("fullscreenchange",lb);d.addEventListener("webkitfullscreenchange",lb)}})();</script><!--/sk-home-->
+</body>
+</html>

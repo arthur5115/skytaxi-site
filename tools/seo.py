@@ -7,7 +7,7 @@ BASE = 'https://www.skytaxi.com.tw'
 PAGES = [  # 路徑, 優先度
     ('/', '1.0'), ('/about/', '0.9'), ('/v2/hutoupi/', '0.9'), ('/media/', '0.8'),
     ('/deck/', '0.7'), ('/films/', '0.7'), ('/gallery/', '0.7'), ('/build/', '0.7'), ('/hutoupi/', '0.7'),
-    ('/sim/3d/', '0.6'), ('/sim/how/', '0.6'), ('/sim/classic/', '0.5'), ('/ops/', '0.6'), ('/opt/', '0.5'),
+    ('/sim/3d/', '0.6'), ('/sim/how/', '0.6'), ('/sim/classic/', '0.5'), ('/ops/', '0.6'), ('/ops/board/', '0.6'), ('/opt/', '0.5'),
 ]
 def block(path):
     u = BASE + path
