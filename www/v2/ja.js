@@ -1,5 +1,7 @@
 /* Skytaxi 官網：日本語字典（以英文原文為鍵） */
 window.SKY_JA={
+"T2 Lakeside Hotel from above": "T2 湖畔ホテル駅 鳥瞰",
+"The string line over the forest canopy to T4 Xinhua Forest": "林冠の上を T4 新化林場へ向かうストリングライン",
 "Hutoupi lake by moonlight": "月明かりの虎頭埤",
 "Reviewing the system with the operations team": "メーカーの運行チームと一項目ずつ確認",
 "T3 Lakeside Hill Town station and the string line": "T3 湖畔の山の町駅とストリングライン",
