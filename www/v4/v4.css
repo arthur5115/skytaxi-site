@@ -124,7 +124,7 @@ img{display:block;max-width:100%}
 .stations{display:flex;height:clamp(520px,66vh,600px);gap:0}
 .st{position:relative;flex:1;overflow:hidden;transition:flex .6s cubic-bezier(.2,.7,.2,1);background:#0f1517}
 .st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,18,.42),rgba(10,16,18,0) 30%)}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,18,.66) 0,rgba(10,16,18,.42) 96px,rgba(10,16,18,.12) 170px,rgba(10,16,18,0) 220px)}
 .stations:hover .st{flex:.8}
 .stations .st:hover{flex:1.75}
 .st:hover img{transform:scale(1.03)}
@@ -152,6 +152,7 @@ img{display:block;max-width:100%}
 /* ── 7. 最新進度 ── */
 .news{display:grid;grid-template-columns:.95fr 1.35fr;min-height:clamp(560px,72vh,640px)}
 .news .left{display:grid;grid-template-rows:auto 1fr}
+.news .left .ph img{object-position:50% 45%}
 .news .left .cell{min-height:250px}
 .news .left .cell .orn{right:-150px;top:-130px}
 .news .right{position:relative;overflow:hidden;background:var(--panel);padding:48px 52px}
