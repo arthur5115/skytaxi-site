@@ -175,6 +175,9 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     '#sk-bar .fsb{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(233,238,236,.35);background:none;color:#e9eeec;padding:8px 14px;font:400 13.5px Jost,"Noto Sans TC",sans-serif;letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s}' +
     '#sk-bar .fsb:hover{border-color:#c9a66b;color:#c9a66b}' +
     '#sk-bar .cta{border:1px solid rgba(201,166,107,.7);color:#c9a66b;padding:8px 16px;font-size:13.5px;letter-spacing:.08em;white-space:nowrap;transition:background .2s,color .2s}#sk-bar .cta:hover{background:#c9a66b;color:#141c1f}' +
+    '#sk-old{position:fixed;inset:0 0 auto 0;z-index:60;height:36px;display:flex;align-items:center;justify-content:center;gap:14px;background:#141c1f;color:#aab6b4;font:400 13.5px/1 Jost,"Noto Sans TC","Noto Sans JP",sans-serif;letter-spacing:.04em;border-bottom:1px solid rgba(201,166,107,.35)}' +
+    '#sk-old a{color:#c9a66b;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}#sk-old a:hover{border-bottom-color:#c9a66b}' +
+    'html.sk-old .top{top:36px!important}html.sk-old body{scroll-padding-top:36px}html.sk-tour #sk-old{display:none!important}' +
     '#sk-ft{background:#141c1f;color:#aab6b4;font:400 14px/1.6 Jost,"Noto Sans TC","Noto Sans JP",sans-serif;padding:56px clamp(32px,3.4vw,56px) 84px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;border-top:1px solid rgba(233,238,236,.12)}' +
     '#sk-ft a{color:inherit;text-decoration:none;transition:color .2s}#sk-ft a:hover{color:#e9eeec}' +
     '#sk-ft h4{font:400 12.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#7f8d8c;margin:0 0 16px}' +
@@ -258,6 +261,18 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
     if (!f.parentNode) document.body.appendChild(f);
   }
 
+  // 舊版頁面：頂端提示「前往新版」（新舊版共存期間）
+  function oldBar() {
+    if (inFrame || document.body.hasAttribute('data-skbar') || !document.querySelector('.top') || document.querySelector('header.hd')) return;
+    var l = lang(), b = document.getElementById('sk-old') || document.createElement('div'); b.id = 'sk-old'; b.setAttribute('data-sk-skip', '');
+    var nu = window.SKY_NEW || u4('/');
+    b.innerHTML = '<span></span><a></a>';
+    b.querySelector('span').textContent = L3(['這是舊版網站', 'You are viewing the previous site', '旧サイトを表示しています'], l);
+    var a = b.querySelector('a'); a.href = nu; a.textContent = L3(['前往新版網站 →', 'Go to the new site →', '新しいサイトへ →'], l); if (window.SKY_NEW) a.target = '_top';
+    if (!b.parentNode) document.body.insertBefore(b, document.body.firstChild);
+    document.documentElement.classList.add('sk-old');
+  }
+
   // ── 3. 整頁全螢幕導覽（有 .top 頁首的內容頁）──
   var slides = [], idx = 0, timer = null, hud;
   function collect() {
@@ -322,10 +337,10 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
   });
 
   // 語言改變時更新本元件文字
-  document.addEventListener('skylang', function () { applyI18n(); swapImg(); runDict(); bar(); var b = document.querySelector('.sk-tourbtn span'); if (b) b.textContent = t('tour'); });
+  document.addEventListener('skylang', function () { applyI18n(); swapImg(); runDict(); bar(); oldBar(); var b = document.querySelector('.sk-tourbtn span'); if (b) b.textContent = t('tour'); });
   // 官網頁首的語言鍵也同步 sky-lang 事件
   document.addEventListener('click', function (e) { var b = e.target.closest('.top .lang button[data-l]'); if (b) setTimeout(function () { document.dispatchEvent(new CustomEvent('skylang', { detail: b.dataset.l })); }, 0); });
 
-  function init() { applyI18n(); swapImg(); runDict(); bar(); tourBtn(); if (lang() !== 'zh') document.dispatchEvent(new CustomEvent('skylang', { detail: lang() })); }
+  function init() { applyI18n(); swapImg(); runDict(); bar(); oldBar(); tourBtn(); if (lang() !== 'zh') document.dispatchEvent(new CustomEvent('skylang', { detail: lang() })); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
