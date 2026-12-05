@@ -1,5 +1,12 @@
 /* Skytaxi 官網：日本語字典（以英文原文為鍵） */
 window.SKY_JA={
+"Design system": "設計統合システム",
+"Design integration system for the line and four stations": "全線と4駅の設計統合システム",
+"Interactive 3D model, site GIS layers, four A1 competition boards and a drawing finder; download DXF, IFC and native model files by drawing number.": "インタラクティブ3Dモデル、敷地GISレイヤー、A1コンペパネル4枚と図面検索。図番ごとにDXF・IFC・元モデルをダウンロードできます。",
+"model scenes": "モデルシーン",
+"engineering drawings": "工事図面",
+"A1 boards": "A1 コンペパネル",
+"Design integration system": "設計統合システム",
 "T1 Xinhua Gate from the front: the Light Ark and the north and south stepped streets": "T1 新化之門駅 正面：光舟と南北の階段商店街",
 "T2 Lakeside Hotel from above": "T2 湖畔ホテル駅 鳥瞰",
 "The string line over the forest canopy to T4 Xinhua Forest": "林冠の上を T4 新化林場へ向かうストリングライン",

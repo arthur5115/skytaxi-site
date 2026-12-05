@@ -497,3 +497,18 @@ img{display:block;max-width:100%}
 
 .vstrip{display:flex;gap:0;background:#0f1517}
 .vstrip img{min-width:0;width:100%;height:auto;display:block;object-fit:contain;aspect-ratio:auto}
+
+/* 展示中心：設計整合系統主卡 */
+.mfeat{display:grid;grid-template-columns:1.45fr 1fr;background:var(--panel);border-top:1px solid var(--line)}
+.mfeat .th{display:block;overflow:hidden;background:#0f1517;aspect-ratio:16/10}
+.mfeat .th img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mfeat:hover .th img{transform:scale(1.02)}
+.mfeat .b{padding:44px 48px;display:flex;flex-direction:column;justify-content:center}
+.mfeat h3{font:300 30px/1.35 var(--sans);margin:0 0 14px}
+.mfeat p{margin:0 0 14px}
+.mfeat .mfacts{display:flex;gap:34px;margin:10px 0 26px;color:var(--mut);font-size:14px}
+.mfeat .mfacts b{display:block;font:300 34px/1.1 Jost,var(--sans);color:var(--ink)}
+.mfeat .act{display:flex;gap:22px;align-items:center}
+.mfeat .kd{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--brass);margin-bottom:12px}
+.mfeat .kd svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mfeat .mfacts>span{display:block}

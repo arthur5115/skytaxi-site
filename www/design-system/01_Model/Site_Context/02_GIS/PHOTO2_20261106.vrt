@@ -1,0 +1,47 @@
+<VRTDataset rasterXSize="6000" rasterYSize="2520">
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["TWD97 / TM2 zone 121",GEOGCS["TWD97",DATUM["Taiwan_Datum_1997",SPHEROID["GRS 1980",6378137,298.257222101,AUTHORITY["EPSG","7019"]],AUTHORITY["EPSG","1026"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","3824"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",121],PARAMETER["scale_factor",0.9999],PARAMETER["false_easting",250000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","3826"]]</SRS>
+  <GeoTransform>  1.8160000000000000e+05,  4.1666666666666669e-01,  0.0000000000000000e+00,  2.5482000000000000e+06,  0.0000000000000000e+00, -4.1666666666666669e-01</GeoTransform>
+  <Metadata domain="IMAGE_STRUCTURE">
+    <MDI key="INTERLEAVE">PIXEL</MDI>
+    <MDI key="COMPRESSION">JPEG</MDI>
+  </Metadata>
+  <VRTRasterBand dataType="Byte" band="1" blockXSize="6000" blockYSize="1">
+    <Metadata domain="IMAGE_STRUCTURE">
+      <MDI key="COMPRESSION">JPEG</MDI>
+    </Metadata>
+    <ColorInterp>Red</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">PHOTO2_20261106.jpg</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="6000" RasterYSize="2520" DataType="Byte" BlockXSize="6000" BlockYSize="1" />
+      <SrcRect xOff="0" yOff="0" xSize="6000" ySize="2520" />
+      <DstRect xOff="0" yOff="0" xSize="6000" ySize="2520" />
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Byte" band="2" blockXSize="6000" blockYSize="1">
+    <Metadata domain="IMAGE_STRUCTURE">
+      <MDI key="COMPRESSION">JPEG</MDI>
+    </Metadata>
+    <ColorInterp>Green</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">PHOTO2_20261106.jpg</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="6000" RasterYSize="2520" DataType="Byte" BlockXSize="6000" BlockYSize="1" />
+      <SrcRect xOff="0" yOff="0" xSize="6000" ySize="2520" />
+      <DstRect xOff="0" yOff="0" xSize="6000" ySize="2520" />
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Byte" band="3" blockXSize="6000" blockYSize="1">
+    <Metadata domain="IMAGE_STRUCTURE">
+      <MDI key="COMPRESSION">JPEG</MDI>
+    </Metadata>
+    <ColorInterp>Blue</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">PHOTO2_20261106.jpg</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SourceProperties RasterXSize="6000" RasterYSize="2520" DataType="Byte" BlockXSize="6000" BlockYSize="1" />
+      <SrcRect xOff="0" yOff="0" xSize="6000" ySize="2520" />
+      <DstRect xOff="0" yOff="0" xSize="6000" ySize="2520" />
+    </SimpleSource>
+  </VRTRasterBand>
+</VRTDataset>

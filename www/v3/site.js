@@ -224,7 +224,7 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
   function href(p) { var off = window.SKY_OFF; if (off && off.indexOf(p) >= 0) return 'https://www.skytaxi.com.tw' + p; var q = p.replace(/^\//, ''); if (window.SKY_IDX) q = q.replace(/(^|\/)(#|$)/, '$1index.html$2'); return ROOT + q; }
   var FT = [
     ['explore', [['/#tech', '技術', 'Technology', '技術'], ['/projects/hutoupi/', '虎頭埤纜車', 'Hutoupi Cable Car', '虎頭埤ロープウェイ'], ['/#green', '永續', 'Sustainability', 'サステナビリティ'], ['/#news', '新聞', 'News', 'ニュース'], ['=/hutoupi/', '遊客版纜車網站', 'Visitor site', '観光客向けサイト']]],
-    ['show', [['/media/', '展示中心總覽', 'Showroom overview', 'ショールーム一覧'], ['=/films/', '宣傳影片', 'Films', 'プロモーション映像'], ['=/build/', '四站組裝動畫', 'Station assembly films', '4駅の組立アニメーション'], ['=/sim/3d/', '三維營運模擬', '3D operations', '3D運行シミュレーション'], ['=/ops/board/', '營運動態看板', 'Live operations board', '運行ダッシュボード']]],
+    ['show', [['/media/', '展示中心總覽', 'Showroom overview', 'ショールーム一覧'], ['=/films/', '宣傳影片', 'Films', 'プロモーション映像'], ['=/build/', '四站組裝動畫', 'Station assembly films', '4駅の組立アニメーション'], ['=/sim/3d/', '三維營運模擬', '3D operations', '3D運行シミュレーション'], ['=/ops/board/', '營運動態看板', 'Live operations board', '運行ダッシュボード'], ['=/design-system/', '設計整合系統', 'Design integration system', '設計統合システム']]],
     ['comp', [['/about/', '公司介紹', 'About us', '会社紹介'], ['/about/#history', '發展沿革', 'History', '沿革'], ['/about/#partners', '合作夥伴與意願書', 'Partners and letter of intent', 'パートナーと意向書']]]
   ];
   function L3(a, l) { return l === 'en' ? a[1] : l === 'ja' ? a[2] : a[0]; }

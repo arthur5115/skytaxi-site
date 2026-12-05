@@ -34,7 +34,7 @@ def footer():
             + li(BASE + '/#green', 'Sustainability', '永續') + li(BASE + '/#news', 'News', '新聞') + li('/hutoupi/', 'Visitor site', '遊客版纜車網站')
             + '</ul></div><div><h4 data-en="Showroom">展示中心</h4><ul>'
             + li(BASE + '/media/', 'Showroom overview', '展示中心總覽') + li('/films/', 'Films', '宣傳影片') + li('/build/', 'Station assembly films', '四站組裝動畫')
-            + li('/sim/3d/', '3D operations', '三維營運模擬') + li('/ops/board/', 'Live operations board', '營運動態看板')
+            + li('/sim/3d/', '3D operations', '三維營運模擬') + li('/ops/board/', 'Live operations board', '營運動態看板') + li('/design-system/', 'Design integration system', '設計整合系統')
             + '</ul></div><div><h4 data-en="Company">公司</h4><ul>'
             + li(BASE + '/about/', 'About us', '公司介紹') + li(BASE + '/about/#history', 'History', '發展沿革')
             + li(BASE + '/about/#partners', 'Partners and letter of intent', '合作夥伴與意願書') + li(OLD + '/', 'Previous site', '舊版網站')
