@@ -899,7 +899,7 @@ window.SKY_JA={
 "400 in all: T2 Lakeside Hotel 100, T3 Lakeside Hill Town 300": "計400室：T2 湖畔ホテル100室、T3 湖畔の山の町300室",
 "Proposed by a private applicant under Article 46 of the PPP Act. Below are the letters and meetings of the Tainan City Government and its Tourism Bureau to date (ROC years).": "促参法第46条に基づく民間自主計画申請として進めています。以下は台南市政府および観光旅遊局からの公文書と会議の記録です（民国暦）。",
 "The visitor brand film plus the investment-plan film and card versions, with chapters you can jump between.": "観光客向けブランド映像と、投資計画の映画版・カード版。章ごとに移動して視聴できます。",
-"194 photoreal renderings of the four stations and the cable car system, grouped by station and space — zoom in, browse left and right, and download the originals.": "4駅とロープウェイシステムのフォトリアル完成予想図194枚。駅別・空間別に分類し、拡大・左右切替・原寸ダウンロードができます。",
+"192 photoreal renderings of the four stations and the cable car system, grouped by station and space — zoom in, browse left and right, and download the originals.": "4駅とロープウェイシステムのフォトリアル完成予想図192枚。駅別・空間別に分類し、拡大・左右切替・原寸ダウンロードができます。",
 "Walk into each station floor by floor with plan cuts, platform views and a first-person walkthrough; click a space to see its use and area.": "平面カット・ホーム視点・一人称ウォークスルーで駅ごと・階ごとに中へ。空間をクリックすると用途と面積を表示します。",
 "Every current 3D model, BIM, engineering calculation and site, grouped by route, stations, structure, drawings and visitor experience, with earlier versions and source files.": "現行版の3Dモデル・BIM・工学計算・サイトを、路線・駅舎・構造・図面集・体験パークに分類。旧版と原データも収録。",
 "BIM and planning drawings": "BIMと計画図集"
