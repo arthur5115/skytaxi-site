@@ -342,6 +342,133 @@ try{var _q=new URLSearchParams(location.search).get('lang');if(_q==='zh'||_q==='
   // 官網頁首的語言鍵也同步 sky-lang 事件
   document.addEventListener('click', function (e) { var b = e.target.closest('.top .lang button[data-l]'); if (b) setTimeout(function () { document.dispatchEvent(new CustomEvent('skylang', { detail: b.dataset.l })); }, 0); });
 
-  function init() { applyI18n(); swapImg(); runDict(); bar(); oldBar(); tourBtn(); if (lang() !== 'zh') document.dispatchEvent(new CustomEvent('skylang', { detail: lang() })); }
+
+  // ── 5. 看圖：點圖放大、再點縮小（2026-12-06）
+  // 一般頁：點圖開全螢幕檢視；照片再點即關閉；圖說類（body[data-zoom=detail] 或 img[data-zoom=detail]）再點放大到原尺寸、可拖曳，再點縮回。
+  // 既有檢視器（效果圖庫 #lb、設計整合系統 dialog）內的圖：直接點圖放大到點擊位置、再點縮回。
+  var ZT = {
+    photo: { zh: '點圖或按 Esc 關閉', en: 'Click the image or press Esc to close', ja: '画像をクリック、または Esc で閉じる' },
+    inplace: { zh: '點圖放大細部，可拖曳；再點縮回', en: 'Click to zoom in and drag; click again to fit', ja: 'クリックで拡大・ドラッグで移動、再クリックで全体表示' },
+    detail: { zh: '點圖放大、可拖曳，再點縮回；Esc 關閉', en: 'Click to zoom in and drag; click again to fit · Esc to close', ja: 'クリックで拡大・ドラッグで移動、再クリックで全体表示　Esc で閉じる' },
+    close: { zh: '關閉', en: 'Close', ja: '閉じる' }, prev: { zh: '上一張', en: 'Previous', ja: '前へ' }, next: { zh: '下一張', en: 'Next', ja: '次へ' }
+  };
+  var zcss = document.createElement('style'); zcss.textContent = (
+    '.sk-zi{cursor:zoom-in}' +
+    '#sk-zv{position:fixed;inset:0;z-index:2147483645;background:#0c1113;display:none;align-items:center;justify-content:center;overflow:hidden}' +
+    '#sk-zv.on{display:flex}#sk-zv .st{position:absolute;inset:56px 72px 52px;display:flex;align-items:center;justify-content:center;overflow:hidden}' +
+    '#sk-zv img{width:auto;height:auto;max-width:100%;max-height:100%;margin:0;border-radius:0;box-shadow:0 12px 40px rgba(0,0,0,.45);object-fit:contain;user-select:none;-webkit-user-drag:none;cursor:zoom-out}' +
+    '#sk-zv.dt img{cursor:zoom-in}#sk-zv.dt img.zm{cursor:grab}#sk-zv.dt img.zm.dg{cursor:grabbing}' +
+    '#sk-zv .x{position:absolute;top:14px;right:18px;border:1px solid rgba(233,238,236,.35);background:none;color:#e9eeec;font:400 13.5px Jost,"Noto Sans TC","Noto Sans JP",sans-serif;padding:7px 14px;cursor:pointer;letter-spacing:.06em}' +
+    '#sk-zv .x:hover{border-color:#c9a66b;color:#c9a66b}' +
+    '#sk-zv .nv{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;background:none;color:#aab6b4;font-size:30px;cursor:pointer}#sk-zv .nv:hover{color:#e9eeec}#sk-zv .pv{left:14px}#sk-zv .nx{right:14px}' +
+    '#sk-zv .ht{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#7f8d8c;font:400 13px Jost,"Noto Sans TC","Noto Sans JP",sans-serif;letter-spacing:.06em}' +
+    '#sk-zv .ct{position:absolute;top:20px;left:24px;color:#7f8d8c;font:400 13px Jost,sans-serif;letter-spacing:.1em}' +
+    '.sk-zp{overflow:hidden!important}img.sk-zin{cursor:zoom-in}img.sk-zin.zm{cursor:grab}img.sk-zin.zm.dg{cursor:grabbing}' +
+    'html.sk-zopen{overflow:hidden}html.sk-zopen #sk-nav,html.sk-zopen #sk-home{display:none!important}'
+  ); document.head.appendChild(zcss);
+  // 圖內放大：以點擊位置為中心放大到原尺寸（至少兩倍），拖曳平移，再點縮回
+  function zoomable(img) {
+    if (img._skz) return; img._skz = 1;
+    var z = 0, s = 1, tx = 0, ty = 0, down = null, moved = false;
+    function apply() { img.style.transformOrigin = '0 0'; img.style.transform = z ? 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')' : ''; img.classList.toggle('zm', !!z); if (img.parentNode) img.parentNode.classList.toggle('sk-zp', !!z); }
+    img._skzReset = function () { z = 0; tx = ty = 0; apply(); };
+    img.addEventListener('load', function () { img._skzReset(); });
+    img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    img.addEventListener('mousedown', function (e) { if (e.button || (img._skzGate && !img._skzGate())) return; down = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; moved = false; if (z) { e.stopPropagation(); e.preventDefault(); img.classList.add('dg'); } }, true);
+    addEventListener('mousemove', function (e) { if (!down || !z) return; var dx = e.clientX - down.x, dy = e.clientY - down.y; if (Math.abs(dx) + Math.abs(dy) > 4) moved = true; tx = down.tx + dx; ty = down.ty + dy; apply(); });
+    addEventListener('mouseup', function () { if (down) { img.classList.remove('dg'); setTimeout(function () { down = null; }, 0); } });
+    function zoomAt(cx, cy) {
+      var r = img.getBoundingClientRect(), nw = img.naturalWidth || r.width;
+      // object-fit:contain 時以實際顯示的圖面計算倍率
+      var ar = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : r.width / r.height;
+      var vw = Math.min(r.width, r.height * ar);
+      s = Math.max(2, nw / vw); if (s > 6) s = 6;
+      var px = cx - r.left, py = cy - r.top;
+      tx = px - px * s; ty = py - py * s; z = 1; apply();
+    }
+    img._skzToggle = function () { if (z) { img._skzReset(); return false; } var r = img.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2); return true; };
+    img._skzOn = function () { return !!z; };
+    img.addEventListener('click', function (e) {
+      if (img._skzGate && !img._skzGate()) return;
+      e.stopImmediatePropagation(); e.preventDefault();
+      if (moved) { moved = false; return; }
+      if (z) { img._skzReset(); } else zoomAt(e.clientX, e.clientY);
+      if (img._skzAfter) img._skzAfter(!!z);
+    }, true);
+  }
+  var zv = null, zlist = [], zi = 0, zdetail = false;
+  function zviewer() {
+    if (zv) return zv;
+    zv = document.createElement('div'); zv.id = 'sk-zv'; zv.setAttribute('role', 'dialog'); zv.setAttribute('aria-modal', 'true'); zv.setAttribute('data-sk-skip', '');
+    zv.innerHTML = '<div class="st"><img alt=""></div><span class="ct"></span><button type="button" class="x"></button><button type="button" class="nv pv">‹</button><button type="button" class="nv nx">›</button><div class="ht"></div>';
+    document.body.appendChild(zv);
+    var im = zv.querySelector('img');
+    im.addEventListener('click', function (e) { if (!zdetail) { e.stopPropagation(); zclose(); } });
+    im._skzGate = function () { return zdetail; }; zoomable(im);
+    zv.addEventListener('click', function (e) { if (e.target === zv || e.target.classList.contains('st')) zclose(); });
+    zv.querySelector('.x').onclick = zclose;
+    zv.querySelector('.pv').onclick = function (e) { e.stopPropagation(); zstep(-1); };
+    zv.querySelector('.nx').onclick = function (e) { e.stopPropagation(); zstep(1); };
+    return zv;
+  }
+  function zlabels() {
+    if (!zv) return; var l = lang();
+    zv.querySelector('.x').textContent = ZT.close[l] + ' ×'; zv.querySelector('.pv').setAttribute('aria-label', ZT.prev[l]); zv.querySelector('.nx').setAttribute('aria-label', ZT.next[l]);
+    zv.querySelector('.ht').textContent = (zdetail ? ZT.detail : ZT.photo)[l];
+  }
+  function zshow() {
+    var src = zlist[zi], im = zv.querySelector('img');
+    im.src = src.currentSrc || src.src; im.alt = src.alt || '';
+    zdetail = document.body.getAttribute('data-zoom') === 'detail' || src.getAttribute('data-zoom') === 'detail';
+    zv.classList.toggle('dt', zdetail); im.classList.toggle('sk-zin', zdetail); if (im._skzReset) im._skzReset();
+    var many = zlist.length > 1; zv.querySelector('.pv').style.display = zv.querySelector('.nx').style.display = many ? '' : 'none';
+    zv.querySelector('.ct').textContent = many ? (zi + 1) + ' / ' + zlist.length : '';
+    zlabels();
+  }
+  function zopen(list, i) { zviewer(); zlist = list; zi = i; zshow(); zv.classList.add('on'); document.documentElement.classList.add('sk-zopen'); zv.querySelector('.x').focus(); }
+  function zclose() { if (!zv) return; zv.classList.remove('on'); document.documentElement.classList.remove('sk-zopen'); var im = zv.querySelector('img'); if (im._skzReset) im._skzReset(); im.removeAttribute('src'); if (zlist[zi] && zlist[zi].focus) try { zlist[zi].focus({ preventScroll: true }); } catch (_) {} }
+  function zstep(k) { zi = (zi + k + zlist.length) % zlist.length; zshow(); }
+  addEventListener('keydown', function (e) {
+    if (!zv || !zv.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); zclose(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); zstep(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); zstep(1); }
+  }, true);
+  function zok(img) {
+    if (!img.closest('main,section,article,figure,.wrap')) return false;
+    if (img.closest('a,button,label,header,footer,nav,dialog,#sk-bar,#sk-ft,#sk-nav,#sk-zv,#lb,.hero,.hd,.ft,.top,[data-nozoom]')) return false;
+    var r = img.getBoundingClientRect(); if (r.width < 200 || r.height < 120) return false;
+    var nw = img.naturalWidth || 0; return !nw || nw >= 400 || /\.svg(\?|$)/i.test(img.currentSrc || img.src);
+  }
+  function zcands() { return [].slice.call(document.querySelectorAll('main img, section img, article img, figure img, .wrap img')).filter(function (x, i, a) { return a.indexOf(x) === i && zok(x); }); }
+  function zinit() {
+    if (inFrame || document.body.hasAttribute('data-nozoom')) return;
+    var page = !document.body.hasAttribute('data-skbar') || document.body.hasAttribute('data-zoom');
+    if (page) {
+      var mark = function () { zcands().forEach(function (im) { im.classList.add('sk-zi'); }); };
+      mark(); addEventListener('load', mark);
+      // 圖上若疊有漸層或文字層，點擊會落在上層：以點擊位置找出下方的圖
+      var under = function (e) {
+        var t = e.target; if (!t || !t.closest || t.closest('#sk-zv,a,button,input,select,textarea,label,summary,video,iframe,[data-nozoom]')) return null;
+        if (t.tagName === 'IMG') return zok(t) ? t : null;
+        var hits = document.elementsFromPoint(e.clientX, e.clientY);
+        for (var i = 0; i < hits.length && i < 6; i++) { var h = hits[i]; if (h.tagName === 'IMG') return zok(h) ? h : null; if (h === document.body || /^(MAIN|SECTION|ARTICLE)$/.test(h.tagName)) return null; }
+        return null;
+      };
+      document.addEventListener('mouseover', function (e) { var t = e.target; if (t.classList && !t.classList.contains('sk-zi') && under(e)) t.classList.add('sk-zi'); });
+      document.addEventListener('click', function (e) {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        var im = under(e); if (!im) return;
+        if (document.documentElement.classList.contains('sk-tour') || !zok(im)) return;
+        e.preventDefault(); e.stopPropagation();
+        var list = zcands(); var i = list.indexOf(im); if (i < 0) { list = [im]; i = 0; }
+        zopen(list, i);
+      }, true);
+    }
+    // 既有檢視器內的圖（設計整合系統 dialog、效果圖庫 #lb）：圖內放大
+    var hook = function () { [].slice.call(document.querySelectorAll('dialog img, #lb img')).forEach(function (im) { if (im.closest('#sk-zv')) return; im.classList.add('sk-zin'); im.title = ZT.inplace[lang()]; zoomable(im); }); };
+    hook(); new MutationObserver(hook).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('skylang', function () { zlabels(); [].slice.call(document.querySelectorAll('img.sk-zin')).forEach(function (im) { if (!im.closest('#sk-zv')) im.title = ZT.inplace[lang()]; }); });
+  }
+
+  function init() { applyI18n(); swapImg(); runDict(); bar(); oldBar(); tourBtn(); zinit(); if (lang() !== 'zh') document.dispatchEvent(new CustomEvent('skylang', { detail: lang() })); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

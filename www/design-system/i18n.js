@@ -110,6 +110,7 @@ window.SKY_DICT = Object.assign(window.SKY_DICT || {}, {
   '上一版': ['Previous board', '前のパネル'],
   '下一版': ['Next board', '次のパネル'],
   '放大展板': ['Enlarge board', 'パネルを拡大'],
+  '縮至全版': ['Fit board', '全体表示'],
   '開啟向量原圖': ['Open the vector original', 'ベクター原図を開く']
 });
 window.SKY_PAT = (window.SKY_PAT || []).concat([
