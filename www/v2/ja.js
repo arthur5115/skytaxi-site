@@ -619,6 +619,7 @@ window.SKY_JA={
 "Hutoupi at dawn": "早朝の虎頭埤",
 "T1 Xinhua Gate": "T1 新化之門駅",
 "Straight from the gates into the street": "改札を出ればすぐ商店街",
+"Out of the station, into the shopping streets": "駅を出ればすぐ階段商店街",
 "Manufacturer's Unicar-T": "メーカー車両 Unicar-T",
 "T2 Lakeside Hotel": "T2 湖畔ホテル駅",
 "T3 Lakeside Hill Town": "T3 湖畔の山の町駅",
